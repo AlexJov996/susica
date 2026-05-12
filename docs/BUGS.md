@@ -14,6 +14,18 @@
 
 ---
 
+## 2026-05-12 — Anthropic 5MB image limit је на base64, не на raw
+**Симптом:** Слика од 4.35MB (PNG) враћа 400 „image exceeds 5 MB maximum: 5801400 bytes“. Изгледа неконзистентно.
+**Узрок:** Anthropic API мери base64-кодирану величину, не raw. Base64 кодирaње раste raw за фактор 4/3. Дакле raw мора да буде ≤ ~3.75MB да би base64 био ≤ 5MB.
+**Поправка:** `scripts/extract-families.ts` користи `MAX_BYTES = 3_700_000` за raw cap пре него што пошaље.
+**Превенција:** Кад радиш са inline base64 sliкама на Anthropic API, увек cap raw на ~3.7MB, не на 5MB.
+
+## 2026-05-12 — Opus 4.7 thinking не може са forced tool_choice
+**Симптом:** Позив са `thinking: {type: "adaptive"}` + `tool_choice: {type: "tool", name: "..."}` враћа 400 „Thinking may not be enabled when tool_choice forces tool use.“
+**Узрок:** Anthropic ограничење на Opus 4.7 — adaptive thinking ради само са `tool_choice: auto` (или без tool_choice).
+**Поправка:** Опузстити thinking када форсирaш tool, или користити `tool_choice: auto` уз thinking.
+**Превенција:** Ако користиш forced tool_choice на Opus 4.7, не постављaj `thinking`. Ако ти треба thinking, дозволи аутo tool selection.
+
 ## 2026-05-12 — Claude vision игнорише визуелне дијаграме стабала
 **Симптом:** Page 100 PDF има 3 стабла са parent→child boxовима; Claude је извукао 46 особа у flat листи, 0 parent-child релација, 0 година рођења. Friедли наративи имају hallucинације (Хасан, Јусуф убачени где не припадају).
 **Узрок:** System prompt није експлицитно тражио да модел чита визуелну hijerarhiju стабла; модел третира страну као слободан текст. „(ако је јасно)“ опционо упутство за parentName не приморава модел.

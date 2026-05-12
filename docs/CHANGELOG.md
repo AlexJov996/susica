@@ -15,6 +15,13 @@
 
 ---
 
+## 2026-05-12 — Per-family Opus 4.7 ekстракција са precision boundaries
+**Шта:** Корисник је ручно дефинисао 35 опсега у PDF-у — свака опсег = једна породица (тree diagram + проза). Implementiran је pipeline: pdf→PNG→split halves (с ротацијом инвертовaних страница 78/79/94/95/97)→Opus 4.7 vision call per opseg→tool_use schema for tree+narrative. DB сада има 36 породица, 1299 особа, 1257 са parent линком, 18 породица са >30 чланова. Мicić стабло има 164 особе кроз 10 генерација. 19 жртви рата откривено.
+**Зашто:** Претходне vision pass-eve су биле слабе јер су модели читали целе странице наративно и игнорисали визуелне дијаграме. Корисникова precizна сегментација (свака група половина страна = једна породица) даје моделу тачан опсег за extraction, и instrukcija „извуци из ВИЗУЕЛНОГ ДИЈАГРAMA" сада ради.
+**Фајлови:** `scripts/split-pages.ts`, `scripts/family-ranges.ts` (35 опсега), `scripts/extract-families.ts` (Opus 4.7 + tool_use), `scripts/families-claude-to-wiki.ts`.
+**Verification:** Live на susica.rs/porodice/micic → 164 чланова, 10 генерација. Spot check Тодоровић-Крсте (page 78 инвертован): 42 особе, parent-child повезано, датуми + супружнице.
+**Open:** 9 OCR-corrupted backup фajлова + Albanian/Roma породице (стр. 106-109) нису у овом опсегу. Корисник може да дефинише и њих ако пожели.
+
 ## 2026-05-12 — Password гате + враćена структурирана стабла
 **Шта:** Сајт је сада закључан password гатом — `/pristup` страна за унос шифре, middleware преусмерава остало. Cookie носи opaque token, plain шифра није у cookie. Wiki/families враћен из бекапа (91 курирано стабло, 623 особе) — претходна Claude vision екстракција је уништила hierarchy (single-person „породице“, 0 parent-child релација, hallucinacije). `scripts/enrich-descriptions.ts` мапира Claude наративе на бекап фајлове по slug-у surname+branch и убацује ## Опис секцију. 38/89 породица сада има описе из PDF-а; остале задржавају original story/notes.
 **Зашто:** Корисник тражио закључавање за in-construction phase. Аудит показао да тренутни подаци не одговарају PDF-у (треес-ови празни, имена hallucинирана) — бекап је био структурално бољи.
