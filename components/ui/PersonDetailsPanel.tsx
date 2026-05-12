@@ -80,6 +80,17 @@ export function PersonDetailsPanel({ person, familySurname, onClose }: Props) {
             {person.notes && <Row label="Напомене">{person.notes}</Row>}
             <Row label="Генерација">{person.generation + 1}.</Row>
           </div>
+
+          {person.bio && (
+            <div className="mt-6 pt-6 border-t border-bark/15">
+              <p className="font-sans text-xs uppercase tracking-[0.3em] text-bark/50 mb-3">
+                Биографија
+              </p>
+              <p className="font-serif text-base leading-relaxed text-bark/85">
+                {person.bio}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -49,3 +49,5 @@ public/generated/.tmp/
 
 # OS
 Thumbs.db
+.cache/
+data/extracted/

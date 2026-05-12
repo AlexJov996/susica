@@ -16,6 +16,7 @@ export interface ParsedPerson {
   generation: number;
   siblingOrder: number;
   notes: string | null;
+  bio: string | null;
 }
 
 export interface ParsedFamily {
@@ -24,6 +25,9 @@ export interface ParsedFamily {
   branch: string | null;
   founderName: string | null;
   story: string | null;
+  description: string | null;
+  treeNumber: number | null;
+  clan: string | null;
   pdfPages: string | null;
   notes: string | null;
   people: ParsedPerson[];
@@ -147,6 +151,7 @@ function parseBulletText(raw: string): Omit<
     isCasualty,
     casualtyNote,
     notes,
+    bio: null,
   };
 }
 
@@ -243,22 +248,57 @@ export function parseFamilyMarkdown(filename: string, raw: string): ParsedFamily
   const { data, content } = matter(raw);
   const title = (data.title as string | undefined) ?? filename.replace(/\.md$/, "");
 
-  // Find a "Родоначелник / Оснивач" intro paragraph for `story`
+  // Frontmatter scalars from new ingestion
+  const treeNumber =
+    typeof data.treeNumber === "number" ? data.treeNumber : null;
+  const clan = typeof data.clan === "string" ? data.clan : null;
+  const pdfPagesFrontmatter =
+    typeof data.pdfPages === "string" ? data.pdfPages : null;
+
+  // ## Опис (new) — full narrative description
+  let description: string | null = null;
+  const descMatch = content.match(/##\s*Опис[^\n]*\n+([\s\S]*?)(?=\n##\s|\Z)/);
+  if (descMatch) description = descMatch[1].trim();
+
+  // ## Родоначелник (legacy) intro
   let story: string | null = null;
   const storyMatch = content.match(/##\s*Родоначелник[^\n]*\n+([\s\S]*?)(?=\n##\s|\Z)/);
   if (storyMatch) story = storyMatch[1].trim();
 
-  // pdfPages from "Напомене" or inline mentions of "стр. NNN"
-  const pdfMatch = content.match(/стр\.\s*([0-9–\-,\s]+)/);
-  const pdfPages = pdfMatch ? `стр. ${pdfMatch[1].trim()}` : null;
+  // ## Биографије — per-person blocks. Build a map name → bio.
+  const bioMap = new Map<string, string>();
+  const biosMatch = content.match(/##\s*Биографије[^\n]*\n+([\s\S]*?)(?=\n##\s|\Z)/);
+  if (biosMatch) {
+    const block = biosMatch[1];
+    const subRe = /^###\s+(.+?)(?:\s*\((?:[^)]*)\))?\s*\n([\s\S]*?)(?=\n###\s|\Z)/gm;
+    let m: RegExpExecArray | null;
+    while ((m = subRe.exec(block)) !== null) {
+      const name = m[1].trim();
+      const body = m[2].trim();
+      if (name && body) bioMap.set(name.toLowerCase(), body);
+    }
+  }
 
-  // Notes section
+  // pdfPages: prefer frontmatter, else inline "стр. NNN"
+  let pdfPages: string | null = pdfPagesFrontmatter;
+  if (!pdfPages) {
+    const pdfMatch = content.match(/стр\.\s*([0-9–\-,\s]+)/);
+    if (pdfMatch) pdfPages = `стр. ${pdfMatch[1].trim()}`;
+  }
+
+  // Notes section (legacy)
   let notes: string | null = null;
   const notesMatch = content.match(/##\s*Напомене[^\n]*\n+([\s\S]*?)(?=\n##\s|\Z)/);
   if (notesMatch) notes = notesMatch[1].trim();
 
   const bullets = extractTreeSection(content);
   const people = buildTree(bullets);
+
+  // Attach bios by name (case-insensitive)
+  for (const p of people) {
+    const bio = bioMap.get(p.name.toLowerCase());
+    if (bio) p.bio = bio;
+  }
 
   // Founder name = first person, or from story
   const founderName = people[0]?.name ?? null;
@@ -275,6 +315,9 @@ export function parseFamilyMarkdown(filename: string, raw: string): ParsedFamily
     branch,
     founderName,
     story,
+    description,
+    treeNumber,
+    clan,
     pdfPages,
     notes,
     people,

@@ -18,6 +18,8 @@ import { Branches } from "./scene/Branches";
 import { PersonLabels } from "./scene/PersonLabels";
 import { Seed } from "./scene/Seed";
 import { Ground } from "./scene/Ground";
+import { Grass } from "./scene/Grass";
+import { Leaves } from "./scene/Leaves";
 
 interface Props {
   family: Family & { people: Person[] };
@@ -109,6 +111,7 @@ function Scene({
       <directionalLight position={[-4, 4, -3]} intensity={0.35} color="#a8b8d8" />
 
       <Ground />
+      <Grass count={tier.grassCount} growthRef={growthRef} />
       <Seed growthRef={growthRef} />
 
       <Branches
@@ -117,6 +120,8 @@ function Scene({
         radialSegments={tier.tubeRadialSegments}
         tubularSegments={tier.tubeTubularSegments}
       />
+
+      <Leaves nodes={layout.nodes} growthRef={growthRef} maxCount={tier.leafCount} />
 
       <PersonLabels nodes={layout.nodes} growthRef={growthRef} onSelect={onSelectPerson} />
 

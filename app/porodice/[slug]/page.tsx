@@ -66,15 +66,66 @@ export default async function FamilyPage({ params }: PageProps) {
 
       <FamilyTreeView family={family} />
 
-      {family.story && (
+      {(family.description || family.story) && (
         <section className="container-prose py-16">
-          <h2 className="font-serif text-2xl md:text-3xl mb-6">
-            О породици
+          <p className="font-sans text-xs uppercase tracking-[0.3em] text-bark/50 mb-3">
+            Опис
+          </p>
+          <h2 className="font-serif text-3xl md:text-4xl mb-8">
+            О породици {family.surname}
           </h2>
           <div className="font-serif text-lg leading-relaxed space-y-4 text-bark/85">
-            {family.story.split("\n\n").map((p, idx) => (
+            {(family.description ?? family.story ?? "").split("\n\n").map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
+          </div>
+        </section>
+      )}
+
+      {family.people.some((p) => p.bio) && (
+        <section className="container-prose pb-16">
+          <p className="font-sans text-xs uppercase tracking-[0.3em] text-bark/50 mb-3">
+            Биографије
+          </p>
+          <h2 className="font-serif text-3xl md:text-4xl mb-10">
+            Појединачно
+          </h2>
+          <div className="space-y-10">
+            {family.people
+              .filter((p) => p.bio)
+              .map((p) => {
+                const dates =
+                  p.birthYear && p.deathYear
+                    ? `${p.birthYear}–${p.deathYear}`
+                    : p.birthYear
+                    ? `р. ${p.birthYear}`
+                    : p.deathYear
+                    ? `† ${p.deathYear}`
+                    : null;
+                return (
+                  <article key={p.id} className="border-l-2 border-bark/15 pl-6">
+                    <h3 className="font-serif text-2xl text-bark">
+                      {p.name}
+                      {p.nickname && (
+                        <span className="italic text-bark/55 text-xl ml-2">
+                          „{p.nickname}"
+                        </span>
+                      )}
+                    </h3>
+                    {dates && (
+                      <p className="font-serif text-bark/55 text-base mt-1">{dates}</p>
+                    )}
+                    {p.isCasualty && (
+                      <p className="mt-2 inline-block px-2 py-0.5 bg-ember/15 text-ember font-sans text-[10px] uppercase tracking-wider">
+                        ⚔ Жртва рата
+                      </p>
+                    )}
+                    <p className="font-serif text-lg leading-relaxed text-bark/80 mt-3">
+                      {p.bio}
+                    </p>
+                  </article>
+                );
+              })}
           </div>
         </section>
       )}

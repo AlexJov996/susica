@@ -19,6 +19,7 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.95.2",
     "@prisma/client": "^6.16.2",
     "@react-three/drei": "^10.6.1",
     "@react-three/fiber": "^9.3.0",

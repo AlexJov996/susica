@@ -26,6 +26,8 @@ model Family {
   clan        String   // enum-as-string: see comment above
   founderName String?
   story       String?  @db.Text
+  description String?  @db.Text   // full narrative from PDF re-ingestion
+  treeNumber  Int?
   pdfPages    String?
   heroImage   String?
   notes       String?  @db.Text
@@ -56,6 +58,7 @@ model Person {
   generation   Int      @default(0)
   siblingOrder Int      @default(0)
   notes        String?  @db.Text
+  bio          String?  @db.Text   // per-person narrative from PDF re-ingestion
 
   @@index([familyId, generation])
   @@index([parentId])

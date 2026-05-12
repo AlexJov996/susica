@@ -33,7 +33,8 @@ async function seedFamilies() {
     try {
       const raw = readFileSync(join(familiesDir, file), "utf-8");
       const parsed = parseFamilyMarkdown(file, raw);
-      const clan = resolveClan(file, clanIndex);
+      // Prefer clan from frontmatter (new ingestion), fall back to legacy index lookup
+      const clan = parsed.clan ?? resolveClan(file, clanIndex);
 
       const family = await prisma.family.create({
         data: {
@@ -43,6 +44,8 @@ async function seedFamilies() {
           clan,
           founderName: parsed.founderName,
           story: parsed.story,
+          description: parsed.description,
+          treeNumber: parsed.treeNumber,
           pdfPages: parsed.pdfPages,
           notes: parsed.notes,
           orderIndex: idx,
@@ -73,6 +76,7 @@ async function seedFamilies() {
             generation: p.generation,
             siblingOrder: p.siblingOrder,
             notes: p.notes,
+            bio: p.bio,
           },
         });
         tempToId.set(p.tempId, created.id);

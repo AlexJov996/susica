@@ -14,6 +14,8 @@ interface TierConfig {
   particleCount: number;
   antialias: boolean;
   prefersReducedMotion: boolean;
+  grassCount: number;
+  leafCount: number;
 }
 
 export function useDeviceTier(): TierConfig {
@@ -45,6 +47,8 @@ const DEFAULT_MID: TierConfig = {
   particleCount: 30,
   antialias: true,
   prefersReducedMotion: false,
+  grassCount: 1000,
+  leafCount: 80,
 };
 
 const TIER_CONFIG: Record<DeviceTier, TierConfig> = {
@@ -58,6 +62,8 @@ const TIER_CONFIG: Record<DeviceTier, TierConfig> = {
     particleCount: 0,
     antialias: false,
     prefersReducedMotion: false,
+    grassCount: 300,
+    leafCount: 30,
   },
   mid: DEFAULT_MID,
   high: {
@@ -70,5 +76,7 @@ const TIER_CONFIG: Record<DeviceTier, TierConfig> = {
     particleCount: 80,
     antialias: true,
     prefersReducedMotion: false,
+    grassCount: 2500,
+    leafCount: 150,
   },
 };

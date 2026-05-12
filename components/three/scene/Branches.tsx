@@ -3,6 +3,7 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame } from "@react-three/fiber";
+import { useTexture } from "@react-three/drei";
 import type { TreeNode } from "../hooks/useTreeLayout";
 
 interface Props {
@@ -21,6 +22,11 @@ interface Props {
  */
 export function Branches({ nodes, growthRef, radialSegments, tubularSegments }: Props) {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
+  const barkTexture = useTexture("/generated/textures/bark.webp", (tex) => {
+    const t = Array.isArray(tex) ? tex[0] : tex;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 4;
+  });
 
   const { geometry, material } = useMemo(() => {
     const positions: number[] = [];
@@ -108,6 +114,9 @@ export function Branches({ nodes, growthRef, radialSegments, tubularSegments }: 
         uColorBase: { value: new THREE.Color("#3a2a1f") },
         uColorTip: { value: new THREE.Color("#6b5234") },
         uColorGlow: { value: new THREE.Color("#d9b870") },
+        uBarkMap: { value: barkTexture },
+        uBarkRepeatU: { value: 2.0 }, // around branch
+        uBarkRepeatV: { value: 6.0 }, // along branch
       },
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
@@ -115,7 +124,7 @@ export function Branches({ nodes, growthRef, radialSegments, tubularSegments }: 
     });
 
     return { geometry: geom, material: mat };
-  }, [nodes, radialSegments, tubularSegments]);
+  }, [nodes, radialSegments, tubularSegments, barkTexture]);
 
   useFrame((state) => {
     if (materialRef.current) {
@@ -146,6 +155,7 @@ const VERTEX_SHADER = /* glsl */ `
   varying float vRevealEdge;
   varying vec3 vNormalW;
   varying vec3 vPosW;
+  varying vec2 vUv;
 
   void main() {
     // Per-branch normalized progress through its growth window
@@ -167,6 +177,7 @@ const VERTEX_SHADER = /* glsl */ `
     vec4 worldPos = modelMatrix * vec4(grown, 1.0);
     vPosW = worldPos.xyz;
     vNormalW = normalize(normalMatrix * normal);
+    vUv = uv;
     gl_Position = projectionMatrix * viewMatrix * worldPos;
   }
 `;
@@ -179,22 +190,36 @@ const FRAGMENT_SHADER = /* glsl */ `
   varying float vRevealEdge;
   varying vec3 vNormalW;
   varying vec3 vPosW;
+  varying vec2 vUv;
 
   uniform vec3 uColorBase;
   uniform vec3 uColorTip;
   uniform vec3 uColorGlow;
+  uniform sampler2D uBarkMap;
+  uniform float uBarkRepeatU;
+  uniform float uBarkRepeatV;
 
   void main() {
     if (vReveal < 0.001) discard;
 
-    // Bark color from base→tip
-    vec3 bark = mix(uColorBase, uColorTip, vLengthT * 0.7);
+    // Sample bark texture: U = around branch, V = along length
+    vec2 uv = vec2(vUv.x * uBarkRepeatU, vUv.y * uBarkRepeatV);
+    vec3 bark = texture2D(uBarkMap, uv).rgb;
 
-    // Cheap directional light
+    // Tint towards base/tip colors
+    vec3 tinted = bark * mix(uColorBase * 1.4, uColorTip * 1.6, vLengthT * 0.7);
+
+    // Pseudo-normal: derivative of luminance acts as a fake bump
+    float lum = dot(bark, vec3(0.299, 0.587, 0.114));
+    vec3 dx = vec3(dFdx(lum), 0.0, 0.0);
+    vec3 dy = vec3(0.0, 0.0, dFdy(lum));
+    vec3 perturbedNormal = normalize(vNormalW + (dx + dy) * 1.5);
+
     vec3 lightDir = normalize(vec3(0.4, 1.0, 0.6));
-    float diffuse = max(dot(vNormalW, lightDir), 0.0);
-    float ambient = 0.45;
-    vec3 lit = bark * (ambient + diffuse * 0.55);
+    float diffuse = max(dot(perturbedNormal, lightDir), 0.0);
+    float fill = max(dot(perturbedNormal, normalize(vec3(-0.5, 0.3, -0.7))), 0.0) * 0.25;
+    float ambient = 0.4;
+    vec3 lit = tinted * (ambient + diffuse * 0.7 + fill);
 
     // Growth tip glow
     lit += uColorGlow * vRevealEdge * 1.8;
