@@ -1,13 +1,16 @@
-// Sušica — DB schema. SQLite for local dev, Postgres for prod.
-// To switch to Postgres: change provider to "postgresql", `prisma migrate dev`.
+// Sušica — DB schema. PostgreSQL (Neon-backed Vercel Postgres for prod).
+// Local dev: connect to the same Neon DB or a local Postgres.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  // Pooled connection for runtime
+  url       = env("DATABASE_URL")
+  // Unpooled connection for migrations / db push (Neon-provided)
+  directUrl = env("POSTGRES_URL_NON_POOLING")
 }
 
 // Clan values (stored as string in SQLite, validated in app):
@@ -20,12 +23,12 @@ model Family {
   slug        String   @unique
   surname     String
   branch      String?
-  clan        String   // store as string to keep SQLite simple (Clan enum values)
+  clan        String   // enum-as-string: see comment above
   founderName String?
-  story       String?
+  story       String?  @db.Text
   pdfPages    String?
   heroImage   String?
-  notes       String?
+  notes       String?  @db.Text
   orderIndex  Int      @default(0)
   people      Person[]
   createdAt   DateTime @default(now())
@@ -52,7 +55,7 @@ model Person {
   location     String?
   generation   Int      @default(0)
   siblingOrder Int      @default(0)
-  notes        String?
+  notes        String?  @db.Text
 
   @@index([familyId, generation])
   @@index([parentId])
@@ -65,8 +68,8 @@ model HistoricalEra {
   era        String  // EraKind value
   startYear  Int?
   endYear    Int?
-  summary    String
-  body       String
+  summary    String  @db.Text
+  body       String  @db.Text
   heroImage  String?
   orderIndex Int     @default(0)
 }
