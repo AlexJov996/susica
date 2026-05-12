@@ -14,6 +14,24 @@
 
 ---
 
+## 2026-05-12 — Claude API 5MB image limit
+**Симптом:** Сваки позив `messages.create` са PDF страним PNG-ом враћа 400: `image exceeds 5 MB maximum: 9887328 bytes > 5242880 bytes`. Наши PNG-ови на 250 DPI су 8-10 MB.
+**Узрок:** Anthropic API има hard 5MB лимит на base64 inline слике (не документовано испред у скилу).
+**Поправка:** `scripts/pdf-claude-extract.ts:loadAndResize()` ресизе-ује до JPEG 85% qual ако је PNG преко 4.8MB safety margin-а. Шаље `image/jpeg` уместо `image/png` за велике слике.
+**Превенција:** Кад радиш са скенираним PDF страница преко vision API-ja, увек преконвертуј у JPEG ниже квалитета пре него што пошаљеш ако PNG прелази 5MB.
+
+## 2026-05-12 — tool_use input враћен као escaped JSON стринг
+**Симптом:** 2 од 50 страница вратиле `families` као escaped JSON string (`"families": "[\n  {\n    \"name\": ...`) уместо array of objects. JSON parsing у data-to-wiki падао.
+**Узрок:** Понекад LLM serializes complex nested structure као стринг unutар tool input уместо као native structure, посебно за дуге наративе са специјалним каракterima.
+**Поправка:** `scripts/fix-extracted.ts` детектује `typeof data.families === 'string'`, ради `JSON.parse` и преписује фајл. За неоправљиве случајеве re-extractuje страну.
+**Превенција:** Послe vision extraction-а, валидирај да су nested arrays заиста arrays, не strings. Re-extract any malformed pages.
+
+## 2026-05-12 — Парсер деривира surname из латиничног slug-a
+**Симптом:** На production-у показивано "banjkovic" уместо "Бањковић" у h1 наслову.
+**Узрок:** `parseFamily.ts` је користио `filename.split(/[\-]/)` за surname, али нови wiki фајлови имају Latin lowercase slug-ове. Cyrillic surname постоји у frontmatter `title` (нпр. "Породица Бањковић") али се није користио.
+**Поправка:** Парсер сада чита `title` regex-ом `/^Породица\s+(.+?)(?:\s*[—–-]\s*(.+))?$/` и користи први match group за surname, други за branch. Fallback на filename split ако нема `Породица X` формата.
+**Превенција:** Кад имена иду кроз slugify, увек чувај оригинал у frontmatter title; парсер мора да преферира title pre slug-a.
+
 ## 2026-05-12 — `process` функција сенчи глобал
 **Симптом:** `scripts/generate-images.ts` падао са `TypeError: Cannot read properties of undefined (reading 'GEMINI_API_KEY')` на линији `const API_KEY = process.env.GEMINI_API_KEY;`.
 **Узрок:** Скрипт је имао локалну `async function process(spec)` која се hoist-ује на врх CJS wrapper-а и сенчи `globalThis.process` — па `process.env` постаје undefined.
