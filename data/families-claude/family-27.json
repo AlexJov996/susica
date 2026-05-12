@@ -1,0 +1,197 @@
+{
+  "id": 27,
+  "halfPages": [
+    "100r",
+    "101l"
+  ],
+  "branch": "Ивић - Трајковић",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "ИВИЋ ТРАЈКО",
+  "name": "Трајковић",
+  "narrative": "Породица Ивић - Трајковић живела је у тешким условима. Одлазак Дејка у Америку није поправио стање, а бројној породици тешко је било обезбедити све што је неопходно за нормалне услове живота. Тек када су унуци Анђела стигли за рад и када су се запослили, стање се знатно поправило.\n\nГлигорије се у позним годинама иселио из Приштине у Суботицу.",
+  "people": [
+    {
+      "name": "ИВИЋ ТРАЈКО",
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "АНЂЕЛ",
+      "nickname": "Стана",
+      "parentName": "ИВИЋ ТРАЈКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ДЕЈКО",
+      "parentName": "ИВИЋ ТРАЈКО",
+      "isCasualty": false,
+      "notes": "иселио у Америку"
+    },
+    {
+      "name": "ТОДОР",
+      "parentName": "АНЂЕЛ",
+      "isCasualty": false
+    },
+    {
+      "name": "ЗОРКА",
+      "nickname": "Милатовић Н.",
+      "parentName": "АНЂЕЛ",
+      "isCasualty": false
+    },
+    {
+      "name": "ДРАГУТИН",
+      "nickname": "Вукосава",
+      "parentName": "АНЂЕЛ",
+      "isCasualty": false
+    },
+    {
+      "name": "КОСТАДИН",
+      "nickname": "Дафина",
+      "parentName": "АНЂЕЛ",
+      "isCasualty": false
+    },
+    {
+      "name": "ВОЈИН",
+      "nickname": "Наталија",
+      "parentName": "АНЂЕЛ",
+      "isCasualty": false
+    },
+    {
+      "name": "ВЕРИЦА",
+      "parentName": "ТОДОР",
+      "isCasualty": false
+    },
+    {
+      "name": "ГЛИГОРИЈЕ",
+      "nickname": "Милка",
+      "parentName": "ТОДОР",
+      "spouseName": "Милка",
+      "spouseBirth": 1930,
+      "isCasualty": false
+    },
+    {
+      "name": "ВЛАДИЦА",
+      "parentName": "ЗОРКА",
+      "isCasualty": false
+    },
+    {
+      "name": "НОВИЦА",
+      "nickname": "Зорка",
+      "parentName": "ЗОРКА",
+      "spouseBirth": 1947,
+      "isCasualty": false
+    },
+    {
+      "name": "БРАНИСЛАВ",
+      "nickname": "Радмила",
+      "parentName": "ЗОРКА",
+      "spouseBirth": 1949,
+      "isCasualty": false
+    },
+    {
+      "name": "МИРА",
+      "parentName": "КОСТАДИН",
+      "isCasualty": false
+    },
+    {
+      "name": "ДОБРИНКО",
+      "parentName": "КОСТАДИН",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВОРАД",
+      "parentName": "ВОЈИН",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВКА",
+      "parentName": "ВОЈИН",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЛКА",
+      "parentName": "ВОЈИН",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛОБОДАН",
+      "parentName": "ВОЈИН",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЛИЦА",
+      "parentName": "ВЛАДИЦА",
+      "birthYear": 1987,
+      "isCasualty": false
+    },
+    {
+      "name": "ТОМИЦА",
+      "parentName": "НОВИЦА",
+      "birthYear": 1982,
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАЂАНА",
+      "parentName": "БРАНИСЛАВ",
+      "birthYear": 1971,
+      "isCasualty": false
+    },
+    {
+      "name": "ДРАГАН",
+      "parentName": "БРАНИСЛАВ",
+      "birthYear": 1985,
+      "isCasualty": false
+    },
+    {
+      "name": "СУЗАНА",
+      "parentName": "БРАНИСЛАВ",
+      "birthYear": 1976,
+      "isCasualty": false
+    },
+    {
+      "name": "ГОРДАНА",
+      "parentName": "БРАНИСЛАВ",
+      "birthYear": 1979,
+      "isCasualty": false
+    },
+    {
+      "name": "МИКИ",
+      "nickname": "Стојанка",
+      "parentName": "ГЛИГОРИЈЕ",
+      "birthYear": 1957,
+      "spouseBirth": 1958,
+      "isCasualty": false
+    },
+    {
+      "name": "ЈОВИЦА",
+      "nickname": "Слађана",
+      "parentName": "ГЛИГОРИЈЕ",
+      "birthYear": 1961,
+      "spouseBirth": 1962,
+      "isCasualty": false
+    },
+    {
+      "name": "ГРАДИМИРКА",
+      "parentName": "ГЛИГОРИЈЕ",
+      "birthYear": 1963,
+      "isCasualty": false
+    },
+    {
+      "name": "КОВИЉКА",
+      "parentName": "ГЛИГОРИЈЕ",
+      "birthYear": 1969,
+      "isCasualty": false
+    },
+    {
+      "name": "ГОРДАН",
+      "parentName": "ЈОВИЦА",
+      "isCasualty": false
+    },
+    {
+      "name": "САША",
+      "parentName": "ЈОВИЦА",
+      "isCasualty": false
+    }
+  ],
+  "treeNumber": 27
+}

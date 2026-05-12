@@ -1,0 +1,344 @@
+{
+  "id": 18,
+  "halfPages": [
+    "93l",
+    "93r",
+    "94l"
+  ],
+  "branch": "Јовановић",
+  "clan": "MARKOVCANI",
+  "founderName": "Тирко",
+  "name": "Јовановић",
+  "treeNumber": 18,
+  "narrative": "Породица Јовановић је огранак рода Марковчана, са заједничким родоначелником Тирком (заједничко стабло са Петковићима и Петровићима). Трећи Тирков син Јован је родоначелник Јовановића. Не зна се име оца Лазару, Младену, Стојану и Заки, а мајка их је звала својим презименом — потомци Јованових синова носе његово име.\n\nСем Лазара, остали потомци немају потомке. Лазарова и Павкина година рођења није позната, а Павка је умрла 1956. Лазар је погинуо у Првом светском рату 1914. године. Сви су изгинули пре и за време балканских ратова.\n\nПородица се бавила различитим занимањима: висококвалификовани бравари, миличионери, столари, металостругари, електричари, медицински техничари и електротехничари. Многи чланови су удати или живе у Грачаници, Приштини, Крушевцу, Сушици и Бољевцу. Више чланова породице страдало је у саобраћајним несрећама.",
+  "people": [
+    {
+      "name": "Тирко",
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "Јован",
+      "isCasualty": false,
+      "parentName": "Тирко"
+    },
+    {
+      "name": "Лазар",
+      "isCasualty": true,
+      "parentName": "Јован",
+      "deathYear": 1914,
+      "notes": "погинуо у Првом светском рату 1914."
+    },
+    {
+      "name": "Младен",
+      "isCasualty": true,
+      "parentName": "Јован",
+      "notes": "изгинуо у балканским ратовима"
+    },
+    {
+      "name": "Стојан",
+      "isCasualty": true,
+      "parentName": "Јован",
+      "notes": "изгинуо у балканским ратовима"
+    },
+    {
+      "name": "Зака",
+      "isCasualty": true,
+      "parentName": "Јован",
+      "notes": "изгинула у балканским ратовима"
+    },
+    {
+      "name": "Јовановић Стевка",
+      "isCasualty": false,
+      "parentName": "Лазар",
+      "spouseName": "Павка",
+      "spouseDeath": 1956
+    },
+    {
+      "name": "Радивоје Милија",
+      "isCasualty": false,
+      "parentName": "Јовановић Стевка"
+    },
+    {
+      "name": "Милутин Јованка",
+      "isCasualty": false,
+      "parentName": "Јовановић Стевка",
+      "birthYear": 1928,
+      "spouseBirth": 1930
+    },
+    {
+      "name": "Ђорђе Мирослава",
+      "isCasualty": false,
+      "parentName": "Јовановић Стевка"
+    },
+    {
+      "name": "Димитрије Драгица",
+      "isCasualty": false,
+      "parentName": "Јовановић Стевка"
+    },
+    {
+      "name": "Радивоје",
+      "isCasualty": false,
+      "parentName": "Милутин Јованка"
+    },
+    {
+      "name": "Трифко Сављана",
+      "isCasualty": false,
+      "parentName": "Милутин Јованка"
+    },
+    {
+      "name": "Радомир Роса",
+      "isCasualty": false,
+      "parentName": "Милутин Јованка",
+      "birthYear": 1935
+    },
+    {
+      "name": "Драгомир",
+      "isCasualty": true,
+      "parentName": "Милутин Јованка",
+      "birthYear": 1938,
+      "notes": "милиционер, погинуо у саобраћајној несрећи 1970."
+    },
+    {
+      "name": "Светомир Достана",
+      "isCasualty": false,
+      "parentName": "Радомир Роса",
+      "birthYear": 1935
+    },
+    {
+      "name": "Радивоје Милија",
+      "isCasualty": false,
+      "parentName": "Радомир Роса",
+      "birthYear": 1937
+    },
+    {
+      "name": "Томица Зорица",
+      "isCasualty": false,
+      "parentName": "Радомир Роса",
+      "birthYear": 1954
+    },
+    {
+      "name": "Александар Љубица",
+      "isCasualty": false,
+      "parentName": "Радомир Роса",
+      "birthYear": 1944
+    },
+    {
+      "name": "Бисерка",
+      "isCasualty": false,
+      "parentName": "Светомир Достана"
+    },
+    {
+      "name": "Дејан",
+      "isCasualty": false,
+      "parentName": "Светомир Достана"
+    },
+    {
+      "name": "Соња",
+      "isCasualty": false,
+      "parentName": "Светомир Достана"
+    },
+    {
+      "name": "Драган Виолета",
+      "isCasualty": false,
+      "parentName": "Бисерка"
+    },
+    {
+      "name": "Влада",
+      "isCasualty": false,
+      "parentName": "Драган Виолета"
+    },
+    {
+      "name": "Иван",
+      "isCasualty": false,
+      "parentName": "Драган Виолета"
+    },
+    {
+      "name": "Душица",
+      "isCasualty": false,
+      "parentName": "Радивоје Милија"
+    },
+    {
+      "name": "Зорица",
+      "isCasualty": false,
+      "parentName": "Радивоје Милија"
+    },
+    {
+      "name": "Драган",
+      "isCasualty": false,
+      "parentName": "Радивоје Милија"
+    },
+    {
+      "name": "Сваћана",
+      "isCasualty": false,
+      "parentName": "Зорица",
+      "notes": "запис из дијаграма"
+    },
+    {
+      "name": "Љубиша Јасмина",
+      "isCasualty": false,
+      "parentName": "Томица Зорица"
+    },
+    {
+      "name": "Стефан",
+      "isCasualty": false,
+      "parentName": "Љубиша Јасмина"
+    },
+    {
+      "name": "Слободан",
+      "isCasualty": false,
+      "parentName": "Томица Зорица"
+    },
+    {
+      "name": "Лазар",
+      "isCasualty": false,
+      "parentName": "Слободан"
+    },
+    {
+      "name": "Катарина",
+      "isCasualty": false,
+      "parentName": "Радивоје"
+    },
+    {
+      "name": "Бобан",
+      "isCasualty": false,
+      "parentName": "Радивоје"
+    },
+    {
+      "name": "Даниела",
+      "isCasualty": false,
+      "parentName": "Радивоје"
+    },
+    {
+      "name": "Александра",
+      "isCasualty": false,
+      "parentName": "Љубиша Јасмина"
+    },
+    {
+      "name": "Миланa",
+      "isCasualty": false,
+      "parentName": "Александар Љубица"
+    },
+    {
+      "name": "Надица",
+      "isCasualty": false,
+      "parentName": "Александар Љубица"
+    },
+    {
+      "name": "Мирослав",
+      "isCasualty": false,
+      "parentName": "Александар Љубица"
+    },
+    {
+      "name": "Љиљана",
+      "isCasualty": false,
+      "parentName": "Александар Љубица"
+    },
+    {
+      "name": "Сваћана",
+      "isCasualty": false,
+      "parentName": "Александар Љубица"
+    },
+    {
+      "name": "Иванa",
+      "isCasualty": false,
+      "parentName": "Трифко Сављана"
+    },
+    {
+      "name": "Мирослав",
+      "isCasualty": false,
+      "parentName": "Трифко Сављана"
+    },
+    {
+      "name": "Ненад Милица",
+      "isCasualty": false,
+      "parentName": "Трифко Сављана"
+    },
+    {
+      "name": "Живоjин Султана",
+      "isCasualty": false,
+      "parentName": "Трифко Сављана"
+    },
+    {
+      "name": "Павка",
+      "isCasualty": false,
+      "parentName": "Трифко Сављана"
+    },
+    {
+      "name": "Александра",
+      "isCasualty": false,
+      "parentName": "Ненад Милица"
+    },
+    {
+      "name": "Мирослава",
+      "isCasualty": false,
+      "parentName": "Ненад Милица"
+    },
+    {
+      "name": "Филип",
+      "isCasualty": false,
+      "parentName": "Ненад Милица"
+    },
+    {
+      "name": "Феђа",
+      "isCasualty": false,
+      "parentName": "Ненад Милица"
+    },
+    {
+      "name": "Марко",
+      "isCasualty": false,
+      "parentName": "Живоjин Султана"
+    },
+    {
+      "name": "Милица",
+      "isCasualty": false,
+      "parentName": "Живоjин Султана"
+    },
+    {
+      "name": "Братислав Маринa",
+      "isCasualty": false,
+      "parentName": "Радивоје Милија"
+    },
+    {
+      "name": "Весна",
+      "isCasualty": false,
+      "parentName": "Братислав Маринa"
+    },
+    {
+      "name": "Јасмина",
+      "isCasualty": false,
+      "parentName": "Братислав Маринa"
+    },
+    {
+      "name": "Сунчица",
+      "isCasualty": false,
+      "parentName": "Братислав Маринa"
+    },
+    {
+      "name": "Вишња",
+      "isCasualty": false,
+      "parentName": "Братислав Маринa"
+    },
+    {
+      "name": "Бојана",
+      "isCasualty": false,
+      "parentName": "Радомир Роса"
+    },
+    {
+      "name": "Лазар",
+      "isCasualty": false,
+      "parentName": "Радомир Роса"
+    },
+    {
+      "name": "Даниела",
+      "isCasualty": false,
+      "parentName": "Бојана"
+    },
+    {
+      "name": "Тихомир",
+      "isCasualty": false,
+      "parentName": "Радивоје Милија",
+      "birthYear": 1941
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "id": 9,
+  "halfPages": [
+    "81l",
+    "81r",
+    "82l"
+  ],
+  "branch": "Трајка",
+  "clan": "RAJKOVCANI",
+  "founderName": "ПАЛЕЈА",
+  "name": "Андрејевић",
+  "narrative": "Претпоставља се да између Рајка и Димитрија Поповића - Митра недостају још два до три колена - појаса да би цео родослов био повезан. Ни за Димитрија као ни за Палеју и Рајка не зна се када су живели и колико и са киме су они били у сродству. Без обзира на ту мањкавост дато је оно што се зна да би се сачувало од заборава.\n\nПородица Андрејевић Трајка била је типично патријархална. Имали су шест синова. Стевко је ожењен Милом, Свавољуб Славицом, Павле Сандром, Трајко Душком (Душицом), а Цветка - Вуја и Ружа.\n\nИлија и Милка имају петоро деце. Свободан се оженио Јагодом Јевтић из Сушице. Властимир се оженио Стојанком (Таком) и Живојином. Између два светска рата ова бројна патријархална заједница живела је у љубави и слози. Од шесторо браће само је Димитрије изучио машинбраварски занат у Скопљу и извесно време тамо живео.\n\nБлагоје је у периоду између два рата био писар, док су се остала браћа и њихови укућани бавили земљорадњом. Како је Благоје бројну заједницу требало нахранити, то је најстарији брат Станоје за време окупације био воденичар у тзв. „Белој воденици\" изнад Грачанице, где су га балисти убили 1944. године. Да би трагедија била већа, и његовог сина Боривоја убили су исте године.\n\nАндрејевић Петар (Пера - пушкар) имао је шесторо деце. Стојан је имао сина Тодора, а Тодор сина Стојана који има сина Бошка и ћерку Сафку.",
+  "treeNumber": 9,
+  "people": [
+    {
+      "name": "ПАЛЕЈА",
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "РАЈКО",
+      "parentName": "ПАЛЕЈА",
+      "isCasualty": false
+    },
+    {
+      "name": "ПОПОВИЋ ДИМИТРИЈЕ",
+      "parentName": "РАЈКО",
+      "isCasualty": false
+    },
+    {
+      "name": "АНДРЕЈ",
+      "parentName": "ПОПОВИЋ ДИМИТРИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ПЕТАР",
+      "parentName": "ПОПОВИЋ ДИМИТРИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "СТОЈАН",
+      "parentName": "ПОПОВИЋ ДИМИТРИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ТОДОР",
+      "parentName": "ПОПОВИЋ ДИМИТРИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "АНДРЕЈЕВИЋ ТРАЈКО",
+      "nickname": "Марта",
+      "parentName": "ПОПОВИЋ ДИМИТРИЈЕ",
+      "birthYear": 1865,
+      "deathYear": 1929,
+      "spouseName": "Марта",
+      "spouseBirth": 1866,
+      "spouseDeath": 1938,
+      "isCasualty": false
+    },
+    {
+      "name": "СТАНОЈЕ",
+      "nickname": "Љуба",
+      "parentName": "АНДРЕЈЕВИЋ ТРАЈКО",
+      "birthYear": 1894,
+      "deathYear": 1944,
+      "spouseName": "Љуба",
+      "isCasualty": true,
+      "notes": "убили балисти 1944"
+    },
+    {
+      "name": "ДИМИТРИЈЕ",
+      "nickname": "Мариша/Перса",
+      "parentName": "АНДРЕЈЕВИЋ ТРАЈКО",
+      "birthYear": 1910,
+      "deathYear": 1990,
+      "spouseName": "Мариша/Перса",
+      "isCasualty": false
+    },
+    {
+      "name": "БЛАГОЈЕ",
+      "nickname": "Јордана",
+      "parentName": "АНДРЕЈЕВИЋ ТРАЈКО",
+      "birthYear": 1967,
+      "deathYear": 1980,
+      "spouseName": "Јордана",
+      "isCasualty": false
+    },
+    {
+      "name": "ЈЕВТА",
+      "nickname": "Јелисавета",
+      "parentName": "АНДРЕЈЕВИЋ ТРАЈКО",
+      "birthYear": 1901,
+      "deathYear": 1990,
+      "spouseName": "Јелисавета",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЛАН",
+      "nickname": "Ружа",
+      "parentName": "АНДРЕЈЕВИЋ ТРАЈКО",
+      "birthYear": 1917,
+      "deathYear": 1990,
+      "spouseName": "Ружа",
+      "isCasualty": false
+    },
+    {
+      "name": "ИЛИЈА",
+      "nickname": "Милка",
+      "parentName": "АНДРЕЈЕВИЋ ТРАЈКО",
+      "birthYear": 1912,
+      "deathYear": 1985,
+      "spouseName": "Милка",
+      "isCasualty": false
+    },
+    {
+      "name": "БОРИВОЈЕ",
+      "parentName": "СТАНОЈЕ",
+      "birthYear": 1924,
+      "deathYear": 1944,
+      "isCasualty": true,
+      "notes": "убијен 1944"
+    },
+    {
+      "name": "ТОМИСЛАВ",
+      "nickname": "Ковиљка",
+      "parentName": "ЈЕВТА",
+      "spouseName": "Ковиљка",
+      "isCasualty": false
+    },
+    {
+      "name": "ТОДОРКА",
+      "parentName": "ЈЕВТА",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВОЈИН",
+      "nickname": "Божидарка/Миланка",
+      "parentName": "ЈЕВТА",
+      "spouseName": "Божидарка/Миланка",
+      "isCasualty": false
+    },
+    {
+      "name": "СТОЈАНКА",
+      "parentName": "ЈЕВТА",
+      "isCasualty": false
+    },
+    {
+      "name": "НАДЕЖДА",
+      "parentName": "ДИМИТРИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЛИЦА",
+      "parentName": "ДИМИТРИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "БОРИВОЈЕ",
+      "nickname": "Цвета",
+      "parentName": "БЛАГОЈЕ",
+      "spouseName": "Цвета",
+      "isCasualty": false
+    },
+    {
+      "name": "БОРИВОЈЕ",
+      "nickname": "Јеленка",
+      "parentName": "БЛАГОЈЕ",
+      "spouseName": "Јеленка",
+      "isCasualty": false
+    },
+    {
+      "name": "АЈКА",
+      "parentName": "МИЛАН",
+      "isCasualty": false
+    },
+    {
+      "name": "ЦВЕТА",
+      "parentName": "МИЛАН",
+      "isCasualty": false
+    },
+    {
+      "name": "ИВАН",
+      "parentName": "МИЛАН",
+      "isCasualty": false
+    },
+    {
+      "name": "ЈЕЛЕНА",
+      "parentName": "БОРИВОЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "СТОЈАН",
+      "parentName": "ТОДОР",
+      "isCasualty": false
+    },
+    {
+      "name": "БОШКО",
+      "parentName": "СТОЈАН",
+      "isCasualty": false
+    },
+    {
+      "name": "ТРАЈКО",
+      "nickname": "Мира",
+      "parentName": "СТОЈАН",
+      "spouseName": "Мира",
+      "isCasualty": false
+    },
+    {
+      "name": "ВЕСНА",
+      "parentName": "ТРАЈКО",
+      "isCasualty": false
+    },
+    {
+      "name": "БРАНКА",
+      "parentName": "ТРАЈКО",
+      "isCasualty": false
+    },
+    {
+      "name": "САФКА",
+      "parentName": "СТОЈАН",
+      "isCasualty": false
+    },
+    {
+      "name": "БОШКО",
+      "nickname": "Јордана",
+      "parentName": "ТРАЈКО",
+      "spouseName": "Јордана",
+      "isCasualty": false
+    },
+    {
+      "name": "АНДРЕЈЕВИЋ ПЕТАР",
+      "nickname": "Пера-пушкар",
+      "parentName": "АНДРЕЈ",
+      "isCasualty": false
+    },
+    {
+      "name": "БАТА",
+      "parentName": "АНДРЕЈЕВИЋ ПЕТАР",
+      "isCasualty": false
+    },
+    {
+      "name": "НЕГОСАВА",
+      "parentName": "АНДРЕЈЕВИЋ ПЕТАР",
+      "isCasualty": false
+    },
+    {
+      "name": "СТРАШКО",
+      "parentName": "АНДРЕЈЕВИЋ ПЕТАР",
+      "isCasualty": false
+    },
+    {
+      "name": "ДЕСА",
+      "parentName": "АНДРЕЈЕВИЋ ПЕТАР",
+      "isCasualty": false
+    },
+    {
+      "name": "ВЛАДА",
+      "parentName": "АНДРЕЈЕВИЋ ПЕТАР",
+      "isCasualty": false
+    },
+    {
+      "name": "РАДА",
+      "parentName": "АНДРЕЈЕВИЋ ПЕТАР",
+      "isCasualty": false
+    },
+    {
+      "name": "АЛЕКСАНДАР",
+      "parentName": "БАТА",
+      "isCasualty": false
+    },
+    {
+      "name": "ПРЕДРАГ",
+      "parentName": "СТРАШКО",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАВЈАНА",
+      "parentName": "СТРАШКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ЛАЛЕ",
+      "parentName": "СТОЈАН",
+      "isCasualty": false
+    },
+    {
+      "name": "РАЈКО",
+      "parentName": "ЛАЛЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "МАРКО",
+      "parentName": "ЛАЛЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ЦАЦИ",
+      "parentName": "ЛАЛЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ДУЦА",
+      "parentName": "ЛАЛЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ЗАГА",
+      "parentName": "ЛАЛЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "СРЕЋКО",
+      "parentName": "ЛАЛЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "БОРА",
+      "parentName": "РАЈКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ТОМА",
+      "parentName": "МАРКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ДОЦИН",
+      "parentName": "ЦАЦИ",
+      "isCasualty": false
+    },
+    {
+      "name": "МИРА",
+      "parentName": "ТОДОР",
+      "isCasualty": false
+    },
+    {
+      "name": "СТАНОЈЕ",
+      "parentName": "ТОДОР",
+      "isCasualty": false
+    },
+    {
+      "name": "ВЛАДАН",
+      "parentName": "СТАНОЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "МЛАЂАН",
+      "parentName": "СТАНОЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ИВИЦА",
+      "parentName": "ВЛАДАН",
+      "isCasualty": false
+    },
+    {
+      "name": "НОВИЦА",
+      "parentName": "ВЛАДАН",
+      "isCasualty": false
+    },
+    {
+      "name": "ДРАШКО",
+      "parentName": "ИВИЦА",
+      "isCasualty": false
+    },
+    {
+      "name": "НЕМАЊА",
+      "parentName": "НОВИЦА",
+      "isCasualty": false
+    },
+    {
+      "name": "ВУЛКАН",
+      "parentName": "МЛАЂАН",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЈА",
+      "parentName": "АНДРЕЈ",
+      "isCasualty": false
+    },
+    {
+      "name": "САША",
+      "parentName": "МИЈА",
+      "isCasualty": false
+    },
+    {
+      "name": "БУБА",
+      "parentName": "МИЈА",
+      "isCasualty": false
+    },
+    {
+      "name": "ГОРДАН",
+      "parentName": "МИЈА",
+      "isCasualty": false
+    },
+    {
+      "name": "РАНКО",
+      "parentName": "МИЈА",
+      "isCasualty": false
+    },
+    {
+      "name": "ДРАГАН",
+      "parentName": "САША",
+      "isCasualty": false
+    },
+    {
+      "name": "ГРАДИМИР",
+      "parentName": "БУБА",
+      "isCasualty": false
+    },
+    {
+      "name": "ЗОРАН",
+      "parentName": "ГОРДАН",
+      "isCasualty": false
+    },
+    {
+      "name": "ВУК",
+      "parentName": "ГОРДАН",
+      "isCasualty": false
+    },
+    {
+      "name": "МАРКО",
+      "parentName": "РАНКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ДУШАН",
+      "parentName": "РАНКО",
+      "isCasualty": false
+    },
+    {
+      "name": "БОШКО",
+      "parentName": "АНДРЕЈ",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВА",
+      "parentName": "АНДРЕЈ",
+      "isCasualty": false
+    },
+    {
+      "name": "ДУШКО",
+      "parentName": "АНДРЕЈ",
+      "isCasualty": false
+    },
+    {
+      "name": "ЗОРКА",
+      "parentName": "АНДРЕЈ",
+      "isCasualty": false
+    },
+    {
+      "name": "МИРА",
+      "parentName": "АНДРЕЈ",
+      "isCasualty": false
+    },
+    {
+      "name": "ДОЦИН",
+      "parentName": "АНДРЕЈ",
+      "isCasualty": false
+    },
+    {
+      "name": "ДАРА",
+      "parentName": "АНДРЕЈ",
+      "isCasualty": false
+    },
+    {
+      "name": "САВА",
+      "parentName": "АНДРЕЈ",
+      "isCasualty": false
+    }
+  ]
+}

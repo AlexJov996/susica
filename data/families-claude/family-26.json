@@ -1,0 +1,220 @@
+{
+  "id": 26,
+  "halfPages": [
+    "100l"
+  ],
+  "name": "Милатовић",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Риста",
+  "people": [
+    {
+      "name": "Риста",
+      "parentName": null,
+      "birthYear": 1855,
+      "deathYear": 1940,
+      "spouseName": "Кана",
+      "spouseBirth": 1860,
+      "spouseDeath": 1935,
+      "isCasualty": false
+    },
+    {
+      "name": "Стана",
+      "parentName": "Риста",
+      "birthYear": 1884,
+      "deathYear": 1937,
+      "spouseName": "Зорка Трајковић",
+      "isCasualty": false,
+      "notes": "удата за Зорка Трајковића из Сушице"
+    },
+    {
+      "name": "Нестар",
+      "parentName": "Риста",
+      "birthYear": 1902,
+      "deathYear": 1988,
+      "spouseName": "Данка",
+      "isCasualty": false
+    },
+    {
+      "name": "Бис",
+      "parentName": "Риста",
+      "birthYear": 1904,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Милорад",
+      "parentName": "Нестар",
+      "birthYear": 1933,
+      "deathYear": null,
+      "spouseName": "Милка",
+      "spouseBirth": 1934,
+      "isCasualty": false
+    },
+    {
+      "name": "Бранка",
+      "parentName": "Нестар",
+      "birthYear": 1935,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Милорада",
+      "parentName": "Нестар",
+      "birthYear": 1935,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Милета",
+      "parentName": "Нестар",
+      "birthYear": 1937,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Власта",
+      "parentName": "Нестар",
+      "birthYear": 1947,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Биљана",
+      "parentName": "Нестар",
+      "birthYear": 1937,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Мирјана",
+      "parentName": "Нестар",
+      "birthYear": 1945,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Драгослава",
+      "parentName": "Милорад",
+      "birthYear": 1960,
+      "deathYear": null,
+      "spouseName": "Милица",
+      "isCasualty": false
+    },
+    {
+      "name": "Момира",
+      "parentName": "Милорад",
+      "birthYear": 1962,
+      "deathYear": null,
+      "spouseName": "Снежана",
+      "spouseBirth": 1971,
+      "isCasualty": false
+    },
+    {
+      "name": "Јованка",
+      "parentName": "Милорад",
+      "birthYear": 1951,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Голупка",
+      "parentName": "Милорад",
+      "birthYear": 1958,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Радослав",
+      "parentName": "Драгослава",
+      "birthYear": 1991,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Никола",
+      "parentName": "Драгослава",
+      "birthYear": 1993,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Бранко",
+      "parentName": "Момира",
+      "birthYear": 1960,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Живана",
+      "parentName": "Момира",
+      "birthYear": null,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Зоран",
+      "parentName": "Бранко",
+      "birthYear": 1965,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Миле",
+      "parentName": "Бранко",
+      "birthYear": null,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Милева",
+      "parentName": "Бранко",
+      "birthYear": 1933,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Срећко",
+      "parentName": "Милева",
+      "birthYear": 1953,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Славица",
+      "parentName": "Милева",
+      "birthYear": 1955,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Гордана",
+      "parentName": "Милева",
+      "birthYear": 1960,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Риста (млади)",
+      "parentName": "Срећко",
+      "birthYear": 1987,
+      "deathYear": null,
+      "isCasualty": false,
+      "notes": "син Срећков"
+    },
+    {
+      "name": "Милијана",
+      "parentName": "Славица",
+      "birthYear": 1972,
+      "deathYear": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Лулијана",
+      "parentName": "Славица",
+      "birthYear": 1973,
+      "deathYear": null,
+      "isCasualty": false
+    }
+  ],
+  "narrative": "Породица Милатовић живела је у скромним и тешким условима, али су деца одрастала и запошљавала се. Син Милорад је уз домаћинство успео да заврши вишу економску школу и значајно унапреди своје домаћинство.\n\nБио је и одборник села, дајући велики допринос заједници. Штета је што му је син Нестар умро млад. Нестар је био добро емотиван, али честит и поштен човек, никако се није мирио с неправдом, већ ју је јавно износио.\n\nЗбог тога је с једне стране био прогањан, а с друге поштован и цењен од свих добрих људи."
+}

@@ -1,0 +1,166 @@
+{
+  "id": 28,
+  "halfPages": [
+    "101l",
+    "101r"
+  ],
+  "branch": "Зафир",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Стевић Зафир",
+  "name": "Стевић",
+  "narrative": "Стевић Зафир (1875-1929) имао је брата Николу. У селу их зову Словињци, јер су се доселили из Словиње 1901. године, а пореклом су из Гњиланске Мораве.\\n\\nПородица Стевић слави Св. Архангела. Живели су веома мирно и повучено. Много су ценили искреност, поштење и правду и као такви уживали поштовање свих у селу.",
+  "treeNumber": 28,
+  "people": [
+    {
+      "name": "Стевић Зафир",
+      "nickname": "Босиљка",
+      "spouseName": "Босиљка",
+      "birthYear": 1875,
+      "deathYear": 1929,
+      "spouseBirth": 1880,
+      "spouseDeath": 1948,
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Коста",
+      "nickname": "Стана",
+      "spouseName": "Стана",
+      "birthYear": 1897,
+      "deathYear": 1957,
+      "spouseBirth": 1898,
+      "spouseDeath": 1989,
+      "parentName": "Стевић Зафир",
+      "isCasualty": false
+    },
+    {
+      "name": "Цвета",
+      "birthYear": 1907,
+      "deathYear": 1949,
+      "parentName": "Стевић Зафир",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелица",
+      "birthYear": 1927,
+      "parentName": "Коста",
+      "isCasualty": false
+    },
+    {
+      "name": "Божидар",
+      "nickname": "Будимка",
+      "spouseName": "Будимка",
+      "birthYear": 1921,
+      "deathYear": 1990,
+      "spouseBirth": 1923,
+      "parentName": "Коста",
+      "isCasualty": false
+    },
+    {
+      "name": "Сребра",
+      "birthYear": 1934,
+      "parentName": "Коста",
+      "isCasualty": false
+    },
+    {
+      "name": "Слободан",
+      "nickname": "Јованка",
+      "spouseName": "Јованка",
+      "birthYear": 1938,
+      "spouseBirth": 1938,
+      "parentName": "Коста",
+      "isCasualty": false
+    },
+    {
+      "name": "Момчило",
+      "nickname": "Славица",
+      "spouseName": "Славица",
+      "birthYear": 1947,
+      "spouseBirth": 1947,
+      "parentName": "Божидар",
+      "isCasualty": false
+    },
+    {
+      "name": "Нада",
+      "birthYear": 1951,
+      "parentName": "Божидар",
+      "isCasualty": false
+    },
+    {
+      "name": "Јоргованка",
+      "birthYear": 1955,
+      "parentName": "Божидар",
+      "isCasualty": false
+    },
+    {
+      "name": "Славиша",
+      "nickname": "Виолета",
+      "spouseName": "Виолета",
+      "birthYear": 1949,
+      "spouseBirth": 1949,
+      "parentName": "Божидар",
+      "isCasualty": false
+    },
+    {
+      "name": "Јованка",
+      "birthYear": 1953,
+      "parentName": "Божидар",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелена",
+      "birthYear": 1964,
+      "parentName": "Слободан",
+      "isCasualty": false
+    },
+    {
+      "name": "Радица",
+      "birthYear": 1966,
+      "parentName": "Слободан",
+      "isCasualty": false
+    },
+    {
+      "name": "Златко",
+      "birthYear": 1968,
+      "deathYear": 1975,
+      "parentName": "Слободан",
+      "isCasualty": false
+    },
+    {
+      "name": "Горан",
+      "birthYear": 1970,
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Никола",
+      "birthYear": 1972,
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Марина",
+      "birthYear": 1975,
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Мирослав",
+      "birthYear": 1975,
+      "parentName": "Славиша",
+      "isCasualty": false
+    },
+    {
+      "name": "Немања",
+      "birthYear": 1977,
+      "parentName": "Славиша",
+      "isCasualty": false
+    },
+    {
+      "name": "Лазар",
+      "birthYear": 1979,
+      "parentName": "Славиша",
+      "isCasualty": false
+    }
+  ]
+}

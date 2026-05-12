@@ -1,0 +1,167 @@
+{
+  "id": 24,
+  "halfPages": [
+    "99l"
+  ],
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Ставра Танасковић",
+  "name": "Танасковић",
+  "narrative": "Ставру Танасковића (1895-1945) је мајка Боја довела у кућу. Био је ожењен Јегликом (1898-1954) и са њом имао четворо деце: Стану, Радета, Павла и Драгутина. Стана је удата у Горњој Гуштерици.\\n\\nРаде је био ожењен Борком (1924) и имали су три сина: Мирка, Игњата и Момија. Мирко је млад умро; био је врстан стручњак, изузетно вредан и паметан младић и као инжињер био посебно значајан и потребан. Игњат се оженио Ваном (1948), а Моми Јованком (1950).\\n\\nПавле се оженио Митром Крстић из Сушице (рођена 1931) и имали су петоро деце. Драгутин се оженио Момирком (1936) и имају два сина — Рашу и Новицу. Новица је ожењен Лалицом (1960) и са њом има троје деце.",
+  "treeNumber": 24,
+  "people": [
+    {
+      "name": "Ставра Танасковић",
+      "nickname": "Јеглика",
+      "birthYear": 1895,
+      "deathYear": 1945,
+      "spouseName": "Јеглика",
+      "spouseBirth": 1898,
+      "spouseDeath": 1954,
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Раде",
+      "nickname": "Борка",
+      "birthYear": 1923,
+      "deathYear": 1955,
+      "spouseName": "Борка",
+      "spouseBirth": 1924,
+      "parentName": "Ставра Танасковић",
+      "isCasualty": false
+    },
+    {
+      "name": "Стана",
+      "birthYear": 1922,
+      "parentName": "Ставра Танасковић",
+      "notes": "удата у Горњој Гуштерици",
+      "isCasualty": false
+    },
+    {
+      "name": "Павле",
+      "nickname": "Митра",
+      "birthYear": 1930,
+      "spouseName": "Митра Крстић",
+      "spouseBirth": 1931,
+      "parentName": "Ставра Танасковић",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгутин",
+      "nickname": "Момирка",
+      "birthYear": 1934,
+      "spouseName": "Момирка",
+      "spouseBirth": 1936,
+      "parentName": "Ставра Танасковић",
+      "isCasualty": false
+    },
+    {
+      "name": "Мирко",
+      "birthYear": 1945,
+      "deathYear": 1989,
+      "parentName": "Раде",
+      "isCasualty": false
+    },
+    {
+      "name": "Игњат",
+      "nickname": "Вана",
+      "birthYear": 1948,
+      "spouseName": "Вана",
+      "spouseBirth": 1948,
+      "parentName": "Раде",
+      "isCasualty": false
+    },
+    {
+      "name": "Моми",
+      "nickname": "Јованка",
+      "birthYear": 1950,
+      "spouseName": "Јованка",
+      "spouseBirth": 1950,
+      "parentName": "Раде",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелена",
+      "parentName": "Моми",
+      "isCasualty": false
+    },
+    {
+      "name": "Милорад",
+      "parentName": "Моми",
+      "isCasualty": false
+    },
+    {
+      "name": "Мића",
+      "parentName": "Моми",
+      "isCasualty": false
+    },
+    {
+      "name": "Немања",
+      "parentName": "Моми",
+      "isCasualty": false
+    },
+    {
+      "name": "Радојица",
+      "nickname": "Сунка",
+      "birthYear": 1956,
+      "parentName": "Павле",
+      "isCasualty": false
+    },
+    {
+      "name": "Љуба",
+      "nickname": "Суза",
+      "birthYear": 1958,
+      "parentName": "Павле",
+      "isCasualty": false
+    },
+    {
+      "name": "Славица",
+      "birthYear": 1954,
+      "parentName": "Павле",
+      "isCasualty": false
+    },
+    {
+      "name": "Жика",
+      "birthYear": 1963,
+      "parentName": "Павле",
+      "isCasualty": false
+    },
+    {
+      "name": "Љубинка",
+      "birthYear": 1949,
+      "parentName": "Павле",
+      "isCasualty": false
+    },
+    {
+      "name": "Раша",
+      "birthYear": 1958,
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Новица",
+      "nickname": "Лалица",
+      "birthYear": 1960,
+      "spouseName": "Лалица",
+      "spouseBirth": 1960,
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Даница",
+      "parentName": "Новица",
+      "isCasualty": false
+    },
+    {
+      "name": "Марко",
+      "parentName": "Новица",
+      "isCasualty": false
+    },
+    {
+      "name": "Немања",
+      "parentName": "Новица",
+      "notes": "син Новице",
+      "isCasualty": false
+    }
+  ]
+}

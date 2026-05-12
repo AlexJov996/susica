@@ -1,0 +1,235 @@
+{
+  "id": 21,
+  "halfPages": [
+    "96l",
+    "96r"
+  ],
+  "branch": "Бранислава, Саве и Благоја",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Андрејевић",
+  "name": "Андрејевић",
+  "narrative": "Браћа Бранислав (1902-1970), Сава (1907-1980) и Благоје (1910-1982) живели су у заједници. Купили су дворишта од Ромкиње Зујке и након тога се поделили. По природи су били веома мирни и толерантни људи.\n\nБранислав се оженио Лепком и имали су четворо деце. Сава је био ожењен Драгицом и имали су петоро деце. Благоје и Милица имали су седморо деце.\n\nЖивојин је ожењен Цветом (1926). Срба се оженио Каном (1950) и имају Дејана (1969) и Данијелу (1972). Дејан се оженио Верицом (1971) и имају Лазу и још једно дете чије име није познато. Бора се оженио Бранком (1950) и имају Горана (1973), Зорана (1975) и Микију (1983). Божа и Снежана (1952) имају четворо деце чија нам имена нису позната, јер су исељени.",
+  "treeNumber": 21,
+  "people": [
+    {
+      "name": "Бранислав",
+      "nickname": "Шаље",
+      "spouseName": "Лепка",
+      "birthYear": 1902,
+      "deathYear": 1970,
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Сава",
+      "nickname": null,
+      "spouseName": "Драгица",
+      "birthYear": 1907,
+      "deathYear": 1980,
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Благоје",
+      "nickname": null,
+      "spouseName": "Милица",
+      "birthYear": 1910,
+      "deathYear": 1982,
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Живојин",
+      "nickname": null,
+      "spouseName": "Цвета",
+      "birthYear": 1925,
+      "parentName": "Бранислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелица",
+      "birthYear": 1930,
+      "parentName": "Бранислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Ружица",
+      "birthYear": 1935,
+      "parentName": "Бранислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Живана",
+      "birthYear": 1938,
+      "parentName": "Бранислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Срба",
+      "nickname": null,
+      "spouseName": "Кана",
+      "parentName": "Сава",
+      "isCasualty": false
+    },
+    {
+      "name": "Бора",
+      "nickname": null,
+      "spouseName": "Бранка",
+      "parentName": "Сава",
+      "isCasualty": false
+    },
+    {
+      "name": "Божа",
+      "nickname": null,
+      "spouseName": "Снежана",
+      "parentName": "Сава",
+      "isCasualty": false
+    },
+    {
+      "name": "Гордана",
+      "parentName": "Сава",
+      "isCasualty": false
+    },
+    {
+      "name": "Момирка",
+      "parentName": "Сава",
+      "isCasualty": false
+    },
+    {
+      "name": "Светислав",
+      "parentName": "Благоје",
+      "birthYear": 1937,
+      "deathYear": 1958,
+      "isCasualty": false
+    },
+    {
+      "name": "Љуба",
+      "nickname": "Славка",
+      "spouseName": "Славка",
+      "birthYear": 1939,
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Савка",
+      "birthYear": 1941,
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Благица",
+      "birthYear": 1943,
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Милета",
+      "birthYear": 1947,
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Горица",
+      "birthYear": 1949,
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Бранислава",
+      "birthYear": 1951,
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Дејан",
+      "nickname": "Верица",
+      "spouseName": "Верица",
+      "birthYear": 1969,
+      "parentName": "Срба",
+      "isCasualty": false
+    },
+    {
+      "name": "Данијела",
+      "birthYear": 1972,
+      "parentName": "Срба",
+      "isCasualty": false
+    },
+    {
+      "name": "Горан",
+      "birthYear": 1973,
+      "parentName": "Бора",
+      "isCasualty": false
+    },
+    {
+      "name": "Зоран",
+      "birthYear": 1975,
+      "parentName": "Бора",
+      "isCasualty": false
+    },
+    {
+      "name": "Микија",
+      "birthYear": 1983,
+      "parentName": "Бора",
+      "isCasualty": false
+    },
+    {
+      "name": "Лаза",
+      "parentName": "Дејан",
+      "isCasualty": false
+    },
+    {
+      "name": "Ранко",
+      "parentName": "Љуба",
+      "birthYear": 1965,
+      "deathYear": 1992,
+      "isCasualty": false
+    },
+    {
+      "name": "Стефан",
+      "parentName": "Ранко",
+      "isCasualty": false
+    },
+    {
+      "name": "Владимир",
+      "birthYear": 1978,
+      "parentName": "Љуба",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелена",
+      "birthYear": 1981,
+      "parentName": "Љуба",
+      "isCasualty": false
+    },
+    {
+      "name": "Никола",
+      "birthYear": 1984,
+      "parentName": "Љуба",
+      "isCasualty": false
+    },
+    {
+      "name": "Иванa",
+      "birthYear": 1985,
+      "parentName": "Бранислава",
+      "isCasualty": false
+    },
+    {
+      "name": "Александар",
+      "birthYear": 1986,
+      "parentName": "Бранислава",
+      "isCasualty": false
+    },
+    {
+      "name": "Виолета",
+      "birthYear": 1989,
+      "parentName": "Бранислава",
+      "isCasualty": false
+    },
+    {
+      "name": "Лазар",
+      "birthYear": 1995,
+      "parentName": "Бранислава",
+      "isCasualty": false
+    }
+  ]
+}

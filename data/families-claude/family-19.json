@@ -1,0 +1,195 @@
+{
+  "id": 19,
+  "halfPages": [
+    "94r",
+    "95l"
+  ],
+  "name": "Вељић",
+  "branch": "Младен",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Младен",
+  "narrative": "Породица Вељић живела је доста мирно, скромно и повучено, али честито и поштено. Са свима су живели у слози и зато су их сви волели и симпатисали.\\n\\nДраги се оженио Савком из Ливађа. Слободан се оженио Тодорком Андрејевић из Сушице. Један потомак (Младен, 1993) погинуо је у војсци.",
+  "people": [
+    {
+      "name": "Младен",
+      "birthYear": 1886,
+      "deathYear": 1960,
+      "spouseName": "Стана",
+      "spouseBirth": 1886,
+      "spouseDeath": 1953,
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "Драги",
+      "spouseName": "Савка",
+      "spouseBirth": 1920,
+      "spouseDeath": 1991,
+      "birthYear": 1920,
+      "deathYear": 1989,
+      "isCasualty": false,
+      "parentName": "Младен"
+    },
+    {
+      "name": "Слободан",
+      "spouseName": "Тодорка",
+      "spouseBirth": 1928,
+      "birthYear": 1924,
+      "isCasualty": false,
+      "parentName": "Младен"
+    },
+    {
+      "name": "Александра",
+      "birthYear": 1922,
+      "deathYear": 1935,
+      "isCasualty": false,
+      "parentName": "Младен"
+    },
+    {
+      "name": "Милан",
+      "spouseName": "Ковиљка",
+      "spouseBirth": 1928,
+      "birthYear": 1927,
+      "deathYear": 1986,
+      "isCasualty": false,
+      "parentName": "Младен"
+    },
+    {
+      "name": "Надежда",
+      "birthYear": 1934,
+      "isCasualty": false,
+      "parentName": "Младен"
+    },
+    {
+      "name": "Новица",
+      "spouseName": "Јоргованка",
+      "spouseBirth": 1931,
+      "birthYear": 1930,
+      "isCasualty": false,
+      "parentName": "Младен"
+    },
+    {
+      "name": "Петар",
+      "birthYear": 1945,
+      "deathYear": 1997,
+      "isCasualty": false,
+      "parentName": "Драги"
+    },
+    {
+      "name": "Марица",
+      "birthYear": 1948,
+      "isCasualty": false,
+      "parentName": "Драги"
+    },
+    {
+      "name": "Љубица",
+      "birthYear": 1948,
+      "isCasualty": false,
+      "parentName": "Слободан"
+    },
+    {
+      "name": "Станко",
+      "spouseName": "Снежана",
+      "spouseBirth": 1952,
+      "birthYear": 1951,
+      "isCasualty": false,
+      "parentName": "Слободан"
+    },
+    {
+      "name": "Ранко",
+      "spouseName": "Дивна",
+      "spouseBirth": 1954,
+      "birthYear": 1954,
+      "isCasualty": false,
+      "parentName": "Слободан"
+    },
+    {
+      "name": "Негосава",
+      "birthYear": 1958,
+      "isCasualty": false,
+      "parentName": "Слободан"
+    },
+    {
+      "name": "Младен",
+      "birthYear": 1975,
+      "deathYear": 1993,
+      "isCasualty": true,
+      "parentName": "Станко",
+      "notes": "погинуо у војсци 1993."
+    },
+    {
+      "name": "Ивана",
+      "birthYear": 1977,
+      "isCasualty": false,
+      "parentName": "Станко"
+    },
+    {
+      "name": "Буцко",
+      "birthYear": 1979,
+      "isCasualty": false,
+      "parentName": "Станко"
+    },
+    {
+      "name": "(непознато)",
+      "birthYear": 1981,
+      "isCasualty": false,
+      "parentName": "Станко",
+      "notes": "име није познато"
+    },
+    {
+      "name": "Милош",
+      "birthYear": 1985,
+      "isCasualty": false,
+      "parentName": "Ранко"
+    },
+    {
+      "name": "Милица",
+      "birthYear": 1987,
+      "isCasualty": false,
+      "parentName": "Ранко"
+    },
+    {
+      "name": "Ратко",
+      "birthYear": 1961,
+      "isCasualty": false,
+      "parentName": "Милан"
+    },
+    {
+      "name": "Верица",
+      "birthYear": 1963,
+      "isCasualty": false,
+      "parentName": "Милан"
+    },
+    {
+      "name": "Зорица",
+      "birthYear": 1958,
+      "isCasualty": false,
+      "parentName": "Новица"
+    },
+    {
+      "name": "Драган",
+      "birthYear": 1960,
+      "isCasualty": false,
+      "parentName": "Новица"
+    },
+    {
+      "name": "Весна",
+      "birthYear": 1964,
+      "deathYear": 1980,
+      "isCasualty": false,
+      "parentName": "Новица"
+    },
+    {
+      "name": "Оливера",
+      "birthYear": 1966,
+      "isCasualty": false,
+      "parentName": "Новица"
+    },
+    {
+      "name": "Стана",
+      "birthYear": 1969,
+      "isCasualty": false,
+      "parentName": "Новица"
+    }
+  ]
+}

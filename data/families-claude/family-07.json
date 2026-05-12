@@ -1,0 +1,157 @@
+{
+  "id": 7,
+  "halfPages": [
+    "80l"
+  ],
+  "branch": "Филић - Милић",
+  "clan": "RAJKOVCANI",
+  "founderName": "Фила",
+  "name": "Филић - Милић",
+  "narrative": "Породица Филић - Милић припада рајковчанском роду. Мила и Ката имали су четворо деце: Румену, Ленку, Сову и Јована. Румена се удала за Ристу Лазића у Сушици кога је посинио Риста Мицић; Ленка се удала за Богдана у Livaђу, а Сова за Спиру у Којлавици.\\n\\nЈован се оженио Јовановић Милком из Сушице. Балисти су га 1943. године мучки убили на орању без икаквог разлога, остављајући троје деце без оца. Касније се и мајка преудала, што је био додатни ударац за породицу.\\n\\nДрагутин и Велимир запослили су се у руднику, чиме је породица превазишла тешке услове живота. Драгутин и Радмила имали су шесторо деце. Породица Филић - Милић била је увек мирна и честита.",
+  "treeNumber": 7,
+  "people": [
+    {
+      "name": "Фила",
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Мила",
+      "nickname": "Ката",
+      "parentName": "Фила",
+      "spouseName": "Ката",
+      "isCasualty": false
+    },
+    {
+      "name": "Румена",
+      "parentName": "Мила",
+      "spouseName": "Лазић Риста",
+      "isCasualty": false
+    },
+    {
+      "name": "Ленка",
+      "parentName": "Мила",
+      "spouseName": "Богдан",
+      "isCasualty": false
+    },
+    {
+      "name": "Јован",
+      "parentName": "Мила",
+      "spouseName": "Милка",
+      "spouseBirth": 1914,
+      "birthYear": 1912,
+      "deathYear": 1943,
+      "isCasualty": true,
+      "notes": "Балисти су га 1943. мучки убили на орању"
+    },
+    {
+      "name": "Сова",
+      "parentName": "Мила",
+      "spouseName": "Спира",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгутин",
+      "parentName": "Јован",
+      "spouseName": "Радмила",
+      "birthYear": 1939,
+      "deathYear": 1990,
+      "isCasualty": false
+    },
+    {
+      "name": "Лепосава",
+      "parentName": "Јован",
+      "birthYear": 1937,
+      "deathYear": 1978,
+      "isCasualty": false
+    },
+    {
+      "name": "Велимир",
+      "parentName": "Јован",
+      "spouseName": "Костадинка",
+      "birthYear": 1943,
+      "spouseBirth": 1943,
+      "isCasualty": false
+    },
+    {
+      "name": "Нада",
+      "parentName": "Драгутин",
+      "birthYear": 1965,
+      "deathYear": 1991,
+      "isCasualty": false
+    },
+    {
+      "name": "Снежана",
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Зорица",
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Радован",
+      "parentName": "Драгутин",
+      "spouseName": "Биљана",
+      "isCasualty": false
+    },
+    {
+      "name": "Косовка",
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Слађана",
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Момчило",
+      "parentName": "Велимир",
+      "spouseName": "Дејана",
+      "isCasualty": false
+    },
+    {
+      "name": "Саша",
+      "parentName": "Велимир",
+      "spouseName": "Соња",
+      "isCasualty": false
+    },
+    {
+      "name": "Аница",
+      "parentName": "Велимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Ката",
+      "parentName": "Радован",
+      "isCasualty": false
+    },
+    {
+      "name": "Румена ",
+      "parentName": "Радован",
+      "isCasualty": false
+    },
+    {
+      "name": "Ленка ",
+      "parentName": "Радован",
+      "isCasualty": false
+    },
+    {
+      "name": "Сова ",
+      "parentName": "Радован",
+      "isCasualty": false
+    },
+    {
+      "name": "Милица",
+      "parentName": "Саша",
+      "isCasualty": false
+    },
+    {
+      "name": "Јован ",
+      "parentName": "Саша",
+      "isCasualty": false
+    }
+  ]
+}

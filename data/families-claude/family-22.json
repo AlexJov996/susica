@@ -1,0 +1,475 @@
+{
+  "id": 22,
+  "halfPages": [
+    "97l",
+    "97r"
+  ],
+  "branch": "Стеван и Миладин",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Станоје",
+  "name": "Микић",
+  "narrative": "Породица Микић Стевана одселила се од Станоја и Катарине и на њиви ван села направила кућу где су живели до окупације 1941. Због смртне опасности током окупације, Стеван је замолио брата Миладина да се врати у старо двориште, што је Миладин прихватио. Тамо је Стеван саградио нову кућу за своју бројну породицу.\\n\\nЖивојинова супруга Смиљана родом је из Сушице. Предраг је прво био ожењен Гордaном (1961), па Весном (1963).\\n\\nИако је Миладин повредио ногу, никад му није било тешко да за своју бројну породицу уложи максимум напора. Саградио је нову лепу кућу и као земљорадник успешно је обављао све послове, због чега је био цењен и поштован.",
+  "treeNumber": 22,
+  "people": [
+    {
+      "name": "Станоје",
+      "nickname": null,
+      "spouseName": "Катарина",
+      "birthYear": 1870,
+      "deathYear": 1936,
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Наталија",
+      "parentName": "Станоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Стеван",
+      "spouseName": "Госпава",
+      "spouseBirth": 1903,
+      "spouseDeath": 1977,
+      "birthYear": 1902,
+      "deathYear": 1987,
+      "parentName": "Станоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Цвета",
+      "parentName": "Станоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Миладин",
+      "spouseName": "Румена",
+      "birthYear": 1910,
+      "deathYear": 1980,
+      "spouseBirth": 1909,
+      "spouseDeath": 1984,
+      "parentName": "Станоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Новица",
+      "nickname": "Драгослава",
+      "birthYear": 1936,
+      "deathYear": 1994,
+      "parentName": "Стеван",
+      "spouseName": "Драгослава",
+      "spouseBirth": 1942,
+      "isCasualty": false
+    },
+    {
+      "name": "Ковика",
+      "birthYear": 1925,
+      "parentName": "Стеван",
+      "isCasualty": false,
+      "notes": "Ковиљка"
+    },
+    {
+      "name": "Живојин",
+      "nickname": "Смиљана",
+      "birthYear": 1930,
+      "spouseName": "Смиљана",
+      "spouseBirth": 1931,
+      "parentName": "Стеван",
+      "isCasualty": false
+    },
+    {
+      "name": "Божидар",
+      "birthYear": 1939,
+      "deathYear": 1949,
+      "parentName": "Стеван",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгољуб",
+      "nickname": "Стана",
+      "birthYear": 1933,
+      "deathYear": 1992,
+      "spouseName": "Стана",
+      "spouseBirth": 1933,
+      "parentName": "Стеван",
+      "isCasualty": false
+    },
+    {
+      "name": "Вукашин",
+      "nickname": "Вера",
+      "birthYear": 1942,
+      "spouseName": "Вера",
+      "spouseBirth": 1943,
+      "parentName": "Стеван",
+      "isCasualty": false
+    },
+    {
+      "name": "Драган",
+      "birthYear": 1961,
+      "parentName": "Новица",
+      "isCasualty": false
+    },
+    {
+      "name": "Светомир",
+      "birthYear": 1959,
+      "parentName": "Новица",
+      "isCasualty": false
+    },
+    {
+      "name": "Милорад",
+      "nickname": "Верица",
+      "birthYear": 1954,
+      "spouseName": "Верица",
+      "spouseBirth": 1955,
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Војислав",
+      "nickname": "Сунка",
+      "birthYear": 1956,
+      "spouseName": "Сунка",
+      "spouseBirth": 1956,
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Славица",
+      "birthYear": 1958,
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Љубица",
+      "birthYear": 1960,
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Слађана",
+      "birthYear": 1962,
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Радмила",
+      "birthYear": 1955,
+      "parentName": "Драгољуб",
+      "isCasualty": false
+    },
+    {
+      "name": "Момирка",
+      "birthYear": 1957,
+      "parentName": "Драгољуб",
+      "isCasualty": false
+    },
+    {
+      "name": "Јагода",
+      "birthYear": 1959,
+      "parentName": "Драгољуб",
+      "isCasualty": false
+    },
+    {
+      "name": "Предраг",
+      "nickname": "Гордана/Весна",
+      "birthYear": 1961,
+      "spouseName": "Весна",
+      "spouseBirth": 1963,
+      "parentName": "Драгољуб",
+      "isCasualty": false
+    },
+    {
+      "name": "Ненад",
+      "nickname": "Славица",
+      "birthYear": 1963,
+      "spouseName": "Славица",
+      "spouseBirth": 1958,
+      "parentName": "Драгољуб",
+      "isCasualty": false
+    },
+    {
+      "name": "Дивна",
+      "birthYear": 1964,
+      "parentName": "Вукашин",
+      "isCasualty": false
+    },
+    {
+      "name": "Душица",
+      "birthYear": 1970,
+      "parentName": "Вукашин",
+      "isCasualty": false
+    },
+    {
+      "name": "Славиша",
+      "nickname": "Сења",
+      "birthYear": 1966,
+      "spouseName": "Сења",
+      "spouseBirth": 1959,
+      "parentName": "Вукашин",
+      "isCasualty": false
+    },
+    {
+      "name": "Синиша",
+      "nickname": "Соња",
+      "birthYear": 1968,
+      "spouseName": "Соња",
+      "parentName": "Вукашин",
+      "isCasualty": false
+    },
+    {
+      "name": "Ратко",
+      "birthYear": 1976,
+      "parentName": "Милорад",
+      "isCasualty": false
+    },
+    {
+      "name": "Бојана",
+      "birthYear": 1978,
+      "parentName": "Милорад",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелена",
+      "birthYear": 1980,
+      "parentName": "Милорад",
+      "isCasualty": false
+    },
+    {
+      "name": "Марина",
+      "birthYear": 1982,
+      "parentName": "Милорад",
+      "isCasualty": false
+    },
+    {
+      "name": "Василије",
+      "birthYear": 1977,
+      "parentName": "Војислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Лазар",
+      "birthYear": 1979,
+      "parentName": "Војислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Марко",
+      "birthYear": 1981,
+      "parentName": "Војислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Јова",
+      "birthYear": 1983,
+      "parentName": "Војислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Стефан",
+      "birthYear": 1983,
+      "parentName": "Предраг",
+      "isCasualty": false
+    },
+    {
+      "name": "Жарко",
+      "birthYear": 1985,
+      "parentName": "Предраг",
+      "isCasualty": false
+    },
+    {
+      "name": "Жаклина",
+      "birthYear": 1987,
+      "parentName": "Предраг",
+      "isCasualty": false
+    },
+    {
+      "name": "Андрија",
+      "parentName": "Ненад",
+      "isCasualty": false
+    },
+    {
+      "name": "Далибор",
+      "birthYear": 1982,
+      "parentName": "Ненад",
+      "isCasualty": false
+    },
+    {
+      "name": "Андреј",
+      "parentName": "Славиша",
+      "isCasualty": false
+    },
+    {
+      "name": "Далибор",
+      "parentName": "Славиша",
+      "isCasualty": false,
+      "notes": "син Славише"
+    },
+    {
+      "name": "Биљана",
+      "birthYear": 1990,
+      "parentName": "Славиша",
+      "isCasualty": false
+    },
+    {
+      "name": "Миљан",
+      "birthYear": 1993,
+      "parentName": "Славиша",
+      "isCasualty": false
+    },
+    {
+      "name": "Живојин (М)",
+      "nickname": "Јелица",
+      "birthYear": 1930,
+      "spouseName": "Јелица",
+      "spouseBirth": 1931,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгољуб (М)",
+      "nickname": "Роска",
+      "birthYear": 1933,
+      "spouseName": "Роска",
+      "spouseBirth": 1934,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Добри",
+      "nickname": "Љубица",
+      "birthYear": 1936,
+      "spouseName": "Љубица",
+      "spouseBirth": 1936,
+      "parentName": "Миладин",
+      "isCasualty": false,
+      "notes": "Добривоје"
+    },
+    {
+      "name": "Зора",
+      "birthYear": 1942,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Чеда",
+      "nickname": "Нада",
+      "birthYear": 1940,
+      "spouseName": "Нада",
+      "spouseBirth": 1940,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Тинко",
+      "nickname": "Вида",
+      "birthYear": 1938,
+      "spouseName": "Вида",
+      "spouseBirth": 1938,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Ратка",
+      "birthYear": 1944,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Ружица",
+      "birthYear": 1946,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Слободанка",
+      "birthYear": 1955,
+      "parentName": "Живојин (М)",
+      "isCasualty": false
+    },
+    {
+      "name": "Миланка",
+      "birthYear": 1957,
+      "parentName": "Живојин (М)",
+      "isCasualty": false
+    },
+    {
+      "name": "Надица",
+      "birthYear": 1959,
+      "parentName": "Живојин (М)",
+      "isCasualty": false
+    },
+    {
+      "name": "Цоба",
+      "birthYear": 1961,
+      "parentName": "Живојин (М)",
+      "isCasualty": false
+    },
+    {
+      "name": "Десанка",
+      "birthYear": 1957,
+      "parentName": "Драгољуб (М)",
+      "isCasualty": false
+    },
+    {
+      "name": "Снежана",
+      "birthYear": 1959,
+      "parentName": "Драгољуб (М)",
+      "isCasualty": false
+    },
+    {
+      "name": "Ранко",
+      "birthYear": 1963,
+      "parentName": "Драгољуб (М)",
+      "isCasualty": false
+    },
+    {
+      "name": "Бојан",
+      "parentName": "Добри",
+      "isCasualty": false
+    },
+    {
+      "name": "Горан",
+      "parentName": "Добри",
+      "isCasualty": false
+    },
+    {
+      "name": "Милош",
+      "parentName": "Добри",
+      "isCasualty": false
+    },
+    {
+      "name": "Синиша (Ч)",
+      "parentName": "Чеда",
+      "isCasualty": false
+    },
+    {
+      "name": "Зоран",
+      "parentName": "Чеда",
+      "isCasualty": false
+    },
+    {
+      "name": "Анкица",
+      "parentName": "Чеда",
+      "isCasualty": false
+    },
+    {
+      "name": "Данијела",
+      "parentName": "Тинко",
+      "isCasualty": false
+    },
+    {
+      "name": "Гордана",
+      "parentName": "Тинко",
+      "isCasualty": false
+    },
+    {
+      "name": "Сенка",
+      "parentName": "Тинко",
+      "isCasualty": false
+    },
+    {
+      "name": "Иван",
+      "parentName": "Тинко",
+      "isCasualty": false
+    }
+  ]
+}

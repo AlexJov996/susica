@@ -1,0 +1,311 @@
+{
+  "id": 4,
+  "halfPages": [
+    "78l",
+    "78r"
+  ],
+  "branch": "Крсте",
+  "clan": "RAJKOVCANI",
+  "founderName": "Тодор",
+  "name": "Тодоровић",
+  "narrative": "Породица Тодоровић припада Рајковчанима. Родоначелник је Тодор, а његов син Крста имао је синове Станка и Јоргу, који су основали две гране породице.\n\nСтанко и Самвила живели су мирно и повучено, у слози са свима; били су цењени и вољени по доброти. Од њихове деце, Јордана се удала за Мицић Димитрија у Сушици, а Борка у Скуланево за Славнић Бору.\n\nЈорга је био веома вредан и волео је да ради коњима — поред земљорадње и сточарства често се бавио и превозом робе и материјала. Био је гласан али добричина, честит, искрен и поштен човек кога су сви волели. Његов син Живојин рано је преминуо (1974). Његова бројна деца (девет) са Бранком чине велики део млађих генерација.",
+  "people": [
+    {
+      "name": "Тодор",
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "Крста",
+      "isCasualty": false,
+      "parentName": "Тодор"
+    },
+    {
+      "name": "Станко",
+      "nickname": "Самвила",
+      "isCasualty": false,
+      "parentName": "Крста",
+      "birthYear": 1885,
+      "deathYear": 1946,
+      "spouseName": "Самвила",
+      "spouseBirth": 1890,
+      "spouseDeath": 1950
+    },
+    {
+      "name": "Јорга",
+      "nickname": "Косара",
+      "isCasualty": false,
+      "parentName": "Крста",
+      "birthYear": 1902,
+      "deathYear": 1974,
+      "spouseName": "Косара",
+      "spouseBirth": 1904,
+      "spouseDeath": 1973
+    },
+    {
+      "name": "Јордана",
+      "nickname": "Мицић Д.",
+      "isCasualty": false,
+      "parentName": "Станко",
+      "birthYear": 1907,
+      "deathYear": 1979,
+      "spouseName": "Мицић Димитрије"
+    },
+    {
+      "name": "Владимир",
+      "nickname": "Думлика",
+      "isCasualty": false,
+      "parentName": "Станко",
+      "birthYear": 1913,
+      "deathYear": 1997,
+      "spouseName": "Думлика",
+      "spouseBirth": 1915,
+      "spouseDeath": 1996
+    },
+    {
+      "name": "Борка",
+      "nickname": "Славнић Б.",
+      "isCasualty": false,
+      "parentName": "Станко",
+      "birthYear": 1924,
+      "spouseName": "Славнић Бора"
+    },
+    {
+      "name": "Милица",
+      "isCasualty": false,
+      "parentName": "Јорга",
+      "birthYear": 1930
+    },
+    {
+      "name": "Живојин",
+      "nickname": "Бранка",
+      "isCasualty": false,
+      "parentName": "Јорга",
+      "birthYear": 1932,
+      "deathYear": 1974,
+      "spouseName": "Бранка",
+      "spouseBirth": 1933
+    },
+    {
+      "name": "Ванко",
+      "nickname": "Зора",
+      "isCasualty": false,
+      "parentName": "Владимир",
+      "birthYear": 1938,
+      "spouseName": "Зора"
+    },
+    {
+      "name": "Тома",
+      "nickname": "Јагода",
+      "isCasualty": false,
+      "parentName": "Владимир",
+      "birthYear": 1940,
+      "spouseName": "Јагода",
+      "spouseBirth": 1940
+    },
+    {
+      "name": "Бора",
+      "nickname": "Наталија",
+      "isCasualty": false,
+      "parentName": "Владимир",
+      "birthYear": 1946,
+      "spouseName": "Наталија",
+      "spouseBirth": 1944
+    },
+    {
+      "name": "Бранко",
+      "nickname": "Мица",
+      "isCasualty": false,
+      "parentName": "Владимир",
+      "birthYear": 1951,
+      "spouseName": "Милица",
+      "spouseBirth": 1956
+    },
+    {
+      "name": "Зорица",
+      "isCasualty": false,
+      "parentName": "Владимир",
+      "birthYear": 1955,
+      "deathYear": 1971
+    },
+    {
+      "name": "Драган",
+      "nickname": "Весна",
+      "isCasualty": false,
+      "parentName": "Владимир",
+      "birthYear": 1958,
+      "spouseName": "Весна",
+      "spouseBirth": 1960
+    },
+    {
+      "name": "Митра",
+      "isCasualty": false,
+      "parentName": "Тома",
+      "birthYear": 1958
+    },
+    {
+      "name": "Љиља",
+      "isCasualty": false,
+      "parentName": "Тома",
+      "birthYear": 1962
+    },
+    {
+      "name": "Зорица",
+      "isCasualty": false,
+      "parentName": "Тома",
+      "birthYear": 1974,
+      "notes": "ћерка Томе"
+    },
+    {
+      "name": "Снежана",
+      "isCasualty": false,
+      "parentName": "Бора",
+      "birthYear": 1970
+    },
+    {
+      "name": "Зоран",
+      "isCasualty": false,
+      "parentName": "Бора",
+      "birthYear": 1974
+    },
+    {
+      "name": "Негосава",
+      "isCasualty": false,
+      "parentName": "Бора",
+      "birthYear": 1972
+    },
+    {
+      "name": "Соња",
+      "isCasualty": false,
+      "parentName": "Бранко",
+      "birthYear": 1974
+    },
+    {
+      "name": "Александра",
+      "isCasualty": false,
+      "parentName": "Бранко",
+      "birthYear": 1977
+    },
+    {
+      "name": "Слађана",
+      "isCasualty": false,
+      "parentName": "Бранко",
+      "birthYear": 1981
+    },
+    {
+      "name": "Бобан",
+      "isCasualty": false,
+      "parentName": "Драган",
+      "birthYear": 1985
+    },
+    {
+      "name": "Ивана",
+      "isCasualty": false,
+      "parentName": "Драган",
+      "birthYear": 1989
+    },
+    {
+      "name": "Милена",
+      "isCasualty": false,
+      "parentName": "Драган",
+      "birthYear": 1994
+    },
+    {
+      "name": "Јагода",
+      "isCasualty": false,
+      "parentName": "Живојин",
+      "birthYear": 1952
+    },
+    {
+      "name": "Љубиша",
+      "nickname": "Ружица",
+      "isCasualty": false,
+      "parentName": "Живојин",
+      "birthYear": 1955,
+      "spouseName": "Ружица",
+      "spouseBirth": 1958
+    },
+    {
+      "name": "Славица",
+      "isCasualty": false,
+      "parentName": "Живојин",
+      "birthYear": 1957
+    },
+    {
+      "name": "Сунчица",
+      "isCasualty": false,
+      "parentName": "Живојин",
+      "birthYear": 1960
+    },
+    {
+      "name": "Драгиша",
+      "nickname": "Мирјана",
+      "isCasualty": false,
+      "parentName": "Живојин",
+      "birthYear": 1958,
+      "spouseName": "Мирјана",
+      "spouseBirth": 1963
+    },
+    {
+      "name": "Весна",
+      "isCasualty": false,
+      "parentName": "Живојин",
+      "birthYear": 1961
+    },
+    {
+      "name": "Светлана",
+      "isCasualty": false,
+      "parentName": "Живојин",
+      "birthYear": 1962
+    },
+    {
+      "name": "Милијана",
+      "isCasualty": false,
+      "parentName": "Живојин",
+      "birthYear": 1963
+    },
+    {
+      "name": "Драгица",
+      "isCasualty": false,
+      "parentName": "Живојин",
+      "birthYear": 1964
+    },
+    {
+      "name": "Данијела",
+      "isCasualty": false,
+      "parentName": "Љубиша",
+      "birthYear": 1980
+    },
+    {
+      "name": "Дејан",
+      "isCasualty": false,
+      "parentName": "Љубиша",
+      "birthYear": 1982
+    },
+    {
+      "name": "Марија",
+      "isCasualty": false,
+      "parentName": "Љубиша",
+      "birthYear": 1990
+    },
+    {
+      "name": "Саво",
+      "isCasualty": false,
+      "parentName": "Драгиша",
+      "birthYear": 1985
+    },
+    {
+      "name": "Синиша",
+      "isCasualty": false,
+      "parentName": "Драгиша",
+      "birthYear": 1985
+    },
+    {
+      "name": "Никола",
+      "isCasualty": false,
+      "parentName": "Драгиша",
+      "birthYear": 1991
+    }
+  ],
+  "treeNumber": 4
+}

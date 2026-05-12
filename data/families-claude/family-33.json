@@ -1,0 +1,59 @@
+{
+  "id": 33,
+  "halfPages": [
+    "103r",
+    "104l"
+  ],
+  "branch": "Денић",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Стојан",
+  "name": "Денић",
+  "narrative": "Стојан Денић је имао три ћерке и три сина. Његова породица се развила кроз бројне потомке у Сушици. Породица је добро квалитетну земљу обрађивала све док Живојин није одрастао и оженио се; помиње се да је Марко млад умро и да је Ветка сама одгајала своју децу.\n\nУ наративу се такође помиње Миладин и Цвета (1936) са синовима Сашом (1960) и Славишом (1963), као и Живојин и Јелисавета (1933-1995) са четворо деце: Славишом, Ненадом, Небојшом и Славицом. Небојша и Виолета имају Јелену и Марију.",
+  "people": [
+    {
+      "name": "Стојан",
+      "birthYear": 1865,
+      "deathYear": 1929,
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "Крста",
+      "birthYear": 1896,
+      "deathYear": 1951,
+      "isCasualty": false,
+      "parentName": "Стојан"
+    },
+    {
+      "name": "Петар",
+      "nickname": "Станија",
+      "birthYear": 1900,
+      "deathYear": 1973,
+      "isCasualty": false,
+      "parentName": "Стојан"
+    },
+    {
+      "name": "Динка",
+      "birthYear": 1903,
+      "deathYear": 1985,
+      "isCasualty": false,
+      "parentName": "Стојан"
+    },
+    {
+      "name": "Дена",
+      "isCasualty": false,
+      "parentName": "Крста"
+    },
+    {
+      "name": "Милан",
+      "isCasualty": false,
+      "parentName": "Петар"
+    },
+    {
+      "name": "Младен",
+      "isCasualty": false,
+      "parentName": "Дена"
+    }
+  ],
+  "treeNumber": 33
+}

@@ -1,0 +1,163 @@
+{
+  "id": 32,
+  "halfPages": [
+    "103l",
+    "103r"
+  ],
+  "branch": "Стајко Марко",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Стојан",
+  "name": "Симић",
+  "narrative": "Симић Стајка Марко (1880-1926) и Ветка (1888-1950) имали су четворо деце: Цанку (1915), Цвету (1918), Љубу (1920) и Живојина (1923).\\n\\nСтојан (1865-1929) је имао три ћерке: Крстану (1896-1951), Петру (1900-1973) и Динку (1903-1985).\\n\\nЖивојин и Даница (1926) имали су четворо деце: Божидара (1946), Миодрага (1953), Милутина (1956) и Цвету (1950). Божидар и Славица (1954) имају троје деце: Александра (1976), Бојана (1978) и Вука (1980).\\n\\nМиодраг и Снежана (1957) имају два сина — Владицу (1977) и Марка (1979). Милутин и Радмила (1960) имају двоје деце — Јелену (1980) и Немању (1983). Марко је млад умро и зато је Ветка сама одгајала своју децу. Живојин није одрастао и оженио се. Веома је квалитетно земљу обрађивао.",
+  "treeNumber": 32,
+  "people": [
+    {
+      "name": "Стојан",
+      "parentName": null,
+      "isCasualty": false,
+      "birthYear": 1865,
+      "deathYear": 1929
+    },
+    {
+      "name": "Марко",
+      "nickname": "Ветка",
+      "parentName": "Стојан",
+      "spouseName": "Ветка",
+      "birthYear": 1880,
+      "deathYear": 1926,
+      "spouseBirth": 1888,
+      "spouseDeath": 1950,
+      "isCasualty": false
+    },
+    {
+      "name": "Сава",
+      "nickname": "Милица",
+      "parentName": "Стојан",
+      "spouseName": "Милица",
+      "isCasualty": false
+    },
+    {
+      "name": "Крстана",
+      "parentName": "Стојан",
+      "birthYear": 1896,
+      "deathYear": 1951,
+      "isCasualty": false
+    },
+    {
+      "name": "Петра",
+      "parentName": "Стојан",
+      "birthYear": 1900,
+      "deathYear": 1973,
+      "isCasualty": false
+    },
+    {
+      "name": "Динка",
+      "parentName": "Стојан",
+      "birthYear": 1903,
+      "deathYear": 1985,
+      "isCasualty": false
+    },
+    {
+      "name": "Цанка",
+      "parentName": "Марко",
+      "birthYear": 1915,
+      "isCasualty": false
+    },
+    {
+      "name": "Цвета",
+      "parentName": "Марко",
+      "birthYear": 1918,
+      "isCasualty": false
+    },
+    {
+      "name": "Љуба",
+      "parentName": "Марко",
+      "birthYear": 1920,
+      "isCasualty": false
+    },
+    {
+      "name": "Живојин",
+      "nickname": "Даница",
+      "parentName": "Марко",
+      "spouseName": "Даница",
+      "birthYear": 1923,
+      "spouseBirth": 1926,
+      "isCasualty": false
+    },
+    {
+      "name": "Божидар",
+      "nickname": "Славица",
+      "parentName": "Живојин",
+      "spouseName": "Славица",
+      "birthYear": 1946,
+      "spouseBirth": 1954,
+      "isCasualty": false
+    },
+    {
+      "name": "Цвета",
+      "parentName": "Живојин",
+      "birthYear": 1950,
+      "isCasualty": false
+    },
+    {
+      "name": "Миодраг",
+      "nickname": "Снежана",
+      "parentName": "Живојин",
+      "spouseName": "Снежана",
+      "birthYear": 1953,
+      "spouseBirth": 1957,
+      "isCasualty": false
+    },
+    {
+      "name": "Милутин",
+      "nickname": "Радмила",
+      "parentName": "Живојин",
+      "spouseName": "Радмила",
+      "birthYear": 1956,
+      "spouseBirth": 1960,
+      "isCasualty": false
+    },
+    {
+      "name": "Александар",
+      "parentName": "Божидар",
+      "birthYear": 1976,
+      "isCasualty": false
+    },
+    {
+      "name": "Бојан",
+      "parentName": "Божидар",
+      "birthYear": 1978,
+      "isCasualty": false
+    },
+    {
+      "name": "Вук",
+      "parentName": "Божидар",
+      "birthYear": 1980,
+      "isCasualty": false
+    },
+    {
+      "name": "Владица",
+      "parentName": "Миодраг",
+      "birthYear": 1977,
+      "isCasualty": false
+    },
+    {
+      "name": "Марко",
+      "parentName": "Миодраг",
+      "birthYear": 1979,
+      "isCasualty": false
+    },
+    {
+      "name": "Јелена",
+      "parentName": "Милутин",
+      "birthYear": 1980,
+      "isCasualty": false
+    },
+    {
+      "name": "Немања",
+      "parentName": "Милутин",
+      "birthYear": 1983,
+      "isCasualty": false
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "id": 3,
+  "halfPages": [
+    "77l",
+    "77r"
+  ],
+  "branch": "Ставра",
+  "clan": "RAJKOVCANI",
+  "founderName": "СТАВРА",
+  "name": "Костић",
+  "narrative": "Породица Костић припада роду Рајковчана (Породично стабло 3). Ставра Костић (1896-1944) био је ожењен Сињом и имали су три сина: Благоја, Сретка и Бранка.\\n\\nБлагоје се оженио Добрилом (1925) и имали су двоје деце. Сретко се оженио Добрилом (1939) — добри су се и пожртовани, али нису имали деце. Бранко је завршио подофицирску школу, био интерниран у Немачкој за време II светског рата, а после рата служио широм Југославије.\\n\\nИлија Костић (1908-1967) био је ожењен два пута — прво Станком (1909-1936), па Косаром из венног првог брака. Косара је довела ћерку Илијану и сина Војислава. Породица Илије Костића живела је доста тешко и у сиромаштву; Илија је био вредан човек и направио је нову кућу за своју бројну породицу, трудећи се да породици пружи неопходне услове за живот.\\n\\nЈорга и Јелица су имали шесторо деце. Војислав и Лепосава имају троје деце. Стрaшко и Светлана имају троје деце: Наташу (1971), Гордану (1973) и Марину (1988).",
+  "treeNumber": 3,
+  "people": [
+    {
+      "name": "СТАВРА",
+      "nickname": "Сиња",
+      "parentName": null,
+      "isCasualty": false,
+      "birthYear": 1896,
+      "deathYear": 1944,
+      "spouseName": "Сиња"
+    },
+    {
+      "name": "БЛАГОЈЕ",
+      "nickname": "Добрила",
+      "parentName": "СТАВРА",
+      "isCasualty": false,
+      "birthYear": 1924,
+      "spouseName": "Добрила",
+      "spouseBirth": 1925
+    },
+    {
+      "name": "СРЕЋКО",
+      "nickname": "Добрила",
+      "parentName": "СТАВРА",
+      "isCasualty": false,
+      "birthYear": 1927,
+      "deathYear": 1995,
+      "spouseName": "Добрила",
+      "spouseBirth": 1939
+    },
+    {
+      "name": "БРАНКО",
+      "nickname": "Добрила",
+      "parentName": "СТАВРА",
+      "isCasualty": false,
+      "birthYear": 1939
+    },
+    {
+      "name": "ЖИКА",
+      "parentName": "БЛАГОЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ДАНКА",
+      "parentName": "БЛАГОЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛОБОДАН",
+      "parentName": "СРЕЋКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ГОРАН",
+      "parentName": "БРАНКО",
+      "isCasualty": false
+    },
+    {
+      "name": "САШКО",
+      "parentName": "БРАНКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ЦИЛЕ",
+      "parentName": "СЛОБОДАН",
+      "isCasualty": false
+    },
+    {
+      "name": "ИЛИЈА",
+      "nickname": "Станка и Косара",
+      "parentName": null,
+      "isCasualty": false,
+      "birthYear": 1908,
+      "deathYear": 1967,
+      "spouseName": "Станка/Косара"
+    },
+    {
+      "name": "НОВИЦА",
+      "nickname": "Снежана",
+      "parentName": "ИЛИЈА",
+      "isCasualty": false,
+      "birthYear": 1958,
+      "spouseName": "Снежана",
+      "spouseBirth": 1964
+    },
+    {
+      "name": "ДИМИТРИЈЕ",
+      "nickname": "Радојка",
+      "parentName": "ИЛИЈА",
+      "isCasualty": false,
+      "birthYear": 1960,
+      "spouseName": "Радојка"
+    },
+    {
+      "name": "СЛОБОДАНКА",
+      "parentName": "ИЛИЈА",
+      "isCasualty": false,
+      "birthYear": 1955
+    },
+    {
+      "name": "БРАНКА",
+      "parentName": "ИЛИЈА",
+      "isCasualty": false,
+      "birthYear": 1958
+    },
+    {
+      "name": "МИТРА",
+      "parentName": "ИЛИЈА",
+      "isCasualty": false,
+      "birthYear": 1960
+    },
+    {
+      "name": "ВЕСНА",
+      "parentName": "ИЛИЈА",
+      "isCasualty": false,
+      "birthYear": 1961
+    },
+    {
+      "name": "ЗОРАН",
+      "parentName": "НОВИЦА",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАВА",
+      "parentName": "НОВИЦА",
+      "isCasualty": false,
+      "birthYear": 1990
+    },
+    {
+      "name": "ЈОРГА",
+      "nickname": "Јелица",
+      "parentName": "ИЛИЈА",
+      "isCasualty": false,
+      "birthYear": 1931,
+      "spouseName": "Јелица"
+    },
+    {
+      "name": "ВОЈИСЛАВ",
+      "nickname": "Лепосава",
+      "parentName": "ИЛИЈА",
+      "isCasualty": false,
+      "birthYear": 1934,
+      "spouseName": "Лепосава",
+      "spouseBirth": 1935,
+      "notes": "пасторак — син Косаре из првог брака"
+    },
+    {
+      "name": "БЛАГОЈЕ",
+      "nickname": "Зора",
+      "parentName": "ЈОРГА",
+      "isCasualty": false,
+      "birthYear": 1959,
+      "spouseName": "Зора"
+    },
+    {
+      "name": "ЗОРА",
+      "parentName": "ЈОРГА",
+      "isCasualty": false,
+      "birthYear": 1945
+    },
+    {
+      "name": "ЉУБИНКА",
+      "parentName": "ЈОРГА",
+      "isCasualty": false,
+      "birthYear": 1947
+    },
+    {
+      "name": "ГОРАН",
+      "parentName": "ЈОРГА",
+      "isCasualty": false,
+      "birthYear": 1943
+    },
+    {
+      "name": "САША",
+      "parentName": "ЈОРГА",
+      "isCasualty": false,
+      "birthYear": 1970
+    },
+    {
+      "name": "ГРАЦА",
+      "parentName": "ЈОРГА",
+      "isCasualty": false
+    },
+    {
+      "name": "ЧЕДА",
+      "nickname": "Драгица",
+      "parentName": "ВОЈИСЛАВ",
+      "isCasualty": false,
+      "birthYear": 1939,
+      "spouseName": "Драгица",
+      "spouseBirth": 1941
+    },
+    {
+      "name": "ДИМИТРИЈЕ",
+      "nickname": "Радојка",
+      "parentName": "ВОЈИСЛАВ",
+      "isCasualty": false,
+      "birthYear": 1960,
+      "spouseName": "Радојка"
+    },
+    {
+      "name": "ДУШКО",
+      "parentName": "ВОЈИСЛАВ",
+      "isCasualty": false,
+      "birthYear": 1986
+    },
+    {
+      "name": "ЈОВАНА",
+      "parentName": "ДИМИТРИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "СИНИША",
+      "parentName": "ЧЕДА",
+      "isCasualty": false
+    },
+    {
+      "name": "СОЊА",
+      "parentName": "ЧЕДА",
+      "isCasualty": false
+    },
+    {
+      "name": "СТРАШКО",
+      "nickname": "Светлана",
+      "parentName": "ВОЈИСЛАВ",
+      "isCasualty": false,
+      "birthYear": 1941,
+      "spouseName": "Светлана",
+      "spouseBirth": 1941
+    },
+    {
+      "name": "НАТАША",
+      "parentName": "СТРАШКО",
+      "isCasualty": false,
+      "birthYear": 1971
+    },
+    {
+      "name": "ГОРАН",
+      "parentName": "СТРАШКО",
+      "isCasualty": false,
+      "birthYear": 1973,
+      "notes": "Гордана (1973)"
+    },
+    {
+      "name": "МАРИНА",
+      "parentName": "СТРАШКО",
+      "isCasualty": false,
+      "birthYear": 1988
+    }
+  ]
+}

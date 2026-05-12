@@ -1,0 +1,250 @@
+{
+  "id": 13,
+  "halfPages": [
+    "86r",
+    "87l"
+  ],
+  "branch": "Јевтић",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "НИКОЛА",
+  "name": "Јевтић",
+  "narrative": "Пето поглавље — становници Сушице. Никола Јевтић (са супругом Божаном) родоначелник је породице. Његов син Љубомир (рођен 1944) оженио је Милунку (1945) и имају троје деце: Анкицу (1970, удата у Ливађу), Гордану (1972, удата у Брњици) и Ивицу (1975).\\n\\nПодгрaнa „Породица Миши́ћ Ристе\": други брат Алемпија Мишина звао се Риста (1867–1945), оженио је Љубицу (1868–1945). Имали су две ћерке — Стојанку (1898–1994, удата у Сушици и Вети, 1900–1995, удата у Лаплем Селу). Пошто Риста није имао мушке деце, усвојио је Ристу Лазина из Ватуша.\\n\\nНиколине ћерке: Гвоздена (1901–1925) удата у Грачаници, Даринка (1903–1982) удата у Доњој Гуштерици, Борка (1905–1922) удата и Невена умрла у седмој години живота.",
+  "people": [
+    {
+      "name": "НИКОЛА",
+      "nickname": "Божана",
+      "parentName": null,
+      "isCasualty": false,
+      "spouseName": "Божана"
+    },
+    {
+      "name": "МИРОСЛАВ",
+      "nickname": "Младена",
+      "parentName": "НИКОЛА",
+      "isCasualty": false
+    },
+    {
+      "name": "ГРОЗДАНА",
+      "parentName": "НИКОЛА",
+      "isCasualty": false
+    },
+    {
+      "name": "ДАРИНКА",
+      "parentName": "НИКОЛА",
+      "isCasualty": false
+    },
+    {
+      "name": "БОЖИДАР",
+      "nickname": "Румена",
+      "parentName": "НИКОЛА",
+      "isCasualty": false
+    },
+    {
+      "name": "ЈАГОДА",
+      "parentName": "НИКОЛА",
+      "isCasualty": false
+    },
+    {
+      "name": "БОРКА",
+      "parentName": "НИКОЛА",
+      "isCasualty": false
+    },
+    {
+      "name": "НЕВЕНА",
+      "parentName": "НИКОЛА",
+      "isCasualty": false
+    },
+    {
+      "name": "ВИДОСАВ",
+      "nickname": "Драгиња",
+      "parentName": "НЕВЕНА",
+      "isCasualty": false
+    },
+    {
+      "name": "ДОБРИЛА",
+      "parentName": "МИРОСЛАВ",
+      "isCasualty": false
+    },
+    {
+      "name": "ЈЕВРЕМ",
+      "nickname": "Мирослављка",
+      "parentName": "МИРОСЛАВ",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЛКА",
+      "parentName": "МИРОСЛАВ",
+      "isCasualty": false
+    },
+    {
+      "name": "РАЈКО",
+      "nickname": "Ванка",
+      "parentName": "МИРОСЛАВ",
+      "isCasualty": false
+    },
+    {
+      "name": "НАДА",
+      "parentName": "МИРОСЛАВ",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВОРАД",
+      "nickname": "Душица",
+      "parentName": "ГРОЗДАНА",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВКА",
+      "parentName": "ЈЕВРЕМ",
+      "isCasualty": false
+    },
+    {
+      "name": "БИСЕРКА",
+      "parentName": "ЈЕВРЕМ",
+      "isCasualty": false
+    },
+    {
+      "name": "РАДЕ",
+      "nickname": "Мира",
+      "parentName": "РАЈКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ДРАГИ",
+      "nickname": "Радица",
+      "parentName": "РАЈКО",
+      "isCasualty": false
+    },
+    {
+      "name": "МИРОСЛАВ",
+      "parentName": "ЖИВОРАД",
+      "isCasualty": false
+    },
+    {
+      "name": "БОБАН",
+      "parentName": "ЖИВОРАД",
+      "isCasualty": false
+    },
+    {
+      "name": "МОМИР",
+      "nickname": "Микша",
+      "parentName": "ДАРИНКА",
+      "isCasualty": false
+    },
+    {
+      "name": "БОЈАН",
+      "parentName": "МОМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "ДИЈАНА",
+      "parentName": "МОМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАВИША",
+      "parentName": "МОМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "БОЈАНА",
+      "parentName": "МОМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЛОШ",
+      "parentName": "БОЈАН",
+      "isCasualty": false
+    },
+    {
+      "name": "МАРКО",
+      "parentName": "БОЈАНА",
+      "isCasualty": false
+    },
+    {
+      "name": "ЗОРАН",
+      "nickname": "Голупка",
+      "parentName": "БОЖИДАР",
+      "isCasualty": false
+    },
+    {
+      "name": "ТРИВКО",
+      "nickname": "Слободанка",
+      "parentName": "БОЖИДАР",
+      "isCasualty": false
+    },
+    {
+      "name": "СМИЉА",
+      "parentName": "БОЖИДАР",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАВИЦА",
+      "parentName": "ЗОРАН",
+      "isCasualty": false
+    },
+    {
+      "name": "ЗОРАН",
+      "parentName": "ЗОРАН",
+      "isCasualty": false
+    },
+    {
+      "name": "МИТРА",
+      "parentName": "ТРИВКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ЦВЕЈА",
+      "nickname": "Десанка",
+      "parentName": "ТРИВКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ВАЛЕНТИНА",
+      "parentName": "СЛАВИЦА",
+      "isCasualty": false
+    },
+    {
+      "name": "ИГОР",
+      "parentName": "МИТРА",
+      "isCasualty": false
+    },
+    {
+      "name": "ДАНИЛО",
+      "parentName": "ЦВЕЈА",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВОРАД",
+      "parentName": "ЈАГОДА",
+      "isCasualty": false
+    },
+    {
+      "name": "НЕБОЈША",
+      "parentName": "ЖИВОРАД",
+      "isCasualty": false
+    },
+    {
+      "name": "БИЉАНА",
+      "parentName": "ЖИВОРАД",
+      "isCasualty": false
+    },
+    {
+      "name": "ЈЕЛЕНА",
+      "parentName": "ЖИВОРАД",
+      "isCasualty": false
+    },
+    {
+      "name": "ЂОРЂЕ",
+      "nickname": "Зорица",
+      "parentName": "БОРКА",
+      "isCasualty": false
+    },
+    {
+      "name": "БИНА",
+      "parentName": "ЂОРЂЕ",
+      "isCasualty": false
+    }
+  ],
+  "treeNumber": 13
+}

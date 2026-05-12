@@ -1,0 +1,137 @@
+{
+  "id": 25,
+  "halfPages": [
+    "99r"
+  ],
+  "name": "Перић",
+  "treeNumber": 25,
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Урош",
+  "people": [
+    {
+      "name": "Урош",
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Пера",
+      "parentName": "Урош",
+      "isCasualty": false
+    },
+    {
+      "name": "Трајко",
+      "parentName": "Пера",
+      "isCasualty": false
+    },
+    {
+      "name": "Жива",
+      "parentName": "Трајко",
+      "spouseName": "Крстана",
+      "birthYear": 1898,
+      "deathYear": 1938,
+      "spouseBirth": 1898,
+      "spouseDeath": 1967,
+      "isCasualty": false
+    },
+    {
+      "name": "Десанка",
+      "parentName": "Жива",
+      "birthYear": 1928,
+      "isCasualty": false
+    },
+    {
+      "name": "Јоргованка",
+      "parentName": "Жива",
+      "birthYear": 1932,
+      "isCasualty": false
+    },
+    {
+      "name": "Зора",
+      "parentName": "Жива",
+      "birthYear": 1938,
+      "isCasualty": false
+    },
+    {
+      "name": "Љубомир",
+      "parentName": "Жива",
+      "spouseName": "Живка",
+      "birthYear": 1923,
+      "spouseBirth": 1926,
+      "isCasualty": false
+    },
+    {
+      "name": "Вера",
+      "parentName": "Љубомир",
+      "birthYear": 1953,
+      "isCasualty": false
+    },
+    {
+      "name": "Вуле",
+      "parentName": "Љубомир",
+      "spouseName": "Ранка",
+      "birthYear": 1950,
+      "spouseBirth": 1952,
+      "isCasualty": false
+    },
+    {
+      "name": "Виолета",
+      "parentName": "Љубомир",
+      "birthYear": 1955,
+      "isCasualty": false
+    },
+    {
+      "name": "Жива",
+      "nickname": "Биљана",
+      "parentName": "Љубомир",
+      "spouseName": "Биљана",
+      "birthYear": 1958,
+      "isCasualty": false,
+      "notes": "други Жива - син Љубомира, ожењен Биљаном"
+    },
+    {
+      "name": "Љиљана",
+      "parentName": "Љубомир",
+      "birthYear": 1962,
+      "isCasualty": false
+    },
+    {
+      "name": "Драги",
+      "parentName": "Љубомир",
+      "spouseName": "Милка",
+      "birthYear": 1951,
+      "spouseBirth": 1953,
+      "isCasualty": false
+    },
+    {
+      "name": "Маја",
+      "parentName": "Вуле",
+      "birthYear": 1975,
+      "isCasualty": false
+    },
+    {
+      "name": "Аца",
+      "parentName": "Вуле",
+      "birthYear": 1976,
+      "isCasualty": false
+    },
+    {
+      "name": "Владица",
+      "parentName": "Вуле",
+      "birthYear": 1983,
+      "isCasualty": false
+    },
+    {
+      "name": "Ивана",
+      "parentName": "Драги",
+      "birthYear": 1982,
+      "isCasualty": false
+    },
+    {
+      "name": "Немања",
+      "parentName": "Драги",
+      "birthYear": 1985,
+      "isCasualty": false
+    }
+  ],
+  "narrative": "Породица Перић живела је веома скромно, мирно, повучено и поштено. У Сушицу су дошли из Ливађа око 1880. године, а старина им је из Новог Села.\n\nПородицу карактерише велика бистрина и зналачко расуђивање о свему. Сви потомци носе име по родоначелнику Урошу, преко његовог сина Пере."
+}

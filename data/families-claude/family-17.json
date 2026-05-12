@@ -1,0 +1,222 @@
+{
+  "id": 17,
+  "halfPages": [
+    "92l",
+    "92r"
+  ],
+  "branch": "Живић",
+  "clan": "MARKOVCANI",
+  "founderName": "ПЕРА",
+  "name": "Трајковић",
+  "narrative": "Марковчани Стева и Пера су били браћа. О Стевиним синовима и њиховим потомцима било је раније речи. Сада је реч о Периним потомцима. По сазнању, Пера је имао синове Јанка и Живу. Јанкови потомци узеће за своје презиме Јанково име, а Живини потомци узеће његово име, неки и име његовог сина Трајка.\\n\\nТрајко је имао шесторо деце: Танаска, Борђа, Станку, Гајту, Росу и Госпаву. Танаско и Станија имали су Владимира, а Танаско и Крстана Сарафина и Злату.\\n\\nЖивин Владимир је био ожењен Миленом и имали су осморо деце. Трајковић Сарафин је ожењен Јоргованком и са њом има троје деце. Трајковић Анђел био је ожењен Јованком и имали су троје деце: Анђелију, Анђела и Младена. Млaден се оженио Смиљаном и са њом има Слaђану, Славицу и Александру.",
+  "treeNumber": 17,
+  "people": [
+    {
+      "name": "ПЕРА",
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "ЈАНКО",
+      "isCasualty": false,
+      "parentName": "ПЕРА"
+    },
+    {
+      "name": "ЖИВА",
+      "isCasualty": false,
+      "parentName": "ПЕРА"
+    },
+    {
+      "name": "ТРАЈКО",
+      "isCasualty": false,
+      "parentName": "ЖИВА"
+    },
+    {
+      "name": "РАЈКО",
+      "nickname": "Драгиња",
+      "isCasualty": false,
+      "parentName": "ЈАНКО"
+    },
+    {
+      "name": "САРАФИН",
+      "nickname": "Дара",
+      "isCasualty": false,
+      "parentName": "ЈАНКО"
+    },
+    {
+      "name": "САВКА",
+      "isCasualty": false,
+      "parentName": "ЈАНКО"
+    },
+    {
+      "name": "БЛАГОЈЕ",
+      "nickname": "Десанка",
+      "isCasualty": false,
+      "parentName": "ЈАНКО"
+    },
+    {
+      "name": "ЉУБОМИР",
+      "nickname": "Јованка",
+      "isCasualty": false,
+      "parentName": "ЈАНКО"
+    },
+    {
+      "name": "ДОБРИЦА",
+      "isCasualty": false,
+      "parentName": "ЈАНКО"
+    },
+    {
+      "name": "ЈОВИЦА",
+      "isCasualty": false,
+      "parentName": "ЉУБОМИР"
+    },
+    {
+      "name": "МИРОЉУБ",
+      "isCasualty": false,
+      "parentName": "ЉУБОМИР"
+    },
+    {
+      "name": "СЛАВАНА",
+      "isCasualty": false,
+      "parentName": "ЉУБОМИР"
+    },
+    {
+      "name": "ДРАГОЉУБ",
+      "nickname": "Вера",
+      "isCasualty": false,
+      "parentName": "МИРОЉУБ"
+    },
+    {
+      "name": "СЛАВИЦА",
+      "isCasualty": false,
+      "parentName": "ДРАГОЉУБ"
+    },
+    {
+      "name": "СТАНКА",
+      "isCasualty": false,
+      "parentName": "ТРАЈКО"
+    },
+    {
+      "name": "БОРЂЕ",
+      "nickname": "Стана",
+      "isCasualty": false,
+      "parentName": "ТРАЈКО"
+    },
+    {
+      "name": "ГАЈТА",
+      "isCasualty": false,
+      "parentName": "ТРАЈКО"
+    },
+    {
+      "name": "РОСА",
+      "isCasualty": false,
+      "parentName": "ТРАЈКО"
+    },
+    {
+      "name": "ТАНАСКО",
+      "nickname": "Станија/Крстана",
+      "isCasualty": false,
+      "parentName": "ТРАЈКО"
+    },
+    {
+      "name": "ГОСПАВА",
+      "isCasualty": false,
+      "parentName": "ТРАЈКО"
+    },
+    {
+      "name": "АНЂЕЛ",
+      "nickname": "Јованка/Лепка",
+      "isCasualty": false,
+      "parentName": "БОРЂЕ"
+    },
+    {
+      "name": "ВЛАДИМИР",
+      "nickname": "Милена",
+      "isCasualty": false,
+      "parentName": "ТАНАСКО"
+    },
+    {
+      "name": "ЗЛАТА",
+      "isCasualty": false,
+      "parentName": "ТАНАСКО"
+    },
+    {
+      "name": "САРАФИН",
+      "nickname": "Јорговинка",
+      "isCasualty": false,
+      "parentName": "ТАНАСКО"
+    },
+    {
+      "name": "АНЂЕЛИЈА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛ"
+    },
+    {
+      "name": "ДАФИНА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛ"
+    },
+    {
+      "name": "МЛАДЕН",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛ"
+    },
+    {
+      "name": "ШВЕТА",
+      "isCasualty": false,
+      "parentName": "ВЛАДИМИР"
+    },
+    {
+      "name": "СВЕТЛАНА",
+      "isCasualty": false,
+      "parentName": "ВЛАДИМИР"
+    },
+    {
+      "name": "НАДА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛИЈА"
+    },
+    {
+      "name": "НОВИЦА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛИЈА"
+    },
+    {
+      "name": "ЖИВОРАД",
+      "isCasualty": false,
+      "parentName": "МЛАДЕН"
+    },
+    {
+      "name": "БОЖИДАРКА",
+      "isCasualty": false,
+      "parentName": "МЛАДЕН"
+    },
+    {
+      "name": "ОБРАД",
+      "nickname": "Велимирка",
+      "isCasualty": false,
+      "parentName": "МЛАДЕН"
+    },
+    {
+      "name": "ДАНИЈЕЛА",
+      "isCasualty": false,
+      "parentName": "ЖИВОРАД"
+    },
+    {
+      "name": "БОЈАН",
+      "isCasualty": false,
+      "parentName": "ЖИВОРАД"
+    },
+    {
+      "name": "СТЕВАН",
+      "isCasualty": false,
+      "parentName": "ОБРАД"
+    },
+    {
+      "name": "ЉУБИША",
+      "nickname": "Гордана",
+      "isCasualty": false,
+      "parentName": "САРАФИН"
+    }
+  ]
+}

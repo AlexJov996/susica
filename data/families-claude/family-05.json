@@ -1,0 +1,120 @@
+{
+  "id": 5,
+  "halfPages": [
+    "78r",
+    "79l"
+  ],
+  "branch": "Живојин",
+  "clan": "RAJKOVCANI",
+  "founderName": "Живојин",
+  "name": "Јовановић",
+  "narrative": "Породица Јовановић Живојина потиче од Рајковчанина Јовановића Живојина, чија је супруга била Јевра. Имали су синове Драгог и Данила.\\n\\nДраги је био ожењен Биком, али нису имали деце. Данило и Ленка имали су шесторо деце. Новица је био ожењен Љубицом и имао троје деце; његова деца имају своје породице у селу.\\n\\nПородица Јовановић Живојина и његових синова била је на гласу и цењена у селу и околини. Сви су били уважавани и поштовани, по природи мирне нарави.",
+  "treeNumber": 5,
+  "people": [
+    {
+      "name": "Живојин",
+      "nickname": "Јевра",
+      "parentName": null,
+      "spouseName": "Јевра",
+      "birthYear": 1863,
+      "deathYear": 1935,
+      "spouseBirth": 1868,
+      "spouseDeath": 1936,
+      "isCasualty": false
+    },
+    {
+      "name": "Драги",
+      "nickname": "Бика",
+      "parentName": "Живојин",
+      "spouseName": "Бика",
+      "birthYear": 1901,
+      "deathYear": 1970,
+      "isCasualty": false
+    },
+    {
+      "name": "Данило",
+      "nickname": "Ленка",
+      "parentName": "Живојин",
+      "spouseName": "Ленка",
+      "birthYear": 1910,
+      "deathYear": 1990,
+      "isCasualty": false
+    },
+    {
+      "name": "Нада",
+      "parentName": "Данило",
+      "isCasualty": false
+    },
+    {
+      "name": "Госпођина",
+      "parentName": "Данило",
+      "isCasualty": false
+    },
+    {
+      "name": "Новица",
+      "nickname": "Љубица",
+      "parentName": "Данило",
+      "spouseName": "Љубица",
+      "isCasualty": false
+    },
+    {
+      "name": "Кита",
+      "parentName": "Данило",
+      "isCasualty": false
+    },
+    {
+      "name": "Вуче",
+      "parentName": "Данило",
+      "isCasualty": false
+    },
+    {
+      "name": "Спаса",
+      "parentName": "Данило",
+      "isCasualty": false
+    },
+    {
+      "name": "Драги",
+      "nickname": "Стојанка",
+      "parentName": "Новица",
+      "spouseName": "Стојанка",
+      "isCasualty": false
+    },
+    {
+      "name": "Јованка",
+      "parentName": "Новица",
+      "isCasualty": false
+    },
+    {
+      "name": "Мића",
+      "nickname": "Слађана",
+      "parentName": "Новица",
+      "spouseName": "Слађана",
+      "isCasualty": false
+    },
+    {
+      "name": "Весна",
+      "parentName": "Драги",
+      "isCasualty": false
+    },
+    {
+      "name": "Дејан",
+      "parentName": "Драги",
+      "isCasualty": false
+    },
+    {
+      "name": "Мирјана",
+      "parentName": "Мића",
+      "isCasualty": false
+    },
+    {
+      "name": "Никола",
+      "parentName": "Мића",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелена",
+      "parentName": "Мића",
+      "isCasualty": false
+    }
+  ]
+}

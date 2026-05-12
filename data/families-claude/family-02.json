@@ -1,0 +1,257 @@
+{
+  "id": 2,
+  "halfPages": [
+    "76r",
+    "77l"
+  ],
+  "branch": "Данић",
+  "clan": "RAJKOVCANI",
+  "founderName": "Тодор",
+  "name": "Данић",
+  "treeNumber": 2,
+  "narrative": "Породица Илије Костића живела је доста тешко и у сиромаштву. Илија је био врло отресит и вредан човек. Направио је нову кућу за своју бројну породицу и трудио се у границама својих могућности да породици пружи неопходне услове за живот. Био је отресит и сналажљив човек и зато ће бити цењен.\\n\\nПородица обухвата више генерација потомака Тодора, преко синова Ките и Илије, са разгранатим потомством које се развијало кроз 20. век.",
+  "people": [
+    {
+      "name": "Тодор",
+      "parentName": null,
+      "spouseName": "Дана",
+      "isCasualty": false
+    },
+    {
+      "name": "Кита",
+      "parentName": "Тодор",
+      "isCasualty": false
+    },
+    {
+      "name": "Илија",
+      "parentName": "Тодор",
+      "spouseName": "Станка и Косара",
+      "isCasualty": false
+    },
+    {
+      "name": "Љубомир",
+      "parentName": "Кита",
+      "isCasualty": false
+    },
+    {
+      "name": "Благоје",
+      "nickname": "Борка",
+      "parentName": "Кита",
+      "isCasualty": false
+    },
+    {
+      "name": "Младин",
+      "parentName": "Љубомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Живојин",
+      "parentName": "Љубомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Тихомир",
+      "parentName": "Љубомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Ранко",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Належита",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Ставра",
+      "nickname": "Сиња",
+      "parentName": "Илија",
+      "isCasualty": false
+    },
+    {
+      "name": "Јорга",
+      "nickname": "Језица",
+      "parentName": "Илија",
+      "isCasualty": false
+    },
+    {
+      "name": "Војислав",
+      "nickname": "Лепосава",
+      "parentName": "Илија",
+      "isCasualty": false
+    },
+    {
+      "name": "Благоје",
+      "nickname": "Добрила",
+      "parentName": "Ставра",
+      "isCasualty": false
+    },
+    {
+      "name": "Сретко",
+      "nickname": "Добрила",
+      "parentName": "Ставра",
+      "isCasualty": false
+    },
+    {
+      "name": "Бранко",
+      "nickname": "Добрила",
+      "parentName": "Ставра",
+      "isCasualty": false
+    },
+    {
+      "name": "Жика",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Данка",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Слободан",
+      "parentName": "Сретко",
+      "isCasualty": false
+    },
+    {
+      "name": "Горан",
+      "parentName": "Бранко",
+      "isCasualty": false
+    },
+    {
+      "name": "Сашко",
+      "parentName": "Бранко",
+      "isCasualty": false
+    },
+    {
+      "name": "Циле",
+      "parentName": "Слободан",
+      "isCasualty": false
+    },
+    {
+      "name": "Зоран",
+      "parentName": "Слободан",
+      "isCasualty": false
+    },
+    {
+      "name": "Слава",
+      "parentName": "Слободан",
+      "isCasualty": false
+    },
+    {
+      "name": "Новица",
+      "nickname": "Снежана",
+      "parentName": "Јорга",
+      "isCasualty": false
+    },
+    {
+      "name": "Димитрије",
+      "nickname": "Радојка",
+      "parentName": "Јорга",
+      "isCasualty": false
+    },
+    {
+      "name": "Слободанка",
+      "parentName": "Јорга",
+      "isCasualty": false
+    },
+    {
+      "name": "Бранка",
+      "parentName": "Јорга",
+      "isCasualty": false
+    },
+    {
+      "name": "Митра",
+      "parentName": "Јорга",
+      "isCasualty": false
+    },
+    {
+      "name": "Весна",
+      "parentName": "Јорга",
+      "isCasualty": false
+    },
+    {
+      "name": "Благоје",
+      "nickname": "Зора",
+      "parentName": "Војислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Зора",
+      "parentName": "Војислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Љубинка",
+      "parentName": "Војислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Горан",
+      "parentName": "Војислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Чеда",
+      "nickname": "Драгица",
+      "parentName": "Војислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Страшко",
+      "nickname": "Светлана",
+      "parentName": "Војислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Грађа",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Саша",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Душко",
+      "parentName": "Чеда",
+      "isCasualty": false
+    },
+    {
+      "name": "Јована",
+      "parentName": "Чеда",
+      "isCasualty": false
+    },
+    {
+      "name": "Синиша",
+      "parentName": "Чеда",
+      "isCasualty": false
+    },
+    {
+      "name": "Соња",
+      "parentName": "Чеда",
+      "isCasualty": false
+    },
+    {
+      "name": "Наташа",
+      "parentName": "Страшко",
+      "birthYear": 1971,
+      "isCasualty": false
+    },
+    {
+      "name": "Горан",
+      "parentName": "Страшко",
+      "birthYear": 1973,
+      "isCasualty": false
+    },
+    {
+      "name": "Марина",
+      "parentName": "Страшко",
+      "birthYear": 1988,
+      "isCasualty": false
+    }
+  ]
+}

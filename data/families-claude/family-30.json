@@ -1,0 +1,159 @@
+{
+  "id": 30,
+  "halfPages": [
+    "102l"
+  ],
+  "name": "Велић",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Миладин",
+  "narrative": "Породицу Велић Миладина и Љубице је доста тешко у сиромаштву довела мајка Гајра кад се предала за Васића Беку у Сушици. Како је Бека био сиромашног стања, то није чудо што су они доста тешко живели и мучили се све док Миладин и Александар нису одрасли. Кад су се оженили имали су доста деце и зато се поделили, а и даље су тешко живели. Миладин је село дало плац за кућу, али како је кућа била далеко од воде, то се Миладин иселио у Грачаницу, а у старој кући оставио своју ћерку Ружицу.\\n\\nКрста се оженио Живком и са њом има четворо деце. Драган се оженио Зорицом, Новица се оженио Зорицом и са њом има Милицу и Милоша.\\n\\nЖивојин се оженио Десанком и са њом има четворо деце. Милорад и Душанка имају Јагоду, Славану, Јаворку и Славку.\\n\\nИначе породица Велић Миладина је веома честита и радна. Деца су одрасла и запослила се да раде у руднику Кижница и Ајвалија, стање се радикално мења и сада они живе у релативно добрим условима. Они су добри и поштени људи и зато су цењени.",
+  "people": [
+    {
+      "name": "Миладин",
+      "birthYear": 1909,
+      "deathYear": 1996,
+      "spouseName": "Љубица",
+      "spouseBirth": 1909,
+      "spouseDeath": 1979,
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Крста",
+      "birthYear": 1934,
+      "spouseName": "Живка",
+      "spouseBirth": 1936,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Ружица",
+      "birthYear": 1936,
+      "spouseName": "Миливоје",
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Живојин",
+      "birthYear": 1940,
+      "spouseName": "Десанка",
+      "spouseBirth": 1942,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Милорад",
+      "birthYear": 1946,
+      "spouseName": "Душанка",
+      "spouseBirth": 1951,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Милева",
+      "birthYear": 1948,
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгана",
+      "birthYear": 1958,
+      "parentName": "Крста",
+      "isCasualty": false
+    },
+    {
+      "name": "Драган",
+      "birthYear": 1959,
+      "spouseName": "Зорица",
+      "parentName": "Крста",
+      "isCasualty": false,
+      "notes": "оженио се Зорицом"
+    },
+    {
+      "name": "Бисерка",
+      "birthYear": 1960,
+      "parentName": "Крста",
+      "isCasualty": false
+    },
+    {
+      "name": "Новица",
+      "birthYear": 1963,
+      "spouseName": "Зорица",
+      "parentName": "Крста",
+      "isCasualty": false
+    },
+    {
+      "name": "Лазар",
+      "birthYear": 1979,
+      "parentName": "Драган",
+      "isCasualty": false
+    },
+    {
+      "name": "Милана",
+      "birthYear": 1982,
+      "parentName": "Драган",
+      "isCasualty": false
+    },
+    {
+      "name": "Милица",
+      "birthYear": 1984,
+      "parentName": "Новица",
+      "isCasualty": false
+    },
+    {
+      "name": "Милош",
+      "birthYear": 1987,
+      "parentName": "Новица",
+      "isCasualty": false
+    },
+    {
+      "name": "Славица",
+      "birthYear": 1962,
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Милијан",
+      "birthYear": 1964,
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Биљана",
+      "birthYear": 1966,
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Небојша",
+      "birthYear": 1969,
+      "spouseName": "Виолета",
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Јагода",
+      "birthYear": 1968,
+      "parentName": "Милорад",
+      "isCasualty": false
+    },
+    {
+      "name": "Славана",
+      "birthYear": 1970,
+      "parentName": "Милорад",
+      "isCasualty": false
+    },
+    {
+      "name": "Јаворка",
+      "birthYear": 1973,
+      "parentName": "Милорад",
+      "isCasualty": false
+    },
+    {
+      "name": "Славка",
+      "birthYear": 1973,
+      "parentName": "Милорад",
+      "isCasualty": false
+    }
+  ]
+}

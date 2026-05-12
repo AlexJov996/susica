@@ -1,0 +1,275 @@
+{
+  "id": 6,
+  "halfPages": [
+    "79l",
+    "79r"
+  ],
+  "branch": "Глигорија",
+  "clan": "RAJKOVCANI",
+  "founderName": "Јованович Глигорија",
+  "name": "Јовановић",
+  "narrative": "Јовановић Рајко има сина Глигорија (1894-1947) који је био ожењен Крстаном (1896-1951) родом из Сушице. Имали су седморо деце.\n\nНајстаријег сина Благоја посинио је деда Стојан Симић који је и највише помогао овој породици. Благоје се касније оженио Румком са којом је имао четворо деце. За време априлског рата 1941. године Благоје је постао ратни заробљеник Немачке, тамо је одведен и више се није враћао из Немачке.\n\nПосле ослобођења извесно време живели су у Сушици до 1950. године, а након тога су иселили прво у Грачаницу, а затим у Краљево, где сада живе синови Тихомира, Симе и Бранислав са својом породицом.\n\nПородица Глигорија Јовановића продала је имање у Сушици и иселила се била у Приштину мислећи да ће тамо боље и лакше живети. Запали су у беду и немаштину и поново се вратили у Сушицу.",
+  "people": [
+    {
+      "name": "Глигорија",
+      "spouseName": "Крстана",
+      "birthYear": 1894,
+      "deathYear": 1947,
+      "spouseBirth": 1896,
+      "spouseDeath": 1951,
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Благоје",
+      "nickname": "Румка",
+      "birthYear": 1910,
+      "deathYear": 1980,
+      "parentName": "Глигорија",
+      "isCasualty": false
+    },
+    {
+      "name": "Бранислав",
+      "nickname": "Анка",
+      "parentName": "Глигорија",
+      "isCasualty": false
+    },
+    {
+      "name": "Злата",
+      "parentName": "Глигорија",
+      "isCasualty": false
+    },
+    {
+      "name": "Параскева",
+      "parentName": "Глигорија",
+      "isCasualty": false
+    },
+    {
+      "name": "Томислав",
+      "parentName": "Глигорија",
+      "isCasualty": false
+    },
+    {
+      "name": "Сима",
+      "nickname": "Савка-Дара",
+      "parentName": "Глигорија",
+      "isCasualty": false
+    },
+    {
+      "name": "Тихомир",
+      "nickname": "Јованка",
+      "parentName": "Глигорија",
+      "isCasualty": false
+    },
+    {
+      "name": "Злата",
+      "parentName": "Бранислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Љубинко",
+      "nickname": "Цава",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Живојин",
+      "nickname": "Добрила",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Светислав",
+      "nickname": "Рушка",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Јагода",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Ратко",
+      "nickname": "Љубинка",
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Жарко",
+      "nickname": "Зорица",
+      "parentName": "Светислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Душан",
+      "nickname": "Радика",
+      "parentName": "Светислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Марица",
+      "parentName": "Светислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Слободан",
+      "nickname": "Јелица",
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Слободан",
+      "parentName": "Сима",
+      "isCasualty": false
+    },
+    {
+      "name": "Вукашин",
+      "parentName": "Сима",
+      "isCasualty": false
+    },
+    {
+      "name": "Јовица",
+      "parentName": "Сима",
+      "isCasualty": false
+    },
+    {
+      "name": "Благоје",
+      "nickname": "Рушка",
+      "parentName": "Сима",
+      "isCasualty": false
+    },
+    {
+      "name": "Момчило",
+      "parentName": "Тихомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Глигорије",
+      "parentName": "Тихомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Косовка",
+      "parentName": "Тихомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Светлана",
+      "parentName": "Тихомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Зорица",
+      "parentName": "Тихомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Весна",
+      "parentName": "Тихомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Славиша",
+      "nickname": "Соња",
+      "parentName": "Ратко",
+      "isCasualty": false
+    },
+    {
+      "name": "Станка",
+      "parentName": "Ратко",
+      "isCasualty": false
+    },
+    {
+      "name": "Стефан",
+      "parentName": "Славиша",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелисавета",
+      "parentName": "Станка",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелена",
+      "parentName": "Стефан",
+      "isCasualty": false
+    },
+    {
+      "name": "Јован",
+      "parentName": "Јелисавета",
+      "isCasualty": false
+    },
+    {
+      "name": "Александар",
+      "parentName": "Славиша",
+      "isCasualty": false
+    },
+    {
+      "name": "Ана",
+      "parentName": "Славиша",
+      "isCasualty": false
+    },
+    {
+      "name": "Јана",
+      "parentName": "Славиша",
+      "isCasualty": false
+    },
+    {
+      "name": "Владица",
+      "parentName": "Ратко",
+      "isCasualty": false
+    },
+    {
+      "name": "Весна",
+      "parentName": "Ратко",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелена",
+      "parentName": "Ратко",
+      "isCasualty": false
+    },
+    {
+      "name": "Милош",
+      "parentName": "Жарко",
+      "isCasualty": false
+    },
+    {
+      "name": "Марко",
+      "parentName": "Жарко",
+      "isCasualty": false
+    },
+    {
+      "name": "Лазар",
+      "parentName": "Жарко",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгослав",
+      "parentName": "Душан",
+      "isCasualty": false
+    },
+    {
+      "name": "Александар",
+      "parentName": "Душан",
+      "isCasualty": false
+    },
+    {
+      "name": "Југослав",
+      "parentName": "Душан",
+      "isCasualty": false
+    },
+    {
+      "name": "Милица",
+      "parentName": "Душан",
+      "isCasualty": false
+    },
+    {
+      "name": "Жика",
+      "parentName": "Благоје",
+      "isCasualty": false
+    }
+  ],
+  "treeNumber": 6
+}

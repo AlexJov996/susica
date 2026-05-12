@@ -1,0 +1,313 @@
+{
+  "id": 10,
+  "halfPages": [
+    "82l",
+    "82r"
+  ],
+  "name": "Андрејевић",
+  "treeNumber": 11,
+  "clan": "RAJKOVCANI",
+  "founderName": "Петар",
+  "narrative": "Петар Андрејевић (Пера-пушкар) имао је шесторо деце: Бату, Страшка, Негосаву, Десу, Владу и Раду. Бата има једно дете чије име није познато, Алексаандра и још једно дете чије име није познато, а Влада има Предрага и Славану.\\n\\nСтојан је имао сина Тодора, а Тодор сина Стојана који има сина Бошка и ћерку Сафку. Бошко и супруга Јордана имају сина Трајка, а Трајко и Мира имају ћерке Весну и Бранку. За Јованове потомке дат је приказ на другом месту.",
+  "people": [
+    {
+      "name": "Петар",
+      "nickname": "Пера-пушкар",
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Бошко",
+      "parentName": "Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Жива",
+      "parentName": "Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Душко",
+      "parentName": "Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Зорка",
+      "parentName": "Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Мира",
+      "parentName": "Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Дојчин",
+      "parentName": "Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Дара",
+      "parentName": "Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Сава",
+      "parentName": "Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Миа",
+      "parentName": "Бошко",
+      "isCasualty": false
+    },
+    {
+      "name": "Волкан",
+      "parentName": "Бошко",
+      "isCasualty": false
+    },
+    {
+      "name": "Саша",
+      "parentName": "Жива",
+      "isCasualty": false
+    },
+    {
+      "name": "Буба",
+      "parentName": "Жива",
+      "isCasualty": false
+    },
+    {
+      "name": "Гордан",
+      "parentName": "Душко",
+      "isCasualty": false
+    },
+    {
+      "name": "Ранко",
+      "parentName": "Душко",
+      "isCasualty": false
+    },
+    {
+      "name": "Драган",
+      "parentName": "Зорка",
+      "isCasualty": false
+    },
+    {
+      "name": "Градимир",
+      "parentName": "Зорка",
+      "isCasualty": false
+    },
+    {
+      "name": "Зоран",
+      "parentName": "Мира",
+      "isCasualty": false
+    },
+    {
+      "name": "Вук",
+      "parentName": "Мира",
+      "isCasualty": false
+    },
+    {
+      "name": "Марко",
+      "parentName": "Дојчин",
+      "isCasualty": false
+    },
+    {
+      "name": "Душан",
+      "parentName": "Дојчин",
+      "isCasualty": false
+    },
+    {
+      "name": "Млађан",
+      "parentName": "Саша",
+      "isCasualty": false
+    },
+    {
+      "name": "Владан",
+      "parentName": "Саша",
+      "isCasualty": false
+    },
+    {
+      "name": "Ивица",
+      "parentName": "Ранко",
+      "isCasualty": false
+    },
+    {
+      "name": "Новица",
+      "parentName": "Ранко",
+      "isCasualty": false
+    },
+    {
+      "name": "Драшко",
+      "parentName": "Ивица",
+      "isCasualty": false
+    },
+    {
+      "name": "Немања",
+      "parentName": "Новица",
+      "isCasualty": false
+    },
+    {
+      "name": "Стојан",
+      "parentName": null,
+      "isCasualty": false,
+      "notes": "друга грана"
+    },
+    {
+      "name": "Тодор",
+      "parentName": "Стојан",
+      "isCasualty": false
+    },
+    {
+      "name": "Стаоје",
+      "parentName": "Тодор",
+      "isCasualty": false
+    },
+    {
+      "name": "Мира",
+      "parentName": "Стаоје",
+      "nickname": "друга",
+      "isCasualty": false
+    },
+    {
+      "name": "Дојчин",
+      "parentName": "Стаоје",
+      "nickname": "друга",
+      "isCasualty": false
+    },
+    {
+      "name": "Тома",
+      "parentName": "Стаоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Бора",
+      "parentName": "Стаоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Лале",
+      "parentName": "Стаоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Рајко",
+      "parentName": "Лале",
+      "isCasualty": false
+    },
+    {
+      "name": "Марко",
+      "parentName": "Лале",
+      "nickname": "други",
+      "isCasualty": false
+    },
+    {
+      "name": "Цаци",
+      "parentName": "Лале",
+      "isCasualty": false
+    },
+    {
+      "name": "Душца",
+      "parentName": "Лале",
+      "isCasualty": false
+    },
+    {
+      "name": "Зага",
+      "parentName": "Лале",
+      "isCasualty": false
+    },
+    {
+      "name": "Срећко",
+      "parentName": "Лале",
+      "isCasualty": false
+    },
+    {
+      "name": "Трајко",
+      "parentName": "Тодор",
+      "nickname": "други огранак",
+      "isCasualty": false
+    },
+    {
+      "name": "Петар",
+      "parentName": "Трајко",
+      "nickname": "други",
+      "isCasualty": false
+    },
+    {
+      "name": "Бошко",
+      "nickname": "Јордана",
+      "parentName": "Трајко",
+      "isCasualty": false
+    },
+    {
+      "name": "Трајко Мира",
+      "parentName": "Бошко",
+      "isCasualty": false
+    },
+    {
+      "name": "Сафка",
+      "parentName": "Бошко",
+      "isCasualty": false
+    },
+    {
+      "name": "Стојан",
+      "parentName": "Сафка",
+      "nickname": "други",
+      "isCasualty": false
+    },
+    {
+      "name": "Весна",
+      "parentName": "Трајко Мира",
+      "isCasualty": false
+    },
+    {
+      "name": "Бранка",
+      "parentName": "Трајко Мира",
+      "isCasualty": false
+    },
+    {
+      "name": "Бата",
+      "parentName": "Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Негосава",
+      "parentName": "Бата",
+      "isCasualty": false
+    },
+    {
+      "name": "Страшко",
+      "parentName": "Бата",
+      "isCasualty": false
+    },
+    {
+      "name": "Деса",
+      "parentName": "Бата",
+      "isCasualty": false
+    },
+    {
+      "name": "Влада",
+      "parentName": "Бата",
+      "isCasualty": false
+    },
+    {
+      "name": "Рада",
+      "parentName": "Бата",
+      "isCasualty": false
+    },
+    {
+      "name": "Александар",
+      "parentName": "Негосава",
+      "isCasualty": false
+    },
+    {
+      "name": "Предраг",
+      "parentName": "Влада",
+      "isCasualty": false
+    },
+    {
+      "name": "Славана",
+      "parentName": "Влада",
+      "isCasualty": false
+    }
+  ]
+}

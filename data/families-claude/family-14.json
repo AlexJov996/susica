@@ -1,0 +1,413 @@
+{
+  "id": 14,
+  "halfPages": [
+    "87r",
+    "88l",
+    "88r"
+  ],
+  "branch": "Аксић и Максимовић Стеве",
+  "clan": "MARKOVCANI",
+  "founderName": "МАКСИМ и ЂИРКО (НИЦКО)",
+  "name": "Максимовић",
+  "narrative": "Породица Максимовић припада роду Марковчана. Породично стабло 14 води порекло од Максима и Ђирка (Ницка). Најмлађи Максимов син звао се Стева, чији су потомци узели Максимовић као презиме.\n\nСтева (1856-1940) имао је две жене — прва је била Бојана, а из другог брака (са непознатом женом) родио је Глигорија и Анђелију. Његов син Аксин Кота погинуо је у Првом балканском рату 1912. Стевине ћерке Бејна и Сова удате су у Грачаници и Матичану.\n\nПородица Максимовић-Стеве из гране Живојина (1932-1975), квалификованог рударског радника, разгранала се на седморо деце: Живојина, Љубинку, Доку, Зору, Планинку, Јагоду и Негосаву. Многи су се школовали (економисти, инжењери, медицинске сестре, металостругари) и пресељавали у Грачаницу, Приштину и Београд. Поједини огранци дипломирали су економију, електротехнику и медицину.",
+  "treeNumber": 14,
+  "people": [
+    {
+      "name": "МАКСИМ и ЂИРКО (НИЦКО)",
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "ТОЛА",
+      "nickname": "Божана",
+      "isCasualty": false,
+      "parentName": "МАКСИМ и ЂИРКО (НИЦКО)"
+    },
+    {
+      "name": "АКСА",
+      "nickname": "Велика",
+      "isCasualty": false,
+      "parentName": "МАКСИМ и ЂИРКО (НИЦКО)"
+    },
+    {
+      "name": "КИТА",
+      "isCasualty": false,
+      "parentName": "МАКСИМ и ЂИРКО (НИЦКО)"
+    },
+    {
+      "name": "ВИТКО",
+      "isCasualty": false,
+      "parentName": "МАКСИМ и ЂИРКО (НИЦКО)"
+    },
+    {
+      "name": "СТЕВА",
+      "nickname": "Бојана",
+      "isCasualty": false,
+      "parentName": "МАКСИМ и ЂИРКО (НИЦКО)"
+    },
+    {
+      "name": "БОРКА",
+      "isCasualty": false,
+      "parentName": "ТОЛА"
+    },
+    {
+      "name": "КОТА",
+      "isCasualty": false,
+      "parentName": "ТОЛА"
+    },
+    {
+      "name": "ЂОКА",
+      "nickname": "Крстина",
+      "isCasualty": false,
+      "parentName": "ТОЛА"
+    },
+    {
+      "name": "БЕЈА",
+      "isCasualty": false,
+      "parentName": "АКСА"
+    },
+    {
+      "name": "ТАСА",
+      "isCasualty": false,
+      "parentName": "АКСА"
+    },
+    {
+      "name": "СОВА",
+      "isCasualty": false,
+      "parentName": "АКСА"
+    },
+    {
+      "name": "ГОРАН",
+      "isCasualty": false,
+      "parentName": "АКСА"
+    },
+    {
+      "name": "СТАНОЈЕ",
+      "nickname": "Љубица",
+      "isCasualty": false,
+      "parentName": "СТЕВА"
+    },
+    {
+      "name": "ДРАГА",
+      "isCasualty": false,
+      "parentName": "СТЕВА"
+    },
+    {
+      "name": "МАРИЦА",
+      "isCasualty": false,
+      "parentName": "СТЕВА"
+    },
+    {
+      "name": "АНЂЕЛИЈА",
+      "isCasualty": false,
+      "parentName": "СТЕВА"
+    },
+    {
+      "name": "ГЛИГОРИЈЕ",
+      "nickname": "Лепка",
+      "isCasualty": false,
+      "parentName": "СТЕВА"
+    },
+    {
+      "name": "БОРИСЛАВ",
+      "nickname": "Латуша",
+      "isCasualty": false,
+      "parentName": "БОРКА"
+    },
+    {
+      "name": "БЛАГИЦА",
+      "isCasualty": false,
+      "parentName": "КОТА"
+    },
+    {
+      "name": "ЈОВАН",
+      "nickname": "Планка",
+      "isCasualty": false,
+      "parentName": "КОТА"
+    },
+    {
+      "name": "МИЛИЦА",
+      "isCasualty": false,
+      "parentName": "КОТА"
+    },
+    {
+      "name": "АНДРЕЈА",
+      "nickname": "Даница",
+      "isCasualty": false,
+      "parentName": "КОТА"
+    },
+    {
+      "name": "АНДРЕЈА",
+      "nickname": "Даница",
+      "isCasualty": false,
+      "parentName": "ЂОКА"
+    },
+    {
+      "name": "СЛАВЈАНА",
+      "isCasualty": false,
+      "parentName": "ЂОКА"
+    },
+    {
+      "name": "ЗОРА",
+      "isCasualty": false,
+      "parentName": "ГОРАН"
+    },
+    {
+      "name": "ЗОРАН",
+      "nickname": "Радујка",
+      "isCasualty": false,
+      "parentName": "ГОРАН"
+    },
+    {
+      "name": "ЖИВОЈИН",
+      "nickname": "Иџа",
+      "isCasualty": false,
+      "parentName": "СТАНОЈЕ"
+    },
+    {
+      "name": "СЛАВИЦА",
+      "isCasualty": false,
+      "parentName": "СТАНОЈЕ"
+    },
+    {
+      "name": "ГОРАН",
+      "isCasualty": false,
+      "parentName": "СТАНОЈЕ"
+    },
+    {
+      "name": "ТАТЈАНА",
+      "isCasualty": false,
+      "parentName": "СТАНОЈЕ"
+    },
+    {
+      "name": "ГЛИГОРИЈЕ",
+      "nickname": "Лепка",
+      "isCasualty": false,
+      "parentName": "ДРАГА"
+    },
+    {
+      "name": "ЈАГОДА",
+      "isCasualty": false,
+      "parentName": "ЖИВОЈИН"
+    },
+    {
+      "name": "НИКОЛА",
+      "nickname": "Сњежана",
+      "isCasualty": false,
+      "parentName": "ЖИВОЈИН"
+    },
+    {
+      "name": "ЛУБИНКО",
+      "nickname": "Радмила",
+      "isCasualty": false,
+      "parentName": "ЖИВОЈИН"
+    },
+    {
+      "name": "ПЛАНИНКА",
+      "isCasualty": false,
+      "parentName": "ЖИВОЈИН"
+    },
+    {
+      "name": "БОРИС",
+      "isCasualty": false,
+      "parentName": "ЛУБИНКО"
+    },
+    {
+      "name": "НЕНАД",
+      "isCasualty": false,
+      "parentName": "ЛУБИНКО"
+    },
+    {
+      "name": "БИЉАНА",
+      "isCasualty": false,
+      "parentName": "ЛУБИНКО"
+    },
+    {
+      "name": "АНКИЦА",
+      "isCasualty": false,
+      "parentName": "НИКОЛА"
+    },
+    {
+      "name": "ДЕЈАН",
+      "isCasualty": false,
+      "parentName": "НИКОЛА"
+    },
+    {
+      "name": "ДАНИЈЕЛА",
+      "isCasualty": false,
+      "parentName": "НИКОЛА"
+    },
+    {
+      "name": "СВЕТКО",
+      "isCasualty": false,
+      "parentName": "АНДРЕЈА"
+    },
+    {
+      "name": "СИЛВА",
+      "isCasualty": false,
+      "parentName": "АНДРЕЈА"
+    },
+    {
+      "name": "ПАВЛЕ",
+      "nickname": "Олгица",
+      "isCasualty": false,
+      "parentName": "ГЛИГОРИЈЕ"
+    },
+    {
+      "name": "АНЂЕЛ",
+      "nickname": "Зорица",
+      "isCasualty": false,
+      "parentName": "ГЛИГОРИЈЕ"
+    },
+    {
+      "name": "СРБИЦА",
+      "isCasualty": false,
+      "parentName": "ГЛИГОРИЈЕ"
+    },
+    {
+      "name": "НЕБОЈША",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛИЈА"
+    },
+    {
+      "name": "ЈЕЛЕНА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛИЈА"
+    },
+    {
+      "name": "БОЈАНА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛИЈА"
+    },
+    {
+      "name": "МИЉАНА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛИЈА"
+    },
+    {
+      "name": "ВИОЛЕТА",
+      "isCasualty": false,
+      "parentName": "ПАВЛЕ"
+    },
+    {
+      "name": "ДЕЈАН",
+      "nickname": "Ниџа",
+      "isCasualty": false,
+      "parentName": "ВИОЛЕТА"
+    },
+    {
+      "name": "ИВИЦА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛ"
+    },
+    {
+      "name": "ГОРИЦА",
+      "isCasualty": false,
+      "parentName": "ИВИЦА"
+    },
+    {
+      "name": "СНИША",
+      "isCasualty": false,
+      "parentName": "ИВИЦА"
+    },
+    {
+      "name": "МРЂАНА",
+      "isCasualty": false,
+      "parentName": "ИВИЦА"
+    },
+    {
+      "name": "ДРАГА",
+      "isCasualty": false,
+      "parentName": "ИВИЦА"
+    },
+    {
+      "name": "ЖИВОРАД",
+      "nickname": "Божана",
+      "isCasualty": false,
+      "parentName": "ВИОЛЕТА"
+    },
+    {
+      "name": "ТИЈАНА",
+      "isCasualty": false,
+      "parentName": "ЖИВОРАД"
+    },
+    {
+      "name": "ДАЛИБОР",
+      "isCasualty": false,
+      "parentName": "ЖИВОРАД"
+    },
+    {
+      "name": "СУЗАНА",
+      "isCasualty": false,
+      "parentName": "ПАВЛЕ"
+    },
+    {
+      "name": "ЗОРИЦА",
+      "isCasualty": false,
+      "parentName": "СУЗАНА"
+    },
+    {
+      "name": "НЕМАЊА",
+      "isCasualty": false,
+      "parentName": "СУЗАНА"
+    },
+    {
+      "name": "НЕБОЈША",
+      "nickname": "Зорица",
+      "isCasualty": false,
+      "parentName": "НЕМАЊА"
+    },
+    {
+      "name": "ТАЊА",
+      "isCasualty": false,
+      "parentName": "НЕМАЊА"
+    },
+    {
+      "name": "ДРАГАН",
+      "nickname": "Горица",
+      "isCasualty": false,
+      "parentName": "ТАЊА"
+    },
+    {
+      "name": "ДУШАН",
+      "isCasualty": false,
+      "parentName": "ТАЊА"
+    },
+    {
+      "name": "МИЛИЦА",
+      "isCasualty": false,
+      "parentName": "ДУШАН"
+    },
+    {
+      "name": "ДРАГИЦА",
+      "isCasualty": false,
+      "parentName": "ДУШАН"
+    },
+    {
+      "name": "ДУШАН",
+      "isCasualty": false,
+      "parentName": "ДУШАН"
+    },
+    {
+      "name": "РАТКО",
+      "nickname": "Ружа",
+      "isCasualty": false,
+      "parentName": "ДРАГИЦА"
+    },
+    {
+      "name": "ДАРКО",
+      "isCasualty": false,
+      "parentName": "ДУШАН"
+    },
+    {
+      "name": "ДУШАНКА",
+      "isCasualty": false,
+      "parentName": "ДУШАН"
+    },
+    {
+      "name": "ДАНИЈЕЛА",
+      "isCasualty": false,
+      "parentName": "ДУШАНКА"
+    }
+  ]
+}

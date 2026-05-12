@@ -1,0 +1,1041 @@
+{
+  "id": 12,
+  "halfPages": [
+    "84r",
+    "85l",
+    "85r",
+    "86l"
+  ],
+  "name": "Мицић",
+  "treeNumber": 12,
+  "clan": "MARKOVCANI",
+  "founderName": "Марко",
+  "narrative": "Мица је имао два сина — Алемпија и Ристу. Сви потомци Алемпијевих синова за своје презиме узели су име Мице — Мицићи.\\n\\nАлемпије (1865–1953) оженио се Станојком (1866–1942) и имали су шесторо деце: Агапија, Апостол, Драгољуб, Димитрије, Босиљка и Сова. Породица је током 20. века дала рударе, бравaре, столаре, економисте, угоститеље, медицинске техничаре, ауто-механичаре и службенике; многи су се иселили у Грачаницу, Приштину, Косову Митровицу и друге градове.\\n\\nАпостол је био борац Солунског фронта. Гвозден је завршио вишу управну школу и био на руководећим местима у општини и срезу. Крста, син Боривоја, дипломирани је инжењер машинства. Драгaн, син Воје, квалификовани је конобар, а Хранислав син Димитрија квалификовани ауто-механичар.\\n\\nНеколико чланова страдало је трагично: Дамњан (1936–1952) погинуо, Небојша (1961–1963) погинуо, Раде (1970–1977) погинуо, Предраг (1977) погинуо у саобраћајној несрећи 1997. године.",
+  "people": [
+    {
+      "name": "МАРКО",
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "ПЕРА",
+      "isCasualty": false,
+      "parentName": "МАРКО"
+    },
+    {
+      "name": "НИКОЛА",
+      "isCasualty": false,
+      "parentName": "МАРКО"
+    },
+    {
+      "name": "СТЕВА",
+      "isCasualty": false,
+      "parentName": "ПЕРА"
+    },
+    {
+      "name": "ЈАНКО",
+      "isCasualty": false,
+      "parentName": "ПЕРА"
+    },
+    {
+      "name": "ЖИВА",
+      "isCasualty": false,
+      "parentName": "ПЕРА"
+    },
+    {
+      "name": "ЖИТА",
+      "isCasualty": false,
+      "parentName": "ПЕРА"
+    },
+    {
+      "name": "АКСА",
+      "isCasualty": false,
+      "parentName": "ПЕРА"
+    },
+    {
+      "name": "ВИТКО",
+      "isCasualty": false,
+      "parentName": "ПЕРА"
+    },
+    {
+      "name": "СТЕВА (II)",
+      "isCasualty": false,
+      "parentName": "ПЕРА",
+      "nickname": "Стева"
+    },
+    {
+      "name": "ЈОВАН",
+      "isCasualty": false,
+      "parentName": "НИКОЛА"
+    },
+    {
+      "name": "СТОЈА",
+      "isCasualty": false,
+      "parentName": "НИКОЛА"
+    },
+    {
+      "name": "ПЕТКО",
+      "isCasualty": false,
+      "parentName": "НИКОЛА"
+    },
+    {
+      "name": "ПЕТАР",
+      "isCasualty": false,
+      "parentName": "НИКОЛА"
+    },
+    {
+      "name": "ЈОВАН (II)",
+      "isCasualty": false,
+      "parentName": "НИКОЛА"
+    },
+    {
+      "name": "МАКСО (ШУТКО)",
+      "isCasualty": false,
+      "parentName": "НИКОЛА",
+      "nickname": "Шутко"
+    },
+    {
+      "name": "МАКСИМ",
+      "isCasualty": false,
+      "parentName": "МАРКО"
+    },
+    {
+      "name": "ПЕЈТА",
+      "isCasualty": false,
+      "parentName": "МАКСИМ"
+    },
+    {
+      "name": "МИЦА",
+      "isCasualty": false,
+      "parentName": "ПЕЈТА"
+    },
+    {
+      "name": "РИСТА",
+      "isCasualty": false,
+      "parentName": "МИЦА",
+      "nickname": "Тулоша"
+    },
+    {
+      "name": "АЛЕМПИЈЕ",
+      "isCasualty": false,
+      "parentName": "МИЦА",
+      "nickname": "Станојка",
+      "birthYear": 1865,
+      "deathYear": 1953,
+      "spouseName": "Станојка",
+      "spouseBirth": 1866,
+      "spouseDeath": 1942
+    },
+    {
+      "name": "НИКОЛА (Ристин)",
+      "isCasualty": false,
+      "parentName": "РИСТА"
+    },
+    {
+      "name": "МИЛА",
+      "isCasualty": false,
+      "parentName": "РИСТА"
+    },
+    {
+      "name": "АГАПИЈЕ",
+      "isCasualty": false,
+      "parentName": "АЛЕМПИЈЕ",
+      "nickname": "Стана/Мирјана",
+      "birthYear": 1890,
+      "deathYear": 1963
+    },
+    {
+      "name": "АПОСТОЛ",
+      "isCasualty": false,
+      "parentName": "АЛЕМПИЈЕ",
+      "nickname": "Гајта",
+      "birthYear": 1892,
+      "deathYear": 1988
+    },
+    {
+      "name": "ДРАГОЉУБ",
+      "isCasualty": false,
+      "parentName": "АЛЕМПИЈЕ",
+      "nickname": "Гока",
+      "birthYear": 1901,
+      "deathYear": 1988
+    },
+    {
+      "name": "ДИМИТРИЈЕ",
+      "isCasualty": false,
+      "parentName": "АЛЕМПИЈЕ",
+      "nickname": "Јордана",
+      "birthYear": 1903,
+      "deathYear": 1989
+    },
+    {
+      "name": "БОСИЉКА",
+      "isCasualty": false,
+      "parentName": "АЛЕМПИЈЕ",
+      "birthYear": 1905,
+      "deathYear": 1975
+    },
+    {
+      "name": "СОВА",
+      "isCasualty": false,
+      "parentName": "АЛЕМПИЈЕ",
+      "birthYear": 1894,
+      "deathYear": 1920
+    },
+    {
+      "name": "ВОЈИСЛАВ",
+      "isCasualty": false,
+      "parentName": "АГАПИЈЕ",
+      "birthYear": 1913,
+      "deathYear": 1997
+    },
+    {
+      "name": "САРАФИН",
+      "isCasualty": false,
+      "parentName": "АГАПИЈЕ",
+      "birthYear": 1922,
+      "deathYear": 1994
+    },
+    {
+      "name": "ВЛАДИМИР",
+      "isCasualty": false,
+      "parentName": "АГАПИЈЕ",
+      "birthYear": 1926
+    },
+    {
+      "name": "ЧЕДОМИР",
+      "isCasualty": false,
+      "parentName": "АГАПИЈЕ",
+      "birthYear": 1927,
+      "deathYear": 1985
+    },
+    {
+      "name": "ЛЕПОСАВА",
+      "isCasualty": false,
+      "parentName": "АГАПИЈЕ",
+      "birthYear": 1930
+    },
+    {
+      "name": "ЗАГОРКА",
+      "isCasualty": false,
+      "parentName": "АГАПИЈЕ",
+      "birthYear": 1938
+    },
+    {
+      "name": "ПАВЛЕ",
+      "isCasualty": false,
+      "parentName": "ВОЈИСЛАВ",
+      "nickname": "Даринка",
+      "birthYear": 1939,
+      "deathYear": 1997
+    },
+    {
+      "name": "БОЈА",
+      "isCasualty": false,
+      "parentName": "ВОЈИСЛАВ",
+      "nickname": "Јованка",
+      "birthYear": 1944
+    },
+    {
+      "name": "РОДОЉУБ",
+      "isCasualty": false,
+      "parentName": "ВОЈИСЛАВ",
+      "birthYear": 1949
+    },
+    {
+      "name": "ВИДОСАВА",
+      "isCasualty": false,
+      "parentName": "ВОЈИСЛАВ",
+      "birthYear": 1947
+    },
+    {
+      "name": "БЛАГИЦА",
+      "isCasualty": false,
+      "parentName": "ВОЈИСЛАВ",
+      "birthYear": 1951
+    },
+    {
+      "name": "ЈОВАН (Павлов)",
+      "isCasualty": false,
+      "parentName": "ПАВЛЕ",
+      "birthYear": 1976
+    },
+    {
+      "name": "СЛОБОДАН",
+      "isCasualty": false,
+      "parentName": "ПАВЛЕ",
+      "birthYear": 1973
+    },
+    {
+      "name": "ДРАГАН",
+      "isCasualty": false,
+      "parentName": "БОЈА",
+      "nickname": "Данијела",
+      "birthYear": 1969
+    },
+    {
+      "name": "ЗОРАН",
+      "isCasualty": false,
+      "parentName": "БОЈА",
+      "birthYear": 1977
+    },
+    {
+      "name": "ДИЈАНА",
+      "isCasualty": false,
+      "parentName": "БОЈА",
+      "birthYear": 1972
+    },
+    {
+      "name": "ЂОРЂЕ",
+      "isCasualty": false,
+      "parentName": "САРАФИН",
+      "nickname": "Надежда",
+      "birthYear": 1943
+    },
+    {
+      "name": "ВЛАСТИМИР",
+      "isCasualty": false,
+      "parentName": "САРАФИН",
+      "nickname": "Јованка",
+      "birthYear": 1947
+    },
+    {
+      "name": "БЛАГОЈЕ",
+      "isCasualty": false,
+      "parentName": "САРАФИН",
+      "nickname": "Душанка",
+      "birthYear": 1951
+    },
+    {
+      "name": "ВИОЛЕТА",
+      "isCasualty": false,
+      "parentName": "САРАФИН",
+      "birthYear": 1949
+    },
+    {
+      "name": "НИКОЛЕТА",
+      "isCasualty": false,
+      "parentName": "САРАФИН",
+      "birthYear": 1956
+    },
+    {
+      "name": "МОМИР",
+      "isCasualty": false,
+      "parentName": "ЂОРЂЕ",
+      "nickname": "Јасмина",
+      "birthYear": 1968
+    },
+    {
+      "name": "БРАТИСЛАВ",
+      "isCasualty": false,
+      "parentName": "ЂОРЂЕ",
+      "birthYear": 1975
+    },
+    {
+      "name": "ЈАСМИНА (Ђорђева)",
+      "isCasualty": false,
+      "parentName": "ЂОРЂЕ"
+    },
+    {
+      "name": "АЛЕКСАНДАР",
+      "isCasualty": false,
+      "parentName": "МОМИР",
+      "birthYear": 1996
+    },
+    {
+      "name": "СОЊА",
+      "isCasualty": false,
+      "parentName": "ВЛАСТИМИР",
+      "birthYear": 1969
+    },
+    {
+      "name": "НАТАША",
+      "isCasualty": false,
+      "parentName": "ВЛАСТИМИР",
+      "birthYear": 1973
+    },
+    {
+      "name": "ГОРАН (Властимиров)",
+      "isCasualty": false,
+      "parentName": "ВЛАСТИМИР",
+      "birthYear": 1977
+    },
+    {
+      "name": "ДИВНА",
+      "isCasualty": false,
+      "parentName": "БЛАГОЈЕ",
+      "birthYear": 1976
+    },
+    {
+      "name": "ДРАГАНА",
+      "isCasualty": false,
+      "parentName": "БЛАГОЈЕ",
+      "birthYear": 1976
+    },
+    {
+      "name": "ДАНИЛО",
+      "isCasualty": false,
+      "parentName": "БЛАГОЈЕ",
+      "birthYear": 1980
+    },
+    {
+      "name": "БОЖИДАР",
+      "isCasualty": false,
+      "parentName": "ВЛАДИМИР",
+      "nickname": "Јаворка",
+      "birthYear": 1952
+    },
+    {
+      "name": "РОДОЉУБ (Владимиров)",
+      "isCasualty": false,
+      "parentName": "ВЛАДИМИР",
+      "nickname": "Биљана",
+      "birthYear": 1956
+    },
+    {
+      "name": "ЗОРИЦА",
+      "isCasualty": false,
+      "parentName": "ВЛАДИМИР",
+      "birthYear": 1946
+    },
+    {
+      "name": "ЉИЉАНА",
+      "isCasualty": false,
+      "parentName": "ВЛАДИМИР",
+      "birthYear": 1955
+    },
+    {
+      "name": "ЈОВАН (Божидарев)",
+      "isCasualty": false,
+      "parentName": "БОЖИДАР",
+      "birthYear": 1981
+    },
+    {
+      "name": "ДАНИЈЕЛА",
+      "isCasualty": false,
+      "parentName": "БОЖИДАР",
+      "birthYear": 1976
+    },
+    {
+      "name": "НАДИЦА",
+      "isCasualty": false,
+      "parentName": "БОЖИДАР",
+      "birthYear": 1978
+    },
+    {
+      "name": "ИВАН",
+      "isCasualty": false,
+      "parentName": "РОДОЉУБ (Владимиров)",
+      "birthYear": 1980
+    },
+    {
+      "name": "МИРОСЛАВ",
+      "isCasualty": false,
+      "parentName": "РОДОЉУБ (Владимиров)",
+      "birthYear": 1983
+    },
+    {
+      "name": "МИОДРАГ",
+      "isCasualty": false,
+      "parentName": "РОДОЉУБ (Владимиров)",
+      "birthYear": 1989
+    },
+    {
+      "name": "РАЦА",
+      "isCasualty": false,
+      "parentName": "ЧЕДОМИР",
+      "nickname": "Озренка",
+      "birthYear": 1968
+    },
+    {
+      "name": "ГОРАН",
+      "isCasualty": false,
+      "parentName": "ЧЕДОМИР",
+      "birthYear": 1970
+    },
+    {
+      "name": "НИКОЛА (Рацин)",
+      "isCasualty": false,
+      "parentName": "РАЦА",
+      "birthYear": 1985
+    },
+    {
+      "name": "ВЕСЕЛИН",
+      "isCasualty": false,
+      "parentName": "АПОСТОЛ",
+      "nickname": "Јевра",
+      "birthYear": 1912,
+      "deathYear": 1980
+    },
+    {
+      "name": "БЛАГОЈЕ (кратко живео)",
+      "isCasualty": true,
+      "parentName": "АПОСТОЛ"
+    },
+    {
+      "name": "ГВОЗДЕН",
+      "isCasualty": false,
+      "parentName": "АПОСТОЛ",
+      "nickname": "Љубица",
+      "birthYear": 1917
+    },
+    {
+      "name": "БОРИВОЈЕ",
+      "isCasualty": false,
+      "parentName": "АПОСТОЛ",
+      "nickname": "Лепосава",
+      "birthYear": 1921
+    },
+    {
+      "name": "ЈОВАНКА",
+      "isCasualty": false,
+      "parentName": "АПОСТОЛ",
+      "birthYear": 1924
+    },
+    {
+      "name": "ЖИВКА",
+      "isCasualty": false,
+      "parentName": "АПОСТОЛ",
+      "birthYear": 1926
+    },
+    {
+      "name": "ВЛАДИМИР (Апостолов)",
+      "isCasualty": false,
+      "parentName": "АПОСТОЛ",
+      "nickname": "Радица",
+      "birthYear": 1934
+    },
+    {
+      "name": "СРБОБРАН",
+      "isCasualty": false,
+      "parentName": "ВЕСЕЛИН",
+      "nickname": "Љиљана",
+      "birthYear": 1938
+    },
+    {
+      "name": "СТОЈИЉКО",
+      "isCasualty": false,
+      "parentName": "ВЕСЕЛИН",
+      "nickname": "Славица",
+      "birthYear": 1941
+    },
+    {
+      "name": "СВЕТОМИР",
+      "isCasualty": false,
+      "parentName": "ВЕСЕЛИН",
+      "nickname": "Милунка",
+      "birthYear": 1943
+    },
+    {
+      "name": "РАНКА",
+      "isCasualty": false,
+      "parentName": "ВЕСЕЛИН",
+      "birthYear": 1946
+    },
+    {
+      "name": "БЛАГОЈЕ (Веселинов)",
+      "isCasualty": false,
+      "parentName": "ВЕСЕЛИН",
+      "nickname": "Љубинка",
+      "birthYear": 1952
+    },
+    {
+      "name": "СЛАВИША",
+      "isCasualty": false,
+      "parentName": "СРБОБРАН",
+      "nickname": "Наташа",
+      "birthYear": 1959
+    },
+    {
+      "name": "СРЂАН",
+      "isCasualty": false,
+      "parentName": "СРБОБРАН",
+      "nickname": "Рада",
+      "birthYear": 1963
+    },
+    {
+      "name": "ЈОВАН (Славишин)",
+      "isCasualty": false,
+      "parentName": "СЛАВИША",
+      "birthYear": 1996
+    },
+    {
+      "name": "СТЕФАН",
+      "isCasualty": false,
+      "parentName": "СРЂАН",
+      "birthYear": 1994
+    },
+    {
+      "name": "САША",
+      "isCasualty": false,
+      "parentName": "СТОЈИЉКО",
+      "birthYear": 1971
+    },
+    {
+      "name": "СИНИША",
+      "isCasualty": false,
+      "parentName": "СТОЈИЉКО",
+      "birthYear": 1975
+    },
+    {
+      "name": "ДАМИР",
+      "isCasualty": false,
+      "parentName": "СВЕТОМИР",
+      "birthYear": 1973
+    },
+    {
+      "name": "ДЕЈАН",
+      "isCasualty": false,
+      "parentName": "СВЕТОМИР",
+      "birthYear": 1982
+    },
+    {
+      "name": "ДРАГАНА (Светомирова)",
+      "isCasualty": false,
+      "parentName": "СВЕТОМИР",
+      "birthYear": 1971
+    },
+    {
+      "name": "САНДРА",
+      "isCasualty": false,
+      "parentName": "БЛАГОЈЕ (Веселинов)",
+      "birthYear": 1977
+    },
+    {
+      "name": "АЛЕКСАНДАР (Благојев)",
+      "isCasualty": false,
+      "parentName": "БЛАГОЈЕ (Веселинов)",
+      "birthYear": 1978
+    },
+    {
+      "name": "МАРИНА",
+      "isCasualty": false,
+      "parentName": "БЛАГОЈЕ (Веселинов)",
+      "birthYear": 1983
+    },
+    {
+      "name": "МИРА",
+      "isCasualty": false,
+      "parentName": "БЛАГОЈЕ (Веселинов)",
+      "birthYear": 1985
+    },
+    {
+      "name": "РАТКО",
+      "isCasualty": false,
+      "parentName": "ГВОЗДЕН",
+      "nickname": "Гордана",
+      "birthYear": 1940
+    },
+    {
+      "name": "ЈЕЛИЦА",
+      "isCasualty": false,
+      "parentName": "ГВОЗДЕН",
+      "birthYear": 1942
+    },
+    {
+      "name": "СРМКА",
+      "isCasualty": false,
+      "parentName": "ГВОЗДЕН",
+      "birthYear": 1946
+    },
+    {
+      "name": "ЈОВИЦА",
+      "isCasualty": false,
+      "parentName": "ГВОЗДЕН",
+      "nickname": "Нада",
+      "birthYear": 1948
+    },
+    {
+      "name": "СОЊА (Раткова)",
+      "isCasualty": false,
+      "parentName": "РАТКО",
+      "birthYear": 1964
+    },
+    {
+      "name": "САША (Раткин)",
+      "isCasualty": false,
+      "parentName": "РАТКО",
+      "birthYear": 1965
+    },
+    {
+      "name": "ПРЕДРАГ",
+      "isCasualty": true,
+      "parentName": "ЈОВИЦА",
+      "birthYear": 1977,
+      "deathYear": 1997,
+      "notes": "погинуо у саобраћајној несрећи 1997."
+    },
+    {
+      "name": "МАРИЈА",
+      "isCasualty": false,
+      "parentName": "ЈОВИЦА",
+      "birthYear": 1981
+    },
+    {
+      "name": "ДИВНА (Боривојева)",
+      "isCasualty": false,
+      "parentName": "БОРИВОЈЕ",
+      "birthYear": 1946
+    },
+    {
+      "name": "МИРКА",
+      "isCasualty": false,
+      "parentName": "БОРИВОЈЕ",
+      "birthYear": 1958
+    },
+    {
+      "name": "БРАНКА",
+      "isCasualty": false,
+      "parentName": "БОРИВОЈЕ",
+      "birthYear": 1957
+    },
+    {
+      "name": "ИЛИНКА",
+      "isCasualty": false,
+      "parentName": "БОРИВОЈЕ",
+      "birthYear": 1956
+    },
+    {
+      "name": "КРСТА",
+      "isCasualty": false,
+      "parentName": "БОРИВОЈЕ",
+      "nickname": "Лидија",
+      "birthYear": 1945
+    },
+    {
+      "name": "УРОШ",
+      "isCasualty": false,
+      "parentName": "БОРИВОЈЕ",
+      "nickname": "Драгана",
+      "birthYear": 1955
+    },
+    {
+      "name": "ТАМАРА",
+      "isCasualty": false,
+      "parentName": "КРСТА",
+      "birthYear": 1975
+    },
+    {
+      "name": "МИРОСЛАВ (Крстин)",
+      "isCasualty": false,
+      "parentName": "КРСТА",
+      "birthYear": 1977
+    },
+    {
+      "name": "МИША",
+      "isCasualty": false,
+      "parentName": "КРСТА",
+      "birthYear": 1983
+    },
+    {
+      "name": "НЕБОЈША",
+      "isCasualty": true,
+      "parentName": "ВЛАДИМИР (Апостолов)",
+      "birthYear": 1961,
+      "deathYear": 1963,
+      "notes": "погинуо"
+    },
+    {
+      "name": "МИЛАН",
+      "isCasualty": false,
+      "parentName": "ВЛАДИМИР (Апостолов)",
+      "birthYear": 1964
+    },
+    {
+      "name": "ИСТОК",
+      "isCasualty": false,
+      "parentName": "ВЛАДИМИР (Апостолов)",
+      "birthYear": 1965
+    },
+    {
+      "name": "ДЕСАНКА",
+      "isCasualty": false,
+      "parentName": "ДРАГОЉУБ",
+      "birthYear": 1924
+    },
+    {
+      "name": "ДАНИЦА",
+      "isCasualty": false,
+      "parentName": "ДРАГОЉУБ",
+      "birthYear": 1927
+    },
+    {
+      "name": "ЂИНА",
+      "isCasualty": false,
+      "parentName": "ДРАГОЉУБ",
+      "birthYear": 1929
+    },
+    {
+      "name": "РАДЕ",
+      "isCasualty": false,
+      "parentName": "ДРАГОЉУБ",
+      "nickname": "Нина",
+      "birthYear": 1932
+    },
+    {
+      "name": "АНЂЕЛ",
+      "isCasualty": false,
+      "parentName": "ДРАГОЉУБ",
+      "nickname": "Весна",
+      "birthYear": 1954
+    },
+    {
+      "name": "МЛАДЕН",
+      "isCasualty": false,
+      "parentName": "ДРАГОЉУБ",
+      "nickname": "Достана",
+      "birthYear": 1934
+    },
+    {
+      "name": "ДАМЊАН",
+      "isCasualty": true,
+      "parentName": "ДРАГОЉУБ",
+      "birthYear": 1936,
+      "deathYear": 1952,
+      "notes": "погинуо"
+    },
+    {
+      "name": "ЖИВАДИНКА",
+      "isCasualty": false,
+      "parentName": "ДРАГОЉУБ",
+      "birthYear": 1939
+    },
+    {
+      "name": "СМИЉАНА",
+      "isCasualty": false,
+      "parentName": "ДРАГОЉУБ",
+      "birthYear": 1945
+    },
+    {
+      "name": "ДУШАНКА",
+      "isCasualty": false,
+      "parentName": "РАДЕ",
+      "birthYear": 1951
+    },
+    {
+      "name": "ЧАСЛАВА",
+      "isCasualty": false,
+      "parentName": "РАДЕ",
+      "birthYear": 1955
+    },
+    {
+      "name": "СУЗАНА",
+      "isCasualty": false,
+      "parentName": "РАДЕ",
+      "birthYear": 1957
+    },
+    {
+      "name": "ВЛАДИЦА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛ",
+      "birthYear": 1989
+    },
+    {
+      "name": "ТИЈАНА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛ",
+      "birthYear": 1991
+    },
+    {
+      "name": "ВАЛЕНТИНА",
+      "isCasualty": false,
+      "parentName": "АНЂЕЛ",
+      "birthYear": 1995
+    },
+    {
+      "name": "МИШКО",
+      "isCasualty": false,
+      "parentName": "МЛАДЕН",
+      "nickname": "Драгана",
+      "birthYear": 1958
+    },
+    {
+      "name": "СВЕТЛАНА",
+      "isCasualty": false,
+      "parentName": "МЛАДЕН",
+      "birthYear": 1957
+    },
+    {
+      "name": "САША (Младенов)",
+      "isCasualty": false,
+      "parentName": "МЛАДЕН",
+      "birthYear": 1976
+    },
+    {
+      "name": "ВАЛЕНТИНА (Мишкова)",
+      "isCasualty": false,
+      "parentName": "МИШКО",
+      "birthYear": 1992
+    },
+    {
+      "name": "МИРЈАНА",
+      "isCasualty": false,
+      "parentName": "МИШКО",
+      "birthYear": 1993
+    },
+    {
+      "name": "МИЛИВОЈЕ",
+      "isCasualty": false,
+      "parentName": "ДИМИТРИЈЕ",
+      "nickname": "Борка",
+      "birthYear": 1932
+    },
+    {
+      "name": "ДУШАН",
+      "isCasualty": false,
+      "parentName": "ДИМИТРИЈЕ",
+      "nickname": "Јоргованка",
+      "birthYear": 1935
+    },
+    {
+      "name": "ДОБРИВОЈЕ",
+      "isCasualty": false,
+      "parentName": "ДИМИТРИЈЕ",
+      "nickname": "Ружа",
+      "birthYear": 1940
+    },
+    {
+      "name": "ВИШЊА",
+      "isCasualty": false,
+      "parentName": "ДИМИТРИЈЕ",
+      "birthYear": 1952
+    },
+    {
+      "name": "ЛЕПКА",
+      "isCasualty": false,
+      "parentName": "ДИМИТРИЈЕ",
+      "birthYear": 1956
+    },
+    {
+      "name": "ЈАСНА",
+      "isCasualty": false,
+      "parentName": "ДИМИТРИЈЕ",
+      "birthYear": 1959
+    },
+    {
+      "name": "МИЛЕ",
+      "isCasualty": false,
+      "parentName": "МИЛИВОЈЕ",
+      "birthYear": 1954
+    },
+    {
+      "name": "ВИОЛЕТА (Миливојева)",
+      "isCasualty": false,
+      "parentName": "МИЛИВОЈЕ",
+      "birthYear": 1969
+    },
+    {
+      "name": "ХРАНИСЛАВ",
+      "isCasualty": false,
+      "parentName": "МИЛИВОЈЕ",
+      "nickname": "Снежана",
+      "birthYear": 1957
+    },
+    {
+      "name": "МАЈА",
+      "isCasualty": false,
+      "parentName": "МИЛЕ",
+      "birthYear": 1986
+    },
+    {
+      "name": "КРИСТИНА",
+      "isCasualty": false,
+      "parentName": "ХРАНИСЛАВ",
+      "birthYear": 1983
+    },
+    {
+      "name": "КАТАРИНА",
+      "isCasualty": false,
+      "parentName": "ХРАНИСЛАВ",
+      "birthYear": 1985
+    },
+    {
+      "name": "ДИМИТРИЈЕ (Хранислав.)",
+      "isCasualty": true,
+      "parentName": "ХРАНИСЛАВ",
+      "birthYear": 1986,
+      "deathYear": 1987
+    },
+    {
+      "name": "ЗДРАВКО",
+      "isCasualty": false,
+      "parentName": "ХРАНИСЛАВ",
+      "birthYear": 1988
+    },
+    {
+      "name": "ЛАЗА",
+      "isCasualty": false,
+      "parentName": "ХРАНИСЛАВ",
+      "birthYear": 1994
+    },
+    {
+      "name": "ЈАСНА (Душанова)",
+      "isCasualty": false,
+      "parentName": "ДУШАН",
+      "birthYear": 1956
+    },
+    {
+      "name": "ЈЕЛИЦА (Душанова)",
+      "isCasualty": false,
+      "parentName": "ДУШАН",
+      "birthYear": 1963
+    },
+    {
+      "name": "ДАНИЈЕЛА (Душанова)",
+      "isCasualty": false,
+      "parentName": "ДУШАН",
+      "birthYear": 1965
+    },
+    {
+      "name": "МОМИЈ",
+      "isCasualty": false,
+      "parentName": "ДУШАН",
+      "birthYear": 1959
+    },
+    {
+      "name": "ЧАСЛАВ",
+      "isCasualty": false,
+      "parentName": "ДУШАН",
+      "nickname": "Гордана",
+      "birthYear": 1961
+    },
+    {
+      "name": "МИЛОШ",
+      "isCasualty": false,
+      "parentName": "ЧАСЛАВ",
+      "birthYear": 1992
+    },
+    {
+      "name": "МАРКО (Чаславов)",
+      "isCasualty": false,
+      "parentName": "ЧАСЛАВ",
+      "birthYear": 1994
+    },
+    {
+      "name": "СЛАЂА",
+      "isCasualty": false,
+      "parentName": "ДОБРИВОЈЕ",
+      "birthYear": 1968
+    },
+    {
+      "name": "РАЈКА",
+      "isCasualty": false,
+      "parentName": "ДОБРИВОЈЕ",
+      "birthYear": 1969
+    },
+    {
+      "name": "РАДЕ (Добривојев)",
+      "isCasualty": true,
+      "parentName": "ДОБРИВОЈЕ",
+      "birthYear": 1970,
+      "deathYear": 1977,
+      "notes": "погинуо 1977."
+    },
+    {
+      "name": "ТОМИЦА",
+      "isCasualty": false,
+      "parentName": "ДОБРИВОЈЕ",
+      "birthYear": 1976
+    }
+  ]
+}

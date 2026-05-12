@@ -1,0 +1,129 @@
+{
+  "id": 8,
+  "halfPages": [
+    "80r"
+  ],
+  "branch": "",
+  "clan": "RAJKOVCANI",
+  "founderName": "Васа",
+  "name": "Васић",
+  "narrative": "Породица Васић живела је у Сушици. Александар (1912-1991) и Јордана (1913) имали су седморо деце.\\n\\nЂекина прва жена била је Илинка, са којом је имао ћерку Живку, која се касније удала за Рајка, жандарма из Накарада. Друга жена Гајта довела је на кућу сина из првог брака — Велић Миладина из Горње Гуштерице. У браку са Ђеком добила је Александра и Десанку. Десанка се удала у Сушицу за Велимира Јовановића.\\n\\nПородице Васић и Велић живеле су заједно. Имали су врло мало земље и тешко и сиромашно су живели све док деца нису одрасла и запослила се да раде у руднику.",
+  "people": [
+    {
+      "name": "Васа",
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "Ђека",
+      "spouseName": "Илинка / Гајта",
+      "parentName": "Васа",
+      "isCasualty": false
+    },
+    {
+      "name": "Живка",
+      "spouseName": "Рајко",
+      "parentName": "Ђека",
+      "isCasualty": false,
+      "notes": "из првог брака са Илинком; Рајко је жандарм из Накарада"
+    },
+    {
+      "name": "Миладин",
+      "parentName": "Ђека",
+      "isCasualty": false,
+      "notes": "Велић Миладин, син Гајте из првог брака, из Горње Гуштерице"
+    },
+    {
+      "name": "Александар",
+      "spouseName": "Јордана",
+      "birthYear": 1912,
+      "deathYear": 1991,
+      "spouseBirth": 1913,
+      "parentName": "Ђека",
+      "isCasualty": false
+    },
+    {
+      "name": "Десанка",
+      "spouseName": "Велимир Јовановић",
+      "parentName": "Ђека",
+      "isCasualty": false,
+      "notes": "удала се у Сушицу"
+    },
+    {
+      "name": "Верка",
+      "parentName": "Александар",
+      "isCasualty": false
+    },
+    {
+      "name": "Божидар",
+      "spouseName": "Олга",
+      "birthYear": 1936,
+      "spouseDeath": 1981,
+      "spouseBirth": 1940,
+      "parentName": "Александар",
+      "isCasualty": false
+    },
+    {
+      "name": "Јорговanka",
+      "parentName": "Александар",
+      "isCasualty": false
+    },
+    {
+      "name": "Десанка",
+      "parentName": "Александар",
+      "isCasualty": false,
+      "notes": "ћерка Александра"
+    },
+    {
+      "name": "Никола",
+      "spouseName": "Душица",
+      "birthYear": 1940,
+      "deathYear": 1985,
+      "spouseBirth": 1940,
+      "spouseDeath": 1987,
+      "parentName": "Александар",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгица",
+      "parentName": "Александар",
+      "isCasualty": false
+    },
+    {
+      "name": "Слободанка",
+      "parentName": "Александар",
+      "isCasualty": false
+    },
+    {
+      "name": "Зденка",
+      "parentName": "Божидар",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгана",
+      "parentName": "Божидар",
+      "isCasualty": false
+    },
+    {
+      "name": "Сузана",
+      "parentName": "Божидар",
+      "isCasualty": false
+    },
+    {
+      "name": "Ивана",
+      "parentName": "Никола",
+      "isCasualty": false
+    },
+    {
+      "name": "Зоран",
+      "parentName": "Никола",
+      "isCasualty": false
+    },
+    {
+      "name": "Милан",
+      "parentName": "Никола",
+      "isCasualty": false
+    }
+  ],
+  "treeNumber": 8
+}

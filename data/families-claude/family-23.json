@@ -1,0 +1,284 @@
+{
+  "id": 23,
+  "halfPages": [
+    "98l",
+    "98r"
+  ],
+  "branch": "Агапије и Чедомира",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "ЈАНИТИЈЕ",
+  "name": "Микић",
+  "narrative": "Породице Микић Агапија и Чедомира живеле су у заједници, а касније када се заједница умножила они су се поделили. Обе породице су доста скромно живеле све док им деца нису одрасла и запослила се.",
+  "people": [
+    {
+      "name": "ЈАНИТИЈЕ",
+      "spouseName": "Госпава",
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "АГАПИЈЕ",
+      "nickname": "Денка",
+      "birthYear": 1907,
+      "deathYear": 1980,
+      "spouseName": "Денка",
+      "spouseBirth": 1904,
+      "spouseDeath": 1989,
+      "parentName": "ЈАНИТИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ЂУРЂА",
+      "parentName": "ЈАНИТИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "СТАНА",
+      "parentName": "ЈАНИТИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "КОСАРА",
+      "parentName": "ЈАНИТИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ЧЕДОМИР",
+      "nickname": "Румена",
+      "birthYear": 1917,
+      "spouseName": "Румена",
+      "spouseBirth": 1918,
+      "parentName": "ЈАНИТИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "МАЈА",
+      "birthYear": 1955,
+      "parentName": "АГАПИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЛОРАД",
+      "nickname": "Сунчица",
+      "birthYear": 1939,
+      "spouseName": "Сунчица",
+      "parentName": "АГАПИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЛАНКА",
+      "birthYear": 1965,
+      "parentName": "МИЛОРАД",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАВИША",
+      "birthYear": 1980,
+      "parentName": "МИЛОРАД",
+      "isCasualty": false
+    },
+    {
+      "name": "АЛЕКСАНДАР",
+      "birthYear": 1983,
+      "parentName": "МИЛОРАД",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВОЈИН",
+      "nickname": "Радмила",
+      "birthYear": 1933,
+      "spouseName": "Радмила",
+      "spouseBirth": 1934,
+      "parentName": "АГАПИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "МОМЧИЛО",
+      "nickname": "Милица",
+      "birthYear": 1935,
+      "spouseName": "Милица",
+      "parentName": "АГАПИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛОБОДАН",
+      "nickname": "Даница",
+      "birthYear": 1938,
+      "spouseName": "Даница",
+      "parentName": "АГАПИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ВЕРИЦА",
+      "birthYear": 1943,
+      "parentName": "АГАПИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ОЛГА",
+      "birthYear": 1945,
+      "parentName": "АГАПИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "СТОЈАНКА",
+      "birthYear": 1947,
+      "parentName": "АГАПИЈЕ",
+      "isCasualty": false
+    },
+    {
+      "name": "ЈОВАНКА",
+      "parentName": "ЖИВОЈИН",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВОРАД",
+      "parentName": "ЖИВОЈИН",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЈА",
+      "nickname": "Славица",
+      "parentName": "ЖИВОЈИН",
+      "isCasualty": false
+    },
+    {
+      "name": "ДРАГАН",
+      "parentName": "ЖИВОРАД",
+      "isCasualty": false
+    },
+    {
+      "name": "ДРАГАНА",
+      "parentName": "МИЈА",
+      "isCasualty": false
+    },
+    {
+      "name": "ДАЛИБОР",
+      "birthYear": 1957,
+      "parentName": "МОМЧИЛО",
+      "isCasualty": false
+    },
+    {
+      "name": "ДАНИЈЕЛА",
+      "birthYear": 1963,
+      "parentName": "МОМЧИЛО",
+      "isCasualty": false
+    },
+    {
+      "name": "РУЖА",
+      "parentName": "СЛОБОДАН",
+      "isCasualty": false
+    },
+    {
+      "name": "НОВИЦА",
+      "birthYear": 1959,
+      "parentName": "СЛОБОДАН",
+      "isCasualty": false
+    },
+    {
+      "name": "СНЕЖАНА",
+      "birthYear": 1963,
+      "parentName": "СЛОБОДАН",
+      "isCasualty": false
+    },
+    {
+      "name": "СУНЧИЦА",
+      "birthYear": 1965,
+      "parentName": "СЛОБОДАН",
+      "isCasualty": false
+    },
+    {
+      "name": "ДАРИНКА",
+      "birthYear": 1949,
+      "parentName": "ЧЕДОМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "ВЛАСТИМИР",
+      "nickname": "Нада",
+      "birthYear": 1942,
+      "spouseName": "Нада",
+      "spouseBirth": 1942,
+      "parentName": "ЧЕДОМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "ЉУБОМИР",
+      "nickname": "Ружа",
+      "birthYear": 1944,
+      "spouseName": "Ружа",
+      "parentName": "ЧЕДОМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАВКО",
+      "nickname": "Рада",
+      "birthYear": 1948,
+      "spouseName": "Рада",
+      "parentName": "ЧЕДОМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "ЈАСНА",
+      "birthYear": 1965,
+      "parentName": "ВЛАСТИМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "СОЊА",
+      "birthYear": 1967,
+      "parentName": "ВЛАСТИМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАЂАН",
+      "nickname": "Биљана",
+      "birthYear": 1969,
+      "spouseName": "Биљана",
+      "parentName": "ВЛАСТИМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "ДЕЈАН",
+      "birthYear": 1971,
+      "parentName": "ВЛАСТИМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "АЛЕКСАНДАР",
+      "birthYear": 1991,
+      "parentName": "СЛАЂАН",
+      "isCasualty": false
+    },
+    {
+      "name": "СИНИША",
+      "birthYear": 1966,
+      "parentName": "ЉУБОМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "СУЗАНА",
+      "birthYear": 1969,
+      "parentName": "ЉУБОМИР",
+      "isCasualty": false
+    },
+    {
+      "name": "ЈОВАНА",
+      "parentName": "СИНИША",
+      "isCasualty": false
+    },
+    {
+      "name": "ДАНИЈЕЛА",
+      "birthYear": 1970,
+      "parentName": "СЛАВКО",
+      "isCasualty": false
+    },
+    {
+      "name": "ДРАГАНА",
+      "birthYear": 1973,
+      "parentName": "СЛАВКО",
+      "isCasualty": false
+    }
+  ],
+  "treeNumber": 23
+}

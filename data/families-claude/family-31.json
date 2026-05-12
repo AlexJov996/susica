@@ -1,0 +1,93 @@
+{
+  "id": 31,
+  "halfPages": [
+    "102r",
+    "103l"
+  ],
+  "branch": "Милана",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "ЖИВОЈИН",
+  "name": "Денић",
+  "narrative": "Породица Денић Милана живела је доста тешко и у сиромаштву. Имали су четворо деце: 1. Савке (1912-1963), 2. Миладина (1936), 3. Будимку (1940) и 4. Јованку (1942). Живојин је живео 1912-1950, а његова супруга Јелисавета.\\n\\nПородица је припадала становништву Сушице са скромним материјалним приликама. Међу потомцима су Живојина (1933-1995), као и више унука по линијама синова и кћери.",
+  "people": [
+    {
+      "name": "ЖИВОЈИН",
+      "spouseName": "Јелисавета",
+      "birthYear": 1912,
+      "deathYear": 1950,
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "БУДИМКА",
+      "parentName": "ЖИВОЈИН",
+      "birthYear": 1940,
+      "isCasualty": false
+    },
+    {
+      "name": "ЈОВАНКА",
+      "parentName": "ЖИВОЈИН",
+      "birthYear": 1942,
+      "isCasualty": false
+    },
+    {
+      "name": "МИЛАДИН",
+      "nickname": "Цвета",
+      "parentName": "ЖИВОЈИН",
+      "birthYear": 1936,
+      "isCasualty": false
+    },
+    {
+      "name": "Савка",
+      "parentName": "ЖИВОЈИН",
+      "birthYear": 1912,
+      "deathYear": 1963,
+      "isCasualty": false,
+      "notes": "ћерка"
+    },
+    {
+      "name": "СЛАВИША",
+      "parentName": "ЖИВОЈИН",
+      "isCasualty": false,
+      "notes": "приказан испод Живојина"
+    },
+    {
+      "name": "НЕБОЈША",
+      "nickname": "Виолета",
+      "parentName": "ЖИВОЈИН",
+      "isCasualty": false
+    },
+    {
+      "name": "НЕНАД",
+      "parentName": "ЖИВОЈИН",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАВИША ",
+      "parentName": "ЖИВОЈИН",
+      "isCasualty": false
+    },
+    {
+      "name": "ЈЕЛЕНА",
+      "parentName": "НЕБОЈША",
+      "isCasualty": false
+    },
+    {
+      "name": "МАРИЈА",
+      "parentName": "НЕБОЈША",
+      "isCasualty": false
+    },
+    {
+      "name": "САША",
+      "parentName": "МИЛАДИН",
+      "isCasualty": false
+    },
+    {
+      "name": "Живојина",
+      "parentName": "МИЛАДИН",
+      "birthYear": 1933,
+      "deathYear": 1995,
+      "isCasualty": false
+    }
+  ]
+}

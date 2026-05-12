@@ -1,0 +1,386 @@
+{
+  "id": 1,
+  "halfPages": [
+    "74r",
+    "75l",
+    "75r",
+    "76l"
+  ],
+  "branch": null,
+  "clan": "RAJKOVCANI",
+  "founderName": "Ивко",
+  "name": "Крстић",
+  "narrative": "Рајковчанин Ивко имао је сина Крсту (1818-1928) и снају Магду (1820-1900). Крста и Магда имали су три сина: Јована (Ванчета), Стојана (Танета) и Милана.\\n\\nТанкосава се прво удала за Јоргу Јовановића из Сушице, а када је он умро 1916. године преудала се за Сарафина Ђекића из Чаглавице.\\n\\nМомчило (Александров син) је завршио гимназију и радио у трговини; Зорица је учитељица у ОШ „Алекса Шантић\" у Калуђерици-Београду. Зоран је машински инжењер у Фабрици амортизера у Приштини. Александар се са породицом иселио прво у Бадовац код воденице, а затим у Нови Бадовац у Алчину због јаловине из руднике. Светислав је био текстилни техничар у Предионици „Косовка\" у Приштини до пензије 1997. Драгутин и Савка су узорни пољопривредни произвођачи у Сушици.\\n\\nКрста (Гаврилов) радио је у просвети; Миодраг је машински инжењер у Бродоградилишту на Новом Београду; Љиљана правница удата за лекара Владимира Дилигенског. Данило је једини школовани Сушичанин између два рата. Јордан је био кројач у Приштини.\\n\\nРајковчанин Тодор имао је сина Дану по чему су његови потомци прихватили његово име као презиме (Данић); Дана је имао сина Кићу који је имао два сина — Благоја и Љубомира-Љупчета. Благоје и Борка имали су петоро деце; породица се иселила у Ковин 1950.",
+  "people": [
+    {
+      "name": "Ивко",
+      "isCasualty": false,
+      "parentName": null
+    },
+    {
+      "name": "Крста",
+      "nickname": "Магда",
+      "spouseName": "Магда",
+      "birthYear": 1818,
+      "deathYear": 1928,
+      "spouseBirth": 1820,
+      "spouseDeath": 1900,
+      "parentName": "Ивко",
+      "isCasualty": false
+    },
+    {
+      "name": "Јован",
+      "nickname": "Синђа / Серафин",
+      "spouseName": "Синђа",
+      "birthYear": 1860,
+      "deathYear": 1902,
+      "parentName": "Крста",
+      "isCasualty": false,
+      "notes": "Ванче; Танкосава се преудала за Серафина"
+    },
+    {
+      "name": "Стојан",
+      "nickname": "Грозда",
+      "spouseName": "Грозда",
+      "birthYear": 1861,
+      "deathYear": 1967,
+      "spouseBirth": 1870,
+      "spouseDeath": 1950,
+      "parentName": "Крста",
+      "isCasualty": false,
+      "notes": "Тане"
+    },
+    {
+      "name": "Милан",
+      "nickname": "Крстана",
+      "spouseName": "Крстана",
+      "birthYear": 1870,
+      "deathYear": 1944,
+      "spouseBirth": 1875,
+      "spouseDeath": 1959,
+      "parentName": "Крста",
+      "isCasualty": false
+    },
+    {
+      "name": "Танкосава",
+      "nickname": "Јорга / Серафин",
+      "birthYear": 1896,
+      "deathYear": 1965,
+      "parentName": "Јован",
+      "isCasualty": false
+    },
+    {
+      "name": "Перса",
+      "birthYear": 1898,
+      "deathYear": 1940,
+      "parentName": "Јован",
+      "isCasualty": false
+    },
+    {
+      "name": "Станимир",
+      "nickname": "Петра",
+      "spouseName": "Петра",
+      "birthYear": 1900,
+      "deathYear": 1974,
+      "spouseDeath": 1973,
+      "parentName": "Јован",
+      "isCasualty": false
+    },
+    {
+      "name": "Борка",
+      "birthYear": 1922,
+      "parentName": "Станимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Злата",
+      "birthYear": 1924,
+      "deathYear": 1966,
+      "parentName": "Станимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Добрила",
+      "birthYear": 1926,
+      "deathYear": 1975,
+      "parentName": "Станимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Александар",
+      "nickname": "Злата",
+      "spouseName": "Злата",
+      "birthYear": 1928,
+      "spouseBirth": 1930,
+      "parentName": "Станимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Велика",
+      "birthYear": 1930,
+      "deathYear": 1930,
+      "parentName": "Станимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Момчило",
+      "nickname": "Зорица",
+      "spouseName": "Зорица",
+      "parentName": "Александар",
+      "isCasualty": false
+    },
+    {
+      "name": "Гордана",
+      "parentName": "Александар",
+      "isCasualty": false
+    },
+    {
+      "name": "Љубица",
+      "parentName": "Александар",
+      "isCasualty": false
+    },
+    {
+      "name": "Зоран",
+      "nickname": "Гордана",
+      "spouseName": "Гордана",
+      "parentName": "Александар",
+      "isCasualty": false
+    },
+    {
+      "name": "Владан",
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгана",
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Светлана",
+      "parentName": "Зоран",
+      "isCasualty": false
+    },
+    {
+      "name": "Татијана",
+      "parentName": "Зоран",
+      "isCasualty": false
+    },
+    {
+      "name": "Тамара",
+      "parentName": "Зоран",
+      "isCasualty": false
+    },
+    {
+      "name": "Лепосава",
+      "parentName": "Стојан",
+      "isCasualty": false
+    },
+    {
+      "name": "Данило",
+      "nickname": "Наталија",
+      "spouseName": "Наталија",
+      "parentName": "Стојан",
+      "isCasualty": false
+    },
+    {
+      "name": "Владимир",
+      "nickname": "Стојанка",
+      "spouseName": "Стојанка",
+      "birthYear": 1896,
+      "deathYear": 1962,
+      "spouseBirth": 1898,
+      "spouseDeath": 1994,
+      "parentName": "Стојан",
+      "isCasualty": false
+    },
+    {
+      "name": "Гаврило",
+      "nickname": "Радмила",
+      "spouseName": "Радмила",
+      "parentName": "Стојан",
+      "isCasualty": false
+    },
+    {
+      "name": "Јордан",
+      "nickname": "Гвоздена",
+      "spouseName": "Гвоздена",
+      "birthYear": 1912,
+      "deathYear": 1944,
+      "spouseBirth": 1913,
+      "spouseDeath": 1994,
+      "parentName": "Стојан",
+      "isCasualty": false
+    },
+    {
+      "name": "Верица",
+      "birthYear": 1922,
+      "deathYear": 1947,
+      "parentName": "Владимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгутин",
+      "nickname": "Ковиљка",
+      "spouseName": "Ковиљка",
+      "birthYear": 1924,
+      "spouseBirth": 1925,
+      "parentName": "Владимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Тодорка",
+      "birthYear": 1929,
+      "parentName": "Владимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Митра",
+      "birthYear": 1931,
+      "parentName": "Владимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Милутин",
+      "nickname": "Вера",
+      "spouseName": "Вера",
+      "birthYear": 1934,
+      "spouseBirth": 1935,
+      "parentName": "Владимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Радивоје",
+      "nickname": "Слободанка",
+      "spouseName": "Слободанка",
+      "birthYear": 1945,
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Момчило",
+      "birthYear": 1949,
+      "parentName": "Драгутин",
+      "isCasualty": false,
+      "notes": "ожењен Савом"
+    },
+    {
+      "name": "Оливера",
+      "birthYear": 1951,
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Босиљка",
+      "birthYear": 1953,
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Љубомир",
+      "nickname": "Бубија",
+      "birthYear": 1955,
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Радмила",
+      "birthYear": 1957,
+      "parentName": "Драгутин",
+      "isCasualty": false
+    },
+    {
+      "name": "Жарко",
+      "nickname": "Наташа",
+      "spouseName": "Наташа",
+      "parentName": "Радивоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Тања",
+      "parentName": "Радивоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Стефан",
+      "parentName": "Жарко",
+      "isCasualty": false
+    },
+    {
+      "name": "Слађана",
+      "parentName": "Момчило",
+      "isCasualty": false,
+      "notes": "Момчило Драгутинов"
+    },
+    {
+      "name": "Милан",
+      "parentName": "Крста",
+      "isCasualty": false,
+      "notes": "Крста Гаврилов - био је Крстић Милан 1870-1944"
+    },
+    {
+      "name": "Светислав",
+      "birthYear": 1934,
+      "parentName": "Станимир",
+      "isCasualty": false,
+      "notes": "ожењен Даном Грковић"
+    },
+    {
+      "name": "Драгутин",
+      "birthYear": 1937,
+      "parentName": "Станимир",
+      "isCasualty": false,
+      "notes": "ожењен Савком"
+    },
+    {
+      "name": "Бранислав",
+      "nickname": "Гордана",
+      "spouseName": "Гордана",
+      "birthYear": 1936,
+      "spouseBirth": 1948,
+      "parentName": "Данило",
+      "isCasualty": false
+    },
+    {
+      "name": "Тихомир",
+      "nickname": "Дивна",
+      "spouseName": "Дивна",
+      "birthYear": 1940,
+      "spouseBirth": 1949,
+      "parentName": "Данило",
+      "isCasualty": false
+    },
+    {
+      "name": "Љубица",
+      "nickname": "Цица",
+      "birthYear": 1948,
+      "parentName": "Данило",
+      "isCasualty": false
+    },
+    {
+      "name": "Надежда",
+      "birthYear": 1934,
+      "parentName": "Јордан",
+      "isCasualty": false
+    },
+    {
+      "name": "Веселин",
+      "birthYear": 1938,
+      "parentName": "Јордан",
+      "isCasualty": false
+    },
+    {
+      "name": "Миливоје",
+      "birthYear": 1941,
+      "parentName": "Јордан",
+      "isCasualty": false
+    },
+    {
+      "name": "Милан",
+      "parentName": "Гаврило",
+      "isCasualty": false,
+      "notes": "Крстић Гаврила Крста"
+    }
+  ],
+  "treeNumber": 1
+}

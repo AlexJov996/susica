@@ -1,0 +1,248 @@
+{
+  "id": 20,
+  "halfPages": [
+    "95l",
+    "95r"
+  ],
+  "branch": "Максим",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Андрејевић Максим",
+  "name": "Андрејевић",
+  "narrative": "Породица Андрејевић Алексе (1890–1943) и његовог оца Максима (1869–1940) живела је неко време добро. Међутим, када је Алекса био оптужен за убиство које није доказано и осуђен на дугогодишњу робију, настају тешки дани за породицу све док деца нису одрасла.\\n\\nАприла 1941. године Алекса се враћа из затвора, али у доба окупације бива прогањан као комуниста и убијен је враћајући се из Приштине испод Ветерника, код места званог Попов бунар 1943. године.\\n\\nАлекса и Румена (1889–1986) имали су петоро деце. Потомци су се женили и удавали локално, а породица је временом разгранала више огранака преко синова Јована, Михаила и Славе.",
+  "treeNumber": 20,
+  "people": [
+    {
+      "name": "Андрејевић Максим",
+      "parentName": null,
+      "birthYear": 1869,
+      "deathYear": 1940,
+      "isCasualty": false
+    },
+    {
+      "name": "Алекса",
+      "parentName": "Андрејевић Максим",
+      "spouseName": "Румена",
+      "birthYear": 1890,
+      "deathYear": 1943,
+      "isCasualty": true,
+      "notes": "Убијен 1943. код Попов бунара као прогањани комуниста",
+      "spouseBirth": 1889,
+      "spouseDeath": 1986
+    },
+    {
+      "name": "Јордан",
+      "parentName": "Алекса",
+      "birthYear": 1913,
+      "isCasualty": false
+    },
+    {
+      "name": "Јован",
+      "parentName": "Алекса",
+      "spouseName": "Светлана",
+      "birthYear": 1917,
+      "spouseBirth": 1919,
+      "isCasualty": false
+    },
+    {
+      "name": "Ратка",
+      "parentName": "Алекса",
+      "birthYear": 1919,
+      "isCasualty": false
+    },
+    {
+      "name": "Михаило",
+      "parentName": "Алекса",
+      "spouseName": "Олга - Ковиљка",
+      "birthYear": 1929,
+      "isCasualty": false
+    },
+    {
+      "name": "Слава",
+      "parentName": "Алекса",
+      "spouseName": "Дара",
+      "birthYear": 1924,
+      "spouseBirth": 1925,
+      "isCasualty": false
+    },
+    {
+      "name": "Милутин",
+      "parentName": "Јован",
+      "birthYear": 1953,
+      "isCasualty": false
+    },
+    {
+      "name": "Живојин",
+      "parentName": "Јован",
+      "spouseName": "Радмила",
+      "birthYear": 1950,
+      "spouseBirth": 1958,
+      "isCasualty": false
+    },
+    {
+      "name": "Вукица",
+      "parentName": "Јован",
+      "birthYear": 1941,
+      "isCasualty": false
+    },
+    {
+      "name": "Добрила",
+      "parentName": "Јован",
+      "birthYear": 1946,
+      "isCasualty": false
+    },
+    {
+      "name": "Ранко",
+      "parentName": "Јован",
+      "spouseName": "Весна",
+      "birthYear": 1956,
+      "spouseBirth": 1963,
+      "isCasualty": false
+    },
+    {
+      "name": "Будимка",
+      "parentName": "Јован",
+      "nickname": "Буда",
+      "birthYear": 1948,
+      "isCasualty": false
+    },
+    {
+      "name": "Данијела",
+      "parentName": "Живојин",
+      "birthYear": 1981,
+      "isCasualty": false
+    },
+    {
+      "name": "Дејан",
+      "parentName": "Живојин",
+      "birthYear": 1983,
+      "isCasualty": false
+    },
+    {
+      "name": "Јелена",
+      "parentName": "Живојин",
+      "birthYear": 1985,
+      "isCasualty": false
+    },
+    {
+      "name": "Мирјана",
+      "parentName": "Ранко",
+      "birthYear": 1989,
+      "isCasualty": false
+    },
+    {
+      "name": "Биљана",
+      "parentName": "Ранко",
+      "birthYear": 1991,
+      "isCasualty": false
+    },
+    {
+      "name": "Срђан",
+      "parentName": "Ранко",
+      "birthYear": 1994,
+      "isCasualty": false
+    },
+    {
+      "name": "Славица",
+      "parentName": "Михаило",
+      "birthYear": 1956,
+      "isCasualty": false
+    },
+    {
+      "name": "Негосава",
+      "parentName": "Михаило",
+      "birthYear": 1958,
+      "isCasualty": false
+    },
+    {
+      "name": "Весна",
+      "parentName": "Михаило",
+      "birthYear": 1960,
+      "isCasualty": false
+    },
+    {
+      "name": "Лепосава",
+      "parentName": "Михаило",
+      "birthYear": 1950,
+      "isCasualty": false
+    },
+    {
+      "name": "Чедомир",
+      "parentName": "Михаило",
+      "spouseName": "Милена",
+      "birthYear": 1951,
+      "spouseBirth": 1953,
+      "isCasualty": false
+    },
+    {
+      "name": "Марко",
+      "parentName": "Чедомир",
+      "birthYear": 1982,
+      "isCasualty": false
+    },
+    {
+      "name": "Тијана",
+      "parentName": "Чедомир",
+      "birthYear": 1982,
+      "isCasualty": false
+    },
+    {
+      "name": "Милош",
+      "parentName": "Чедомир",
+      "birthYear": 1986,
+      "isCasualty": false
+    },
+    {
+      "name": "Алекса (млађи)",
+      "parentName": "Слава",
+      "nickname": "Алекса",
+      "spouseName": "Драгица",
+      "birthYear": 1955,
+      "spouseBirth": 1955,
+      "isCasualty": false
+    },
+    {
+      "name": "Душанка",
+      "parentName": "Слава",
+      "birthYear": 1948,
+      "isCasualty": false
+    },
+    {
+      "name": "Душан",
+      "parentName": "Слава",
+      "spouseName": "Зора",
+      "birthYear": 1949,
+      "spouseBirth": 1949,
+      "isCasualty": false
+    },
+    {
+      "name": "Милица",
+      "parentName": "Алекса (млађи)",
+      "birthYear": 1984,
+      "isCasualty": false
+    },
+    {
+      "name": "Лазар",
+      "parentName": "Алекса (млађи)",
+      "birthYear": 1986,
+      "isCasualty": false
+    },
+    {
+      "name": "Стефан",
+      "parentName": "Алекса (млађи)",
+      "birthYear": 1989,
+      "isCasualty": false
+    },
+    {
+      "name": "Никола",
+      "parentName": "Душан",
+      "birthYear": 1984,
+      "isCasualty": false
+    },
+    {
+      "name": "Миладин",
+      "parentName": "Душан",
+      "birthYear": 1986,
+      "isCasualty": false
+    }
+  ]
+}

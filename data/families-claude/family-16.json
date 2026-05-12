@@ -1,0 +1,544 @@
+{
+  "id": 16,
+  "halfPages": [
+    "90l",
+    "90r",
+    "91l",
+    "91r"
+  ],
+  "name": "Јовановић и Столић",
+  "treeNumber": 16,
+  "clan": "MARKOVCANI",
+  "founderName": "Никола",
+  "narrative": "Породицу Јовановић и Столић води заједнички предак Никола, чији су синови Јован-Ђурђа и Михајло-Љубиља основали две гране — Јовановиће и Столиће. Потомци Столиних синова узели су за своје презиме Столино име.\\n\\nЈован и Ђурђа имали су шесторо деце. Сина Станко имао је две жене, Лену и Кату, и шесторо деце. Његова деца су се школовала и иселила у Сушицу, Гњилане, Чаглавицу, Смолушу и Лапље Село; занимања укључују високо квалификоване послове флотације, машинбраварства, инжењерства електронике и трговачке раднике. Многи су се преселили у Приштину, Гњилане, Београд, Смедерево и Грачаницу.\\n\\nГрана Миладина (1868-1950) и Цвете имала је синове Јоргу (погинуо у интернацији у Бугарској) и Драгољуба. Драгољубови потомци Костадин и Владимир дали су квалификоване електричаре, рударе, конобаре и грађевинске техничаре, распрострањене по Врњачкој Бањи, Лепини, Косову Пољу, Батусу и Лапљем Селу.\\n\\nЈосиф-Јоска (1864-1942) и Јевра имали су Видосава, Благоја, Стевку и Милку, са потомцима у Доњој Гуштерици и Крагујевцу.\\n\\nГрана Столић: Стола је био ожењен Илинком; синови Михајло, Величко (погинуо у Бугарској као интернирац) и Стајко основали су грану. Михајлови потомци раде као аутомеханичари, возачи и угоститељски радници, удати по Дрвару, Приштини и Грачаници. Стајков унук Стојадин квалификовани је флотер.",
+  "people": [
+    {
+      "name": "Никола",
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Јован",
+      "nickname": "Ђурђа",
+      "parentName": "Никола",
+      "isCasualty": false
+    },
+    {
+      "name": "Михајло",
+      "nickname": "Љубиља",
+      "parentName": "Никола",
+      "isCasualty": false
+    },
+    {
+      "name": "Станко",
+      "parentName": "Јован",
+      "spouseName": "Лена/Ката",
+      "isCasualty": false
+    },
+    {
+      "name": "Живорад",
+      "parentName": "Јован",
+      "isCasualty": false
+    },
+    {
+      "name": "Видосав",
+      "nickname": "Дара/Илинка",
+      "parentName": "Живорад",
+      "isCasualty": false
+    },
+    {
+      "name": "Милка",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Благоје",
+      "nickname": "Катарина",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Стевка",
+      "nickname": "Верица",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Витомир",
+      "nickname": "Славица",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Лепосава",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Кана",
+      "parentName": "Јован",
+      "isCasualty": false
+    },
+    {
+      "name": "Јевра",
+      "parentName": "Јован",
+      "isCasualty": false
+    },
+    {
+      "name": "Миладин",
+      "nickname": "Цвета",
+      "parentName": "Јован",
+      "isCasualty": false
+    },
+    {
+      "name": "Јосиф",
+      "nickname": "Јевра",
+      "parentName": "Јован",
+      "isCasualty": false
+    },
+    {
+      "name": "Стана",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Бика",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Вишња",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Јасмина",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Стојна",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Димитрије",
+      "nickname": "Руса",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Александар",
+      "nickname": "Дана/Митева",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Трифун",
+      "nickname": "Зага",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Велимир",
+      "nickname": "Десанка",
+      "parentName": "Станко",
+      "isCasualty": false
+    },
+    {
+      "name": "Владимир",
+      "nickname": "Верица",
+      "parentName": "Велимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Богдан",
+      "nickname": "Нада",
+      "parentName": "Велимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Срђан",
+      "nickname": "Верица",
+      "parentName": "Велимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Гордана",
+      "nickname": "Илија",
+      "parentName": "Велимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Богдан (млађи)",
+      "parentName": "Велимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Стајла",
+      "nickname": "Верица",
+      "parentName": "Велимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Лепосава",
+      "parentName": "Велимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Видосава",
+      "nickname": "Дара/Илинка",
+      "parentName": "Јосиф",
+      "isCasualty": false
+    },
+    {
+      "name": "Благоје",
+      "parentName": "Јосиф",
+      "isCasualty": false
+    },
+    {
+      "name": "Стевка",
+      "parentName": "Јосиф",
+      "isCasualty": false
+    },
+    {
+      "name": "Милка",
+      "parentName": "Јосиф",
+      "isCasualty": false
+    },
+    {
+      "name": "Славица",
+      "nickname": "Срђан",
+      "parentName": "Владимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Душан",
+      "parentName": "Владимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Горан",
+      "nickname": "Драгана",
+      "parentName": "Богдан",
+      "isCasualty": false
+    },
+    {
+      "name": "Маја",
+      "parentName": "Витомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Мишко",
+      "parentName": "Витомир",
+      "isCasualty": false
+    },
+    {
+      "name": "Кристина",
+      "parentName": "Богдан",
+      "isCasualty": false
+    },
+    {
+      "name": "Александар",
+      "parentName": "Срђан",
+      "isCasualty": false
+    },
+    {
+      "name": "Јорга",
+      "nickname": "Тоса",
+      "parentName": "Миладин",
+      "isCasualty": true,
+      "notes": "погинуо у интернацији у Бугарској"
+    },
+    {
+      "name": "Драгољуб",
+      "nickname": "Јордана",
+      "parentName": "Миладин",
+      "isCasualty": false
+    },
+    {
+      "name": "Костадин",
+      "nickname": "Крстана",
+      "parentName": "Драгољуб",
+      "isCasualty": false
+    },
+    {
+      "name": "Госпођина",
+      "parentName": "Драгољуб",
+      "isCasualty": false
+    },
+    {
+      "name": "Владимир",
+      "nickname": "Добрила",
+      "parentName": "Драгољуб",
+      "isCasualty": false
+    },
+    {
+      "name": "Надежда",
+      "parentName": "Драгољуб",
+      "isCasualty": false
+    },
+    {
+      "name": "Живојин",
+      "nickname": "Марица",
+      "parentName": "Костадин",
+      "isCasualty": false
+    },
+    {
+      "name": "Момир",
+      "nickname": "Зорица",
+      "parentName": "Костадин",
+      "isCasualty": false
+    },
+    {
+      "name": "Стана",
+      "parentName": "Костадин",
+      "isCasualty": false
+    },
+    {
+      "name": "Сунчица",
+      "parentName": "Костадин",
+      "isCasualty": false
+    },
+    {
+      "name": "Весна",
+      "parentName": "Костадин",
+      "isCasualty": false
+    },
+    {
+      "name": "Ивица",
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Игор",
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Марина",
+      "parentName": "Живојин",
+      "isCasualty": false
+    },
+    {
+      "name": "Бојан",
+      "parentName": "Момир",
+      "isCasualty": false
+    },
+    {
+      "name": "Бојана",
+      "parentName": "Момир",
+      "isCasualty": false
+    },
+    {
+      "name": "Драгомир",
+      "parentName": "Момир",
+      "isCasualty": false
+    },
+    {
+      "name": "Богица",
+      "parentName": "Момир",
+      "isCasualty": false
+    },
+    {
+      "name": "Бранко",
+      "nickname": "Радица",
+      "parentName": "Владимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Славица",
+      "parentName": "Владимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Надица",
+      "parentName": "Владимир",
+      "isCasualty": false
+    },
+    {
+      "name": "Владица",
+      "parentName": "Бранко",
+      "isCasualty": false
+    },
+    {
+      "name": "Новица",
+      "parentName": "Бранко",
+      "isCasualty": false
+    },
+    {
+      "name": "Лазар",
+      "parentName": "Бранко",
+      "isCasualty": false
+    },
+    {
+      "name": "Тијана",
+      "parentName": "Бранко",
+      "isCasualty": false
+    },
+    {
+      "name": "Стола",
+      "nickname": "Илинка",
+      "parentName": "Михајло",
+      "isCasualty": false
+    },
+    {
+      "name": "Михајло",
+      "nickname": "Љуба",
+      "parentName": "Стола",
+      "isCasualty": false
+    },
+    {
+      "name": "Величко",
+      "nickname": "Мара",
+      "parentName": "Стола",
+      "isCasualty": true,
+      "notes": "погинуо у Бугарској као интернирац"
+    },
+    {
+      "name": "Стајко",
+      "nickname": "Дока",
+      "parentName": "Стола",
+      "isCasualty": false
+    },
+    {
+      "name": "Марко",
+      "nickname": "Љуба",
+      "parentName": "Михајло",
+      "isCasualty": true,
+      "notes": "интерниран од бугарских окупатора, тамо умро"
+    },
+    {
+      "name": "Румена",
+      "parentName": "Михајло",
+      "isCasualty": false
+    },
+    {
+      "name": "Денка",
+      "parentName": "Михајло",
+      "isCasualty": false
+    },
+    {
+      "name": "Јордана",
+      "parentName": "Михајло",
+      "isCasualty": false
+    },
+    {
+      "name": "Петар",
+      "nickname": "Славујка",
+      "parentName": "Михајло",
+      "isCasualty": false
+    },
+    {
+      "name": "Загорка",
+      "parentName": "Михајло",
+      "isCasualty": false
+    },
+    {
+      "name": "Момчило",
+      "nickname": "Ковиљка",
+      "parentName": "Михајло",
+      "isCasualty": false
+    },
+    {
+      "name": "Живко",
+      "parentName": "Петар",
+      "spouseName": "Верица",
+      "isCasualty": false
+    },
+    {
+      "name": "Светислав",
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Васко",
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Вељко",
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Живка",
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Виолета",
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Душанка",
+      "parentName": "Момчило",
+      "isCasualty": false
+    },
+    {
+      "name": "Стана",
+      "parentName": "Величко",
+      "isCasualty": false
+    },
+    {
+      "name": "Катарина",
+      "parentName": "Величко",
+      "isCasualty": false
+    },
+    {
+      "name": "Анка",
+      "parentName": "Величко",
+      "isCasualty": false
+    },
+    {
+      "name": "Даринка",
+      "parentName": "Величко",
+      "isCasualty": false
+    },
+    {
+      "name": "Троја",
+      "nickname": "Ђика",
+      "parentName": "Стајко",
+      "isCasualty": false
+    },
+    {
+      "name": "Стана",
+      "parentName": "Троја",
+      "isCasualty": false
+    },
+    {
+      "name": "Госпођина",
+      "parentName": "Троја",
+      "isCasualty": false
+    },
+    {
+      "name": "Стојадин",
+      "nickname": "Милунка",
+      "parentName": "Троја",
+      "isCasualty": false
+    },
+    {
+      "name": "Милош",
+      "parentName": "Стојадин",
+      "isCasualty": false
+    },
+    {
+      "name": "Славољуб",
+      "nickname": "Љиљана",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Златко",
+      "parentName": "Благоје",
+      "isCasualty": false
+    },
+    {
+      "name": "Зоран",
+      "nickname": "Љиљана",
+      "parentName": "Благоје",
+      "isCasualty": false
+    }
+  ]
+}

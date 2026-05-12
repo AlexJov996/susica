@@ -1,0 +1,289 @@
+{
+  "id": 15,
+  "halfPages": [
+    "88r",
+    "89l",
+    "89r"
+  ],
+  "branch": "Јеврема и Ставре",
+  "clan": "MARKOVCANI",
+  "founderName": "КИТА",
+  "name": "Максимовић",
+  "narrative": "Породично стабло 15. Један од Максимових синова звао се Кита, а његови потомци узели су за презиме име Максима. Кита је имао сина Јеврема. Витко, други Максимов син, није имао мушке деце па је посинио Ставру; и Ставрини потомци носе презиме Максимовић.\\n\\nЈеврема линија: Живојин је био ожењен Танкосавом и имао петоро деце. Будимир је завршио вишу економску школу. Његови синови Момчило (машински техничар) и Милош (економски техничар) живе у Грачаници. Анђел је ветеринарски техничар и живи у Јагодини. Светлана је удата у Сушици за Јована Андрејевића, а Живка у Горњој Гуштерици.\\n\\nСтаврина линија: Ставра је био борац Солунског фронта. Његов син Сава имао је две жене (Цвету и Мару). Момчило је такође имао две жене (Босиљку и Љубинку) и осморо деце. Живорад је био висококвалификовани рудар, умро 1996. Душан, кога је посинила тетка Верка из Лапљег Села, утопио се у реци Корани служећи војни рок у Карловцу (Хрватска). Дарко са породицом одлази у Лапље Село где га посињује тетка, али задржава презиме Максимовић.\\n\\nСтаврине ћерке удате су по Сушици и околини: Румена за Микић Миладина, Гвоздена за Јордана Крстића, Савка за Симу Јовановића (касније у Доњу Гуштерицу), Десанка за Благоја Јовановића у Софалији који се преселио у Краљево.\\n\\nНикола је имао два сина Јована и Столу — потомци Јованових синова носе презиме Јовановић, а Столини Столино име.",
+  "treeNumber": 15,
+  "people": [
+    {
+      "name": "КИТА",
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "ЈЕВРЕМ",
+      "nickname": "Јана",
+      "parentName": "КИТА",
+      "spouseName": "Јана",
+      "birthYear": 1885,
+      "deathYear": 1955,
+      "spouseBirth": 1887,
+      "spouseDeath": 1955,
+      "isCasualty": false
+    },
+    {
+      "name": "ВИТКО",
+      "parentName": "КИТА",
+      "isCasualty": false
+    },
+    {
+      "name": "СТАВРА",
+      "nickname": "Весела",
+      "parentName": "ВИТКО",
+      "spouseName": "Весела",
+      "birthYear": 1885,
+      "deathYear": 1961,
+      "spouseBirth": 1887,
+      "spouseDeath": 1948,
+      "notes": "посињен од Витка; борац Солунског фронта",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВОЈИН",
+      "nickname": "Танкоса",
+      "parentName": "ЈЕВРЕМ",
+      "spouseName": "Танкоса",
+      "birthYear": 1917,
+      "deathYear": 1990,
+      "spouseBirth": 1918,
+      "spouseDeath": 1987,
+      "isCasualty": false
+    },
+    {
+      "name": "СВЕТЛАНА",
+      "parentName": "ЈЕВРЕМ",
+      "birthYear": 1919,
+      "notes": "удата у Сушици за Јована Андрејевића",
+      "isCasualty": false
+    },
+    {
+      "name": "ЖИВКА",
+      "parentName": "ЈЕВРЕМ",
+      "birthYear": 1922,
+      "notes": "удата у Горњој Гуштерици",
+      "isCasualty": false
+    },
+    {
+      "name": "БУДИМИР",
+      "nickname": "Марија",
+      "parentName": "ЖИВОЈИН",
+      "spouseName": "Марија",
+      "birthYear": 1940,
+      "spouseBirth": 1941,
+      "isCasualty": false
+    },
+    {
+      "name": "АНЂЕЛ",
+      "parentName": "ЖИВОЈИН",
+      "birthYear": 1947,
+      "notes": "ветеринарски техничар, ожењен Зорицом (1947), живе у Јагодини",
+      "isCasualty": false
+    },
+    {
+      "name": "ПАВЛЕ",
+      "parentName": "ЖИВОЈИН",
+      "birthYear": 1952,
+      "notes": "возач, ожењен Олгицом, син Небојша (1983)",
+      "isCasualty": false
+    },
+    {
+      "name": "МАЛИНА",
+      "parentName": "ЖИВОЈИН",
+      "birthYear": 1950,
+      "notes": "удата у Лепини",
+      "isCasualty": false
+    },
+    {
+      "name": "СРБИЦА",
+      "parentName": "ЖИВОЈИН",
+      "birthYear": 1958,
+      "notes": "удата у Штаваљу код Сјенице",
+      "isCasualty": false
+    },
+    {
+      "name": "МОМЧИЛО",
+      "nickname": "Невенка",
+      "parentName": "БУДИМИР",
+      "spouseName": "Невенка",
+      "birthYear": 1961,
+      "spouseBirth": 1964,
+      "notes": "машински техничар, живи у Грачаници",
+      "isCasualty": false
+    },
+    {
+      "name": "МИЛОШ",
+      "nickname": "Драгица",
+      "parentName": "БУДИМИР",
+      "spouseName": "Драгица",
+      "birthYear": 1967,
+      "spouseBirth": 1970,
+      "notes": "економски техничар, живи у Грачаници",
+      "isCasualty": false
+    },
+    {
+      "name": "ВЛАДИМИР",
+      "parentName": "МОМЧИЛО",
+      "birthYear": 1991,
+      "isCasualty": false
+    },
+    {
+      "name": "ИВАН",
+      "parentName": "МОМЧИЛО",
+      "birthYear": 1994,
+      "isCasualty": false
+    },
+    {
+      "name": "ЛАЗАР",
+      "parentName": "МИЛОШ",
+      "birthYear": 1994,
+      "isCasualty": false
+    },
+    {
+      "name": "САВА",
+      "nickname": "Цвета/Мара",
+      "parentName": "СТАВРА",
+      "spouseName": "Цвета",
+      "birthYear": 1907,
+      "deathYear": 1968,
+      "spouseBirth": 1908,
+      "spouseDeath": 1946,
+      "notes": "друга жена Мара (1924-1986)",
+      "isCasualty": false
+    },
+    {
+      "name": "РУМЕНА",
+      "parentName": "СТАВРА",
+      "birthYear": 1909,
+      "deathYear": 1984,
+      "notes": "удата у Сушици за Микић Миладина",
+      "isCasualty": false
+    },
+    {
+      "name": "ГВОЗДЕНА",
+      "parentName": "СТАВРА",
+      "birthYear": 1912,
+      "deathYear": 1993,
+      "notes": "удата за Јордана Крстића у Сушици",
+      "isCasualty": false
+    },
+    {
+      "name": "САВКА",
+      "parentName": "СТАВРА",
+      "birthYear": 1916,
+      "notes": "била удата за Симу Јовановића у Сушици, развела се, затим удата у Доњу Гуштерицу",
+      "isCasualty": false
+    },
+    {
+      "name": "ДЕСАНКА",
+      "parentName": "СТАВРА",
+      "birthYear": 1924,
+      "notes": "удата за Благоја Јовановића у Софалији, преселили у Краљево",
+      "isCasualty": false
+    },
+    {
+      "name": "МОМЧИЛО",
+      "nickname": "Босиљка/Љубинка",
+      "parentName": "САВА",
+      "spouseName": "Босиљка",
+      "birthYear": 1928,
+      "deathYear": 1990,
+      "spouseBirth": 1925,
+      "spouseDeath": 1968,
+      "notes": "друга жена Љубинка (1936)",
+      "isCasualty": false
+    },
+    {
+      "name": "БОРИСЛАВ",
+      "nickname": "Десанка",
+      "parentName": "САВА",
+      "spouseName": "Десанка",
+      "birthYear": 1965,
+      "spouseBirth": 1955,
+      "notes": "квалификовани трговац, преселили у Ново Село код Ниша",
+      "isCasualty": false
+    },
+    {
+      "name": "ЗЛАТКО",
+      "nickname": "Злата",
+      "parentName": "САВА",
+      "spouseName": "Злата",
+      "birthYear": 1958,
+      "spouseBirth": 1960,
+      "notes": "ради у Воћару у Приштини",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАВИША",
+      "nickname": "Сузана",
+      "parentName": "САВА",
+      "spouseName": "Сузана",
+      "birthYear": 1967,
+      "spouseBirth": 1966,
+      "notes": "економски техничар, ради у КБЦ",
+      "isCasualty": false
+    },
+    {
+      "name": "БРАНКА",
+      "parentName": "САВА",
+      "birthYear": 1954,
+      "notes": "удата у Словињи",
+      "isCasualty": false
+    },
+    {
+      "name": "ДУШАН",
+      "nickname": "Верка",
+      "parentName": "МОМЧИЛО",
+      "birthYear": 1948,
+      "deathYear": 1970,
+      "notes": "посинила га тетка Верка из Лапљег Села; квалификовани бравар; утопио се у реци Корани служећи војни рок у Карловцу",
+      "isCasualty": true
+    },
+    {
+      "name": "САЊА",
+      "parentName": "БОРИСЛАВ",
+      "birthYear": 1974,
+      "isCasualty": false
+    },
+    {
+      "name": "СНЕЖАНА",
+      "parentName": "ЗЛАТКО",
+      "birthYear": 1983,
+      "isCasualty": false
+    },
+    {
+      "name": "САВКА",
+      "parentName": "ЗЛАТКО",
+      "birthYear": 1985,
+      "notes": "Мирјана у тексту",
+      "isCasualty": false
+    },
+    {
+      "name": "СЛАВИША",
+      "nickname": "Сушица",
+      "parentName": "ЗЛАТКО",
+      "birthYear": 1988,
+      "notes": "Тијана у тексту",
+      "isCasualty": false
+    },
+    {
+      "name": "СТЕФАН",
+      "parentName": "СЛАВИША",
+      "birthYear": 1996,
+      "isCasualty": false
+    },
+    {
+      "name": "ДЕСАНКА",
+      "parentName": "СЛАВИША",
+      "birthYear": 1993,
+      "notes": "Драга у тексту",
+      "isCasualty": false
+    }
+  ]
+}

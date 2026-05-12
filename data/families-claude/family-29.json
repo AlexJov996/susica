@@ -1,0 +1,126 @@
+{
+  "id": 29,
+  "halfPages": [
+    "101r"
+  ],
+  "branch": "Никола",
+  "clan": "OTHER_SERBIAN",
+  "founderName": "Стевић Николе Петар",
+  "name": "Стевић",
+  "narrative": "Породица Стевић слави Св. Архангела. Бројна породица живела је доста тешко и оскудно све док деца нису одрасла и запослила се да раде у руднику. Због недостатка воде у Сушици иселили су се у Грачаницу.\\n\\nЖивели су веома мирно и повучено, ценили искреност, поштење и правду, и као такви уживали поштовање свих у селу.",
+  "treeNumber": 29,
+  "people": [
+    {
+      "name": "Стевић Николе Петар",
+      "spouseName": "Видосава",
+      "birthYear": 1908,
+      "deathYear": 1981,
+      "spouseBirth": 1911,
+      "spouseDeath": 1992,
+      "parentName": null,
+      "isCasualty": false
+    },
+    {
+      "name": "Ружица",
+      "birthYear": 1936,
+      "parentName": "Стевић Николе Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Велизар",
+      "spouseName": "Анђелија",
+      "birthYear": 1939,
+      "deathYear": 1981,
+      "spouseBirth": 1939,
+      "parentName": "Стевић Николе Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Добрила",
+      "birthYear": 1938,
+      "parentName": "Стевић Николе Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Бисерка",
+      "birthYear": 1941,
+      "parentName": "Стевић Николе Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Мирко",
+      "nickname": "Марко",
+      "spouseName": "Горица",
+      "birthYear": 1943,
+      "spouseBirth": 1943,
+      "parentName": "Стевић Николе Петар",
+      "isCasualty": false,
+      "notes": "У прози наведен као Марко (1943.)"
+    },
+    {
+      "name": "Цвета",
+      "birthYear": 1945,
+      "parentName": "Стевић Николе Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Зорица",
+      "birthYear": 1947,
+      "parentName": "Стевић Николе Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Бранислав",
+      "spouseName": "Радмила",
+      "birthYear": 1949,
+      "parentName": "Стевић Николе Петар",
+      "isCasualty": false
+    },
+    {
+      "name": "Предраг",
+      "spouseName": "Љиљана",
+      "birthYear": 1961,
+      "spouseBirth": 1961,
+      "parentName": "Велизар",
+      "isCasualty": false
+    },
+    {
+      "name": "Небојша",
+      "spouseName": "Славица",
+      "birthYear": 1963,
+      "spouseBirth": 1963,
+      "parentName": "Велизар",
+      "isCasualty": false
+    },
+    {
+      "name": "Горан",
+      "parentName": "Мирко",
+      "isCasualty": false
+    },
+    {
+      "name": "Дејан",
+      "parentName": "Мирко",
+      "isCasualty": false
+    },
+    {
+      "name": "Соња",
+      "parentName": "Бранислав",
+      "isCasualty": false
+    },
+    {
+      "name": "Ивана",
+      "parentName": "Предраг",
+      "isCasualty": false
+    },
+    {
+      "name": "Јелена",
+      "parentName": "Небојша",
+      "isCasualty": false
+    },
+    {
+      "name": "Анђелка",
+      "parentName": "Небојша",
+      "isCasualty": false
+    }
+  ]
+}
