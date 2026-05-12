@@ -1,0 +1,229 @@
+{
+  "main": {
+    "id": "main",
+    "type": "split",
+    "children": [
+      {
+        "id": "ca4cd7ab57522259",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "left",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "left-sidebar",
+    "type": "split",
+    "children": [
+      {
+        "id": "cad5f76ffe308d03",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "58a643b44780c220",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "e71b415a45f6773e",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "d431cc852d235632",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "right": {
+    "id": "right-sidebar",
+    "type": "split",
+    "children": [
+      {
+        "id": "66a16e0113009bbc",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3a8b5f6290f6269a",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "e1dd9aded98c3344",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "d711e7ef282c57b7",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "9f063c0ef03aefcf",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "56e039ee69cb7903",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "left",
+  "lastOpenFiles": [
+    "prisma/prisma/dev.db-journal",
+    "public/generated/hero/seed-growing.webp",
+    "public/generated/author/krsta-portrait.webp",
+    "public/generated/author",
+    "public/generated/textures/parchment.webp",
+    "public/generated/textures/leaf.webp",
+    "public/generated/textures/bark.webp",
+    "public/generated/textures",
+    "public/generated/clans/markovcani.webp",
+    "public/generated/clans/rajkovcani.webp",
+    "public/generated/clans",
+    "public/generated/era/posleratna.webp",
+    "public/generated/era/wwii.webp",
+    "public/generated/era/seoba.webp",
+    "public/generated/era",
+    "public/generated/hero",
+    "public/generated",
+    "public",
+    "scripts/generate-images.ts",
+    "scripts/image-prompts.ts",
+    "scripts",
+    "CLAUDE.md",
+    "wiki/meta/lint-report-2026-05-12.md",
+    "wiki/families/Нила.md",
+    "wiki/families/Јовановић-Митар.md",
+    "wiki/families/Томасовић.md",
+    "wiki/families/Стојић-Новице.md",
+    "wiki/families/Поп-Тројчанић.md",
+    "wiki/families/Тодаћ-Климент-Баћеш.md",
+    "wiki/families/Шала-Шабе.md",
+    "wiki/families/Шабе-Мурат.md",
+    "wiki/families/Красојева-Лазара.md",
+    "wiki/families/Максимовић-Ставра.md",
+    "wiki/families/Максимовић-Јеврема.md",
+    "wiki/families/Ленић.md",
+    "wiki/families/Столић-Марковчани.md",
+    "wiki/families/Омаш.md",
+    "wiki/families/Михић-Алексе.md",
+    "wiki/families/Симана.md",
+    "wiki/families/Петковић-Петровић.md",
+    "wiki/families/Малић-Стеван-Маџоља.md",
+    "wiki/families/Стојанковић.md",
+    "wiki/families/Андрејевић-Малица.md",
+    "wiki/families/Беља.md",
+    "wiki/families/Андрејевић-Бришташтина.md",
+    "wiki/families/Вељић-Маџена.md"
+  ]
+}

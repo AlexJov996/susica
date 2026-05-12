@@ -1,0 +1,80 @@
+// Sušica — DB schema. SQLite for local dev, Postgres for prod.
+// To switch to Postgres: change provider to "postgresql", `prisma migrate dev`.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Clan values (stored as string in SQLite, validated in app):
+//   RAJKOVCANI | MARKOVCANI | OTHER_SERBIAN | ALBANIAN | ROMA | UNKNOWN
+// EraKind values:
+//   DESPOTOVINA | SEOBA | OSMANSKO | XIX | WWI | WWII | POSLERATNA | SAVREMENA
+
+model Family {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  surname     String
+  branch      String?
+  clan        String   // store as string to keep SQLite simple (Clan enum values)
+  founderName String?
+  story       String?
+  pdfPages    String?
+  heroImage   String?
+  notes       String?
+  orderIndex  Int      @default(0)
+  people      Person[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Person {
+  id           String   @id @default(cuid())
+  familyId     String
+  family       Family   @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  parentId     String?
+  parent       Person?  @relation("Lineage", fields: [parentId], references: [id], onDelete: SetNull)
+  children     Person[] @relation("Lineage")
+  name         String
+  nickname     String?
+  spouseName   String?
+  spouseBirth  Int?
+  spouseDeath  Int?
+  birthYear    Int?
+  deathYear    Int?
+  isCasualty   Boolean  @default(false)
+  casualtyNote String?
+  profession   String?
+  location     String?
+  generation   Int      @default(0)
+  siblingOrder Int      @default(0)
+  notes        String?
+
+  @@index([familyId, generation])
+  @@index([parentId])
+}
+
+model HistoricalEra {
+  id         String  @id @default(cuid())
+  slug       String  @unique
+  title      String
+  era        String  // EraKind value
+  startYear  Int?
+  endYear    Int?
+  summary    String
+  body       String
+  heroImage  String?
+  orderIndex Int     @default(0)
+}
+
+model KeyFact {
+  id         String  @id @default(cuid())
+  fact       String
+  year       Int?
+  category   String
+  orderIndex Int     @default(0)
+}
