@@ -14,6 +14,20 @@
 
 ---
 
+## 2026-05-12 — Claude vision игнорише визуелне дијаграме стабала
+**Симптом:** Page 100 PDF има 3 стабла са parent→child boxовима; Claude је извукао 46 особа у flat листи, 0 parent-child релација, 0 година рођења. Friедли наративи имају hallucинације (Хасан, Јусуф убачени где не припадају).
+**Узрок:** System prompt није експлицитно тражио да модел чита визуелну hijerarhiju стабла; модел третира страну као слободан текст. „(ако је јасно)“ опционо упутство за parentName не приморава модел.
+**Поправка:** Не идемо у пуну re-extraction; враćamo бекап (`wiki/families/.backup-2026-05-12/`) као structural source of truth и користимо Claude наративе само за прозни ## Опис. `scripts/enrich-descriptions.ts` повезује.
+**Превенција:** Ако корисник тражи у будућности structural genealogy from PDF: morаmo да користимо Opus 4.7 + cropped half-странице + строг prompt који тражи **само** имена из видљивих box-ова стабла + validation pass који одбија особе које се не појављују на слици. То је засебан project.
+
+## 2026-05-12 — Fallback surname dump-uje све narrative-ове
+**Симптом:** Prva верзија `enrich-descriptions.ts` је користила bare surname fallback (нпр. `krstic`) кад primary key није постојаo. То је покупило 59 наратива из свих Крстић branch-ова у један фајл (Крстић-Гордана, Крстић-Злата...) — описи замаgлjени и не специфични.
+**Узрок:** Bare surname fallback не разликује branch-ове.
+**Поправка:** Fallback се користи само ако постоји ≤3 наратива за surname. Иначе skip и accept miss.
+**Превенција:** За fuzzy matching по slug-у, увек постaви cap на број hits пре fallback-a, или fallback искључи у потпуности.
+
+---
+
 ## 2026-05-12 — Claude API 5MB image limit
 **Симптом:** Сваки позив `messages.create` са PDF страним PNG-ом враћа 400: `image exceeds 5 MB maximum: 9887328 bytes > 5242880 bytes`. Наши PNG-ови на 250 DPI су 8-10 MB.
 **Узрок:** Anthropic API има hard 5MB лимит на base64 inline слике (не документовано испред у скилу).

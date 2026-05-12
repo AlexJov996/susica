@@ -15,6 +15,13 @@
 
 ---
 
+## 2026-05-12 — Password гате + враćена структурирана стабла
+**Шта:** Сајт је сада закључан password гатом — `/pristup` страна за унос шифре, middleware преусмерава остало. Cookie носи opaque token, plain шифра није у cookie. Wiki/families враћен из бекапа (91 курирано стабло, 623 особе) — претходна Claude vision екстракција је уништила hierarchy (single-person „породице“, 0 parent-child релација, hallucinacije). `scripts/enrich-descriptions.ts` мапира Claude наративе на бекап фајлове по slug-у surname+branch и убацује ## Опис секцију. 38/89 породица сада има описе из PDF-а; остале задржавају original story/notes.
+**Зашто:** Корисник тражио закључавање за in-construction phase. Аудит показао да тренутни подаци не одговарају PDF-у (треес-ови празни, имена hallucинирана) — бекап је био структурално бољи.
+**Фајлови:** `middleware.ts`, `app/pristup/page.tsx`, `app/api/auth/{login,logout}/route.ts`, `.env.example`, `scripts/enrich-descriptions.ts`, `wiki/families/*.md` (replaced from backup, then enriched).
+**Verification:** Live test на susica.rs — / без cookie returns 307 to /pristup, са cookie returns 200. `pnpm db:seed` бележи 89 породица 623 особе. Spot check `/porodice/krstic-stojan-glavni` показује цело стабло (Крста → Јован/Стојан/Милан → унуци Тановски/Рота/Стрембовска) са bark/grass/leaves.
+**Open:** Casualties (⚔️) сада 0 у DB — бекап фајлови немају ⚔ маркере у indented bullets (само у _index.md). Треба касније enrich pass да их повеже са person bullets. 9 OCR-corrupted бекап фајлова и даље враћа 0 особа (Малица, Маџена, etc.).
+
 ## 2026-05-12 — PDF re-ingestion via Claude vision + realistic Three.js
 **Шта:** Преписана сва породична подаци свежим vision pass-ом Claude Sonnet 4.5 над PDF страницама 60–109. 106 породица, 1113 особа, 24 документоване WWII жртве (порасло од 0). Свака породица сада има 1–6 пасуса описа. Three.js сцена унапређена: bark текстура на гранама, instanced трава са wind shader-ом, процедурално семе у облику жира са капом и стабљиком, instanced листови на грaнама.
 **Зашто:** Стари парсер је хватао само структуру стабла, не и наратив; визуелна сцена је била шематска (плоча + cilindar + сфера).
