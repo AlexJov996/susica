@@ -179,6 +179,7 @@
   },
   "active": "left",
   "lastOpenFiles": [
+    "scripts/verify-names.ts",
     "scripts/verify-db.ts",
     "wiki/families/krstic-gavrila.md",
     "wiki/families/popovic-djokaj.md",
@@ -214,7 +215,6 @@
     "data/extracted/page-106.json",
     "data/extracted/page-105.json",
     "data/extracted/page-104.json",
-    "data/extracted/page-103.json",
     "public/generated/hero/seed-growing.webp",
     "public/generated/author/krsta-portrait.webp",
     "public/generated/textures/parchment.webp",

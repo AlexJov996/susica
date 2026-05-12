@@ -303,11 +303,20 @@ export function parseFamilyMarkdown(filename: string, raw: string): ParsedFamily
   // Founder name = first person, or from story
   const founderName = people[0]?.name ?? null;
 
-  // Derive surname + branch from filename
+  // Derive surname + branch — prefer Cyrillic title from frontmatter
+  // (`Породица X` or `Породица X — Branch`), fall back to slugged filename.
   const baseFilename = filename.replace(/\.md$/, "");
-  const parts = baseFilename.split(/[\-–]/);
-  const surname = parts[0];
-  const branch = parts.length > 1 ? parts.slice(1).join(" ") : null;
+  let surname: string;
+  let branch: string | null = null;
+  const titleMatch = title.match(/^Породица\s+(.+?)(?:\s*[—–-]\s*(.+))?$/);
+  if (titleMatch) {
+    surname = titleMatch[1].trim();
+    branch = titleMatch[2]?.trim() || null;
+  } else {
+    const parts = baseFilename.split(/[\-–]/);
+    surname = parts[0];
+    branch = parts.length > 1 ? parts.slice(1).join(" ") : null;
+  }
 
   return {
     slug: slugify(baseFilename),
