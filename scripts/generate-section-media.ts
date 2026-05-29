@@ -60,7 +60,7 @@ interface GeminiResp {
 async function generateImage(prompt: string): Promise<Buffer> {
   const body = {
     contents: [{ role: "user", parts: [{ text: prompt + " 16:9 widescreen cinematic framing." }] }],
-    generationConfig: { responseModalities: ["IMAGE"] },
+    generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "16:9" } },
   };
   const res = await fetch(`${GEMINI_URL}?key=${GEMINI_API_KEY}`, {
     method: "POST",
@@ -76,7 +76,7 @@ async function generateImage(prompt: string): Promise<Buffer> {
 
 async function generateVideo(imageUrl: string, motionPrompt: string): Promise<string> {
   const jobSet = await hf.generate(
-    "image2video/dop",
+    "/v1/image2video/dop",
     {
       model: VIDEO_MODEL,
       prompt: motionPrompt,
