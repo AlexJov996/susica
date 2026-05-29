@@ -42,5 +42,9 @@ function render(b: Block) {
           <div className="font-sans text-sm uppercase tracking-wider text-bark/60 mt-1">{b.label}</div>
         </div>
       );
+    default: {
+      const _exhaustive: never = b;
+      return _exhaustive;
+    }
   }
 }

@@ -2,6 +2,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { useReducedMotion } from "./useReducedMotion";
 
 interface Props {
   kicker: string;
@@ -19,29 +20,27 @@ export function SectionHero({
   kicker, title, summary, ready, mp4, webm, poster, alt,
 }: Props) {
   const textRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const el = textRef.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reduce) return;
     const items = el.querySelectorAll("[data-hero-item]");
-    gsap.fromTo(
+    const tween = gsap.fromTo(
       items,
       { y: 24, opacity: 0 },
       { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: "power3.out", delay: 0.2 },
     );
-  }, []);
-
-  const reduce =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    return () => { tween.kill(); };
+  }, [reduce]);
 
   return (
     <section className="relative h-[70vh] min-h-[460px] w-full overflow-hidden bg-bark">
       {ready && !reduce ? (
         <video
           className="absolute inset-0 h-full w-full object-cover"
-          autoPlay muted loop playsInline poster={poster} aria-label={alt}
+          autoPlay muted loop playsInline poster={poster} aria-hidden="true" tabIndex={-1}
         >
           <source src={webm} type="video/webm" />
           <source src={mp4} type="video/mp4" />
