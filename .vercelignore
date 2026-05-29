@@ -1,6 +1,9 @@
 # Large source PDF (data already extracted into wiki/)
 Susica.pdf
 
+# PDF reprint / section-media working data (multi-GB; not needed at runtime)
+pdf-extract/
+
 # Local data and IDE
 prisma/dev.db
 prisma/dev.db-journal
