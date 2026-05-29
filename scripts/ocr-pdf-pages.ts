@@ -70,7 +70,7 @@ interface GenerateResponse {
 async function ocrHalfPage(pngPath: string, label: string): Promise<string | null> {
   const buf = readFileSync(pngPath);
   const meta = await sharp(buf).metadata();
-  let inputBuf = buf;
+  let inputBuf: Buffer = buf;
   // Gemini accepts large PNGs but to be safe and fast, resize if width > 1800
   if ((meta.width ?? 0) > 1800) {
     inputBuf = await sharp(buf).resize({ width: 1800 }).png().toBuffer();

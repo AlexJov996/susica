@@ -13,13 +13,16 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "gen:images": "tsx scripts/generate-images.ts"
+    "gen:images": "tsx scripts/generate-images.ts",
+    "gen:section-media": "tsx scripts/generate-section-media.ts",
+    "check:sections": "tsx scripts/check-sections.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.2",
+    "@higgsfield/client": "^0.2.1",
     "@prisma/client": "^6.16.2",
     "@react-three/drei": "^10.6.1",
     "@react-three/fiber": "^9.3.0",

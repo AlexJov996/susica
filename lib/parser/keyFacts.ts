@@ -27,19 +27,19 @@ export const KEY_FACTS: KeyFactSeed[] = [
     orderIndex: 3,
   },
   {
-    fact: "375 становника у послератном попису",
+    fact: "575 становника у првом послератном попису",
     year: 1948,
     category: "demographics",
     orderIndex: 4,
   },
   {
-    fact: "Врхунац — 788 становника",
-    year: 1981,
+    fact: "Врхунац — 757 становника",
+    year: 1961,
     category: "demographics",
     orderIndex: 5,
   },
   {
-    fact: "Драматичан пад на ~414 становника (-47%) услед исељавања Срба",
+    fact: "Пад на 614 становника услед исељавања Срба",
     year: 1991,
     category: "demographics",
     orderIndex: 6,

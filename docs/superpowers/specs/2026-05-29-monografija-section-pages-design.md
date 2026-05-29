@@ -46,7 +46,7 @@ all pages are `/monografija/<slug>` for simplicity.
 | 3 | ↳ Школа „Свети Сава" | `skola` | selo-susica | 2.5 school building, 1998 opening, educated villagers |
 | 4 | ↳ Народни и верски обичаји | `obicaji` | selo-susica | 2.10 слава, Божић, Прочка, Ђурђевдан |
 | 5 | ↳ Културни и политички живот | `kulturni-zivot` | selo-susica | 2.7–2.9 culture/sport/politics 1918–1941 |
-| 6 | ↳ Исељавање и демографија | `demografija` | selo-susica | 2.3 migrations + the 788→414 decline |
+| 6 | ↳ Исељавање и демографија | `demografija` | selo-susica | 2.3 migrations + the 757→614 decline |
 | 7 | Део 3 — Рат 1941–1945 | `rat` | — | 3.1–3.2 self-defense, parties, occupation |
 | 8 | ↳ Погинули Сушичани | `poginuli` | rat | 3.3 the fallen — memorial roll |
 | 9 | Део 4 — Послератни период | `posleratni-period` | — | 4.2–4.3 life 1953–1998, the zadruga |

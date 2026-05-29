@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { href: "/", label: "Почетна" },
   { href: "/o-selu", label: "О селу" },
   { href: "/istorija", label: "Историја" },
+  { href: "/monografija", label: "Монографија" },
   { href: "/porodice", label: "Породице" },
 ];
 
