@@ -43,6 +43,12 @@ export default async function HomePage() {
             >
               Историја
             </Link>
+            <Link
+              href="/monografija"
+              className="px-8 py-3 border border-bark text-bark font-sans text-sm uppercase tracking-wider hover:bg-bark/5 transition-colors"
+            >
+              Монографија
+            </Link>
           </div>
         </div>
 
@@ -109,7 +115,7 @@ export default async function HomePage() {
 
       {/* CTA */}
       <section className="py-20 md:py-32">
-        <div className="container-wide grid md:grid-cols-2 gap-12">
+        <div className="container-wide grid md:grid-cols-3 gap-12">
           <Link
             href="/porodice"
             className="group block p-10 border border-bark/15 hover:border-bark/40 hover:bg-sepia/20 transition-all"
@@ -142,6 +148,25 @@ export default async function HomePage() {
             <p className="font-serif text-bark/70 leading-relaxed">
               Од Деспотовине, преко Велике сеобе и оба светска рата, до тихог
               исељавања последњих деценија — путовање кроз време Сушице.
+            </p>
+            <span className="inline-block mt-6 font-sans text-sm uppercase tracking-wider text-bark group-hover:translate-x-1 transition-transform">
+              Истражи →
+            </span>
+          </Link>
+
+          <Link
+            href="/monografija"
+            className="group block p-10 border border-bark/15 hover:border-bark/40 hover:bg-sepia/20 transition-all"
+          >
+            <p className="font-sans text-xs uppercase tracking-[0.3em] text-bark/50 mb-4">
+              Монографија
+            </p>
+            <h3 className="font-serif text-3xl md:text-4xl mb-4 group-hover:text-bark-light transition-colors">
+              Крста Г. Крстић
+            </h3>
+            <p className="font-serif text-bark/70 leading-relaxed">
+              Изворна монографија из 1998. године — поглавља о историји,
+              географији, становништву и обичајима Сушице.
             </p>
             <span className="inline-block mt-6 font-sans text-sm uppercase tracking-wider text-bark group-hover:translate-x-1 transition-transform">
               Истражи →
