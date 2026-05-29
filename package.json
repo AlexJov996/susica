@@ -13,7 +13,8 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "gen:images": "tsx scripts/generate-images.ts"
+    "gen:images": "tsx scripts/generate-images.ts",
+    "check:sections": "tsx scripts/check-sections.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

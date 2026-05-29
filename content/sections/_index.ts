@@ -1,7 +1,7 @@
 // content/sections/_index.ts
-import type { Block } from "./types";
+import type { Block, HeroMedia } from "./types";
 
-export const indexHero = {
+export const indexHero: HeroMedia = {
   alt: "Поглед на село Сушицу у долини код Грачанице",
   imagePrompt: "TODO-phase2",
   motionPrompt: "TODO-phase2",
