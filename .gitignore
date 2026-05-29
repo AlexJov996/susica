@@ -44,6 +44,16 @@ prisma/*.db-journal
 # Source PDF (too large for GitHub, derived data is in wiki/)
 Susica.pdf
 
+# PDF reprint pipeline working data (multi-GB: source PDF, rasters, OCR text, figures)
+# The scripts that produce it are committed; the output is not.
+pdf-extract/
+
+# Claude Code runtime state (per-session lock, not source)
+.claude/scheduled_tasks.lock
+
+# Obsidian local UI state (per-machine, not content)
+.obsidian/workspace.json
+
 # Generated images cache (commit final assets, ignore work-in-progress)
 public/generated/.tmp/
 
