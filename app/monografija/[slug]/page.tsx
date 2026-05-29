@@ -33,7 +33,7 @@ export default async function SectionPageRoute(
 ) {
   const { slug } = await params;
   const s = sectionBySlug.get(slug);
-  if (!s) notFound();
+  if (!s) return notFound();
 
   const paths = heroPaths(slug);
   const kids = childrenOf(slug);

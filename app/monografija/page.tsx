@@ -15,7 +15,7 @@ export default function MonografijaIndex() {
   const ready = isMediaReady("_index");
   const paths = heroPaths("_index");
   return (
-    <div>
+    <article>
       <SectionHero
         kicker="Монографија"
         title="Сушица код Грачанице"
@@ -29,6 +29,6 @@ export default function MonografijaIndex() {
           <SectionTOC />
         </div>
       </div>
-    </div>
+    </article>
   );
 }
