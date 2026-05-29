@@ -15,6 +15,20 @@
 
 ---
 
+## 2026-05-29 — `/monografija` — кинематске секције са анимираним видео-уводима
+**Шта:** Нова секција `/monografija` представља монографију део по део — 12 страна (5 делова књиге + дубинске стране Дела 2 + Прилози), свака са пригушеним видео-уводом у петљи. Садржај пишу пер-секцијски агенти из OCR-а (`pdf-extract/text/`), на ћирилици. Hero медиј: Nano Banana (Gemini 2.5 Flash Image, 16:9) слика → Higgsfield `image2video/dop` петља, ffmpeg → muted h264 mp4 + vp9 webm + webp постер. Статички TypeScript модули (`content/sections/`) + динамичка рута, без измена базе. `media-manifest.json` прати присуство медија; стране се приказују и без медија (градиент/постер).
+**Зашто:** Богато, на лицу места читљиво представљање књиге са визуелним идентитетом, уместо суве листе.
+**Фајлови:** `content/sections/*`, `components/sections/*` (SectionHero, SectionBlocks, SectionTOC, Reveal, useReducedMotion), `app/monografija/*`, `scripts/{section-ranges,check-sections,generate-section-media}.ts`, `components/ui/SiteHeader.tsx`, `app/page.tsx`.
+**Verification:** `tsc --noEmit` чист, `check:sections` ✓, `pnpm build`, Playwright прелаз (видео hero игра/петља/muted, reveal анимације, 0 console грешака, 404 за непознат slug).
+**Open:** Наративни/нарацијски видео варијанта одложена. Бесшавна петља се по потреби решава ping-pong-ом. Живе DB-стране (key facts/istorija) траже re-seed да одразе исправљене демографске бројеве.
+
+## 2026-05-29 — Исправка демографских бројева (свуда)
+**Шта:** Тачни бројеви из Табеле 14 (стр. 126), верификовано против растера: 575/1948, 643/1953, 757/1961 (врхунац), 718/1971, 746/1981, 614/1991. Исправљене Табеле 13–18 у вики страни, key facts, hot/log кеш. Ранији бројеви 375→788→414 (и „-47%", „95 исељеника", Грачаница 19) били су погрешни — лош ранији vision OCR.
+**Зашто:** Бројеви становништва морају бити тачни; нова `/monografija` страна и постојеће стране сада су усаглашене.
+**Фајлови:** `lib/parser/keyFacts.ts`, `wiki/concepts/Demografija Sušice.md`, `wiki/concepts/Posleratna Sušica.md`, `wiki/hot.md`, `wiki/log.md`.
+**Verification:** grep потврђује да нема преосталих погрешних бројева ван OCR извора; `tsc` чист.
+**Open:** `pnpm db:seed` потребан да би се исправке прикaзале на живим DB-странама.
+
 ## 2026-05-12 — Per-family Opus 4.7 ekстракција са precision boundaries
 **Шта:** Корисник је ручно дефинисао 35 опсега у PDF-у — свака опсег = једна породица (тree diagram + проза). Implementiran је pipeline: pdf→PNG→split halves (с ротацијом инвертовaних страница 78/79/94/95/97)→Opus 4.7 vision call per opseg→tool_use schema for tree+narrative. DB сада има 36 породица, 1299 особа, 1257 са parent линком, 18 породица са >30 чланова. Мicić стабло има 164 особе кроз 10 генерација. 19 жртви рата откривено.
 **Зашто:** Претходне vision pass-eve су биле слабе јер су модели читали целе странице наративно и игнорисали визуелне дијаграме. Корисникова precizна сегментација (свака група половина страна = једна породица) даје моделу тачан опсег за extraction, и instrukcija „извуци из ВИЗУЕЛНОГ ДИЈАГРAMA" сада ради.
