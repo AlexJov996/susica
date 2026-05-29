@@ -1,1 +1,16 @@
-{ "ready": [] }
+{
+  "ready": [
+    "_index",
+    "demografija",
+    "kulturni-zivot",
+    "obicaji",
+    "opste-odlike",
+    "poginuli",
+    "posleratni-period",
+    "prilozi",
+    "rat",
+    "selo-susica",
+    "skola",
+    "stanovnici"
+  ]
+}
