@@ -42,7 +42,7 @@ pnpm exec vercel deploy --prod --yes   # ship a production deploy
 pnpm exec vercel env pull .env --yes   # refresh local env from Vercel
 ```
 
-There is no test suite. Verify changes via type-check + a manual browser pass (Three.js cannot be assertion-tested without a real GPU context).
+`pnpm test` runs Vitest (`tests/**`). Three.js and scroll scenes still need a browser pass: `node .agents/skills/design-taste-frontend/scripts/{inspect,scenes}.mjs <url>` with the dev server started with `SITE_ACCESS_DISABLED=1`.
 
 ## Architecture
 
@@ -83,18 +83,24 @@ The centerpiece is `components/three/FamilyTree3D.tsx` plus `scene/` and `hooks/
 
 ### Routing
 
+Two route groups share one root layout (`app/layout.tsx`, fonts only):
+
 ```
-app/
-  layout.tsx             — fonts (Cormorant Garamond + Inter via next/font, Cyrillic subsets), shell
-  page.tsx               — homepage (hero scene + key facts + CTAs)
-  o-selu/page.tsx        — geo + author bio
-  istorija/page.tsx      — timeline of 4 eras
-  istorija/[slug]/page.tsx
-  porodice/page.tsx      — grid grouped by clan
-  porodice/[slug]/page.tsx — renders <FamilyTreeView> (client wrapper around FamilyTree3D)
+app/(novi)/              — the new site (redesign/v2), Film theme, Nav/Footer/Grain/QuietLayer/Smooth
+  page.tsx               — home: WindowGrow scene, WhatIs, Odometer over onHome points, Census, FromBooks
+  letopis/page.tsx       — all timeline points grouped by century
+  letopis/[slug]/page.tsx — one point (Article template)
+app/(staro)/             — the old site, unchanged until the switch-over (spec §5): istorija, o-selu, porodice, monografija, pristup, stara
 ```
 
-Server Components do all DB reads. Three.js entry points use `next/dynamic` with `ssr: false` via a thin `"use client"` wrapper component (Next 15 forbids `ssr: false` directly in a Server Component).
+`lib/content/routes.ts` `ENABLED_ROUTES` lists the new routes that exist; nav, footer, home sections and the link registry only point at those. Enable a route there when its pages ship.
+
+### Content and links (new site)
+
+- Narrative content is Markdown in `wiki/<collection>/` (frontmatter contract in `lib/content/types.ts`; `sources` is required). People come from Postgres via `lib/data/people.ts` with slugs computed at read time.
+- `lib/links/site.ts` `getSite()` builds the registry, renders pages (wikilinks `[[letopis:slug|label]]`, `[[kuca/slug|Име]]`, `[[!plain]]`, photo embeds `![[jevtic/1-08.webp]]`), auto-links full names, years and places, and computes backlinks.
+- `pnpm check:links` (also part of `build` and `vercel-build`) fails on dead wikilinks, pages without outgoing links, missing photos and hand-written hrefs in components that lead nowhere.
+- Photos: `pnpm extract:books` pulls them from `knjige/*.docx` into `public/photos/jevtic/`; captions live in `wiki/photos.md` and survive re-runs.
 
 ### AI image pipeline
 
