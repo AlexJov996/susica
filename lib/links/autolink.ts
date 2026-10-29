@@ -21,7 +21,8 @@ export interface AutolinkResult {
   ambiguous: { text: string; candidates: string[] }[];
 }
 
-const WIKILINK = /\[\[(!?)([^\]|]+?)(?:\|([^\]]+))?\]\]/g;
+// `![[photo]]` is a photo embed (lib/content/embeds.ts), not a link
+const WIKILINK = /(?<!!)\[\[(!?)([^\]|]+?)(?:\|([^\]]+))?\]\]/g;
 const PERSON_KEY = /^[a-z0-9-]+\/[a-z0-9-]+$/;
 
 export function resolveTarget(target: string, registry: Registry): Entity | undefined {

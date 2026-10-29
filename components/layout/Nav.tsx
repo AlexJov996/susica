@@ -12,7 +12,7 @@ export const NAV_ITEMS = [
 export function Nav() {
   const items = NAV_ITEMS.filter((i) => isEnabled(i.href));
   return (
-    <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-6 px-[var(--margin)] py-4">
+    <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-6 bg-film-bg px-[var(--margin)] py-4">
       <Link href="/" className="font-display text-2xl font-semibold tracking-tight no-underline">
         Сушица
       </Link>

@@ -77,6 +77,7 @@
 }
 
 /* ---------- New site: "Film" theme (app/(novi)) ---------- */
+body:has([data-theme="film"]) { background: #0c0a08; }
 @layer base {
   [data-theme="film"] {
     --bg: #0c0a08;
@@ -119,8 +120,13 @@
   .prose-film h3 { font-size: 1.375rem; margin: 1.8em 0 0.5em; }
   .prose-film a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 0.18em; text-decoration-thickness: 0.07em; transition: color 180ms ease, text-decoration-color 180ms ease; }
   .prose-film a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-  .prose-film blockquote { margin: 1.6em 0; padding-left: 1.2em; border-left: 3px solid var(--accent); font-family: var(--font-display), Georgia, serif; font-size: 1.25em; line-height: 1.4; }
-  .prose-film blockquote cite, .prose-film blockquote p:last-child em { display: block; margin-top: 0.6em; font-family: var(--font-text), sans-serif; font-size: 0.75em; font-style: normal; color: var(--muted); }
+  .prose-film blockquote { margin: 1.6em 0; padding-left: 1.1em; border-left: 3px solid var(--accent); font-family: var(--font-display), Georgia, serif; font-size: 1.05em; line-height: 1.45; }
+  @media (min-width: 48em) { .prose-film blockquote { font-size: 1.2em; } }
+  .prose-film figure.embed { margin: 2.2em 0; }
+  .prose-film figure.embed img { width: 100%; height: auto; background: var(--surface); filter: sepia(.25) saturate(.85) contrast(1.04); }
+  .prose-film figure.embed figcaption { margin-top: 0.7em; font-size: 0.875rem; color: var(--muted); }
+  .prose-film figure.embed figcaption span { color: color-mix(in srgb, var(--ink) 85%, transparent); }
+  .prose-film blockquote cite { display: block; margin-top: 0.6em; font-family: var(--font-text), sans-serif; font-size: 0.75em; font-style: normal; color: var(--muted); }
   .prose-film ul, .prose-film ol { margin: 1em 0; padding-left: 1.3em; }
   .prose-film ul { list-style: disc; } .prose-film ol { list-style: decimal; }
   .prose-film li + li { margin-top: 0.35em; }

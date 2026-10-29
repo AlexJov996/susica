@@ -5,7 +5,7 @@ import { input, tacka } from "./fixtures";
 const pages = [
   tacka("1321-povelja", "Грачаничка повеља", "1315–1321", 1, { bodyMd: "Пре дефтера из 1455. године.", related: ["atar:dojan-bunar"] }),
   tacka("1455-defter", "Турски дефтер", 1455, 3, { bodyMd: "Домаћин [[krstic/jordan]] и Дојан бунар." }),
-  tacka("1690-seoba", "Велика сеоба", "1690–1737", 5, { bodyMd: "После 1455. године." }),
+  tacka("1690-seoba", "Велика сеоба", "1690–1737", 5, { bodyMd: "После 1455. године.", hero: "jevtic/1-14.webp" }),
   input.pages.find((p) => p.collection === "atar")!,
 ];
 const site = assembleSite({ families: input.families, people: input.people }, pages);
@@ -28,7 +28,7 @@ test("related adds vidi-i to kudaDalje", () => {
 test("kudaDalje returns at most 3 and prefers next in collection", () => {
   const out = kudaDalje(site.pages.get("letopis:1455-defter")!, site);
   expect(out.length).toBeLessThanOrEqual(3);
-  expect(out[0]).toEqual({ href: "/letopis/1690-seoba", title: "Велика сеоба", why: "sledeca" });
+  expect(out[0]).toEqual({ href: "/letopis/1690-seoba", title: "Велика сеоба", why: "sledeca", hero: "jevtic/1-14.webp" });
   expect(out.some((o) => o.why === "iz-teksta")).toBe(true);
 });
 

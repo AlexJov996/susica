@@ -6,8 +6,10 @@ export default function NewSiteLayout({ children }: { children: React.ReactNode 
   return (
     <div data-theme="film">
       <Nav />
-      <main>{children}</main>
-      <Footer />
+      <main className="relative z-[1]">{children}</main>
+      <div className="relative z-[1]">
+        <Footer />
+      </div>
       <Grain />
     </div>
   );

@@ -29,3 +29,22 @@ export async function loadPhotos(path: string = REGISTRY): Promise<Map<string, P
   }
   return out;
 }
+
+export interface PhotoInfo extends PhotoMeta {
+  src: string;
+  width: number;
+  height: number;
+}
+
+/** A published photo with its size, or null when the file is missing or marked skip. Server only. */
+export async function getPhoto(file: string | undefined): Promise<PhotoInfo | null> {
+  if (!file) return null;
+  const { existsSync } = await import("node:fs");
+  const path = join(process.cwd(), "public", "photos", file);
+  if (!existsSync(path)) return null;
+  const meta = (await loadPhotos()).get(file) ?? { file, caption: "", source: "", author: "", skip: false };
+  if (meta.skip) return null;
+  const sharp = (await import("sharp")).default;
+  const { width = 1600, height = 1067 } = await sharp(path).metadata();
+  return { ...meta, src: `/photos/${file}`, width, height };
+}

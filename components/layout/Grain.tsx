@@ -8,7 +8,7 @@ export function Grain() {
     <>
       <div aria-hidden="true" className="film-grain" style={{ backgroundImage: NOISE }} />
       <style>{`
-        .film-grain { position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .06; animation: film-grain .9s steps(6) infinite; }
+        .film-grain { position: fixed; inset: -50%; z-index: 0; pointer-events: none; opacity: .06; animation: film-grain .9s steps(6) infinite; }
         @keyframes film-grain { 0% { transform: translate(0,0) } 33% { transform: translate(-4%,3%) } 66% { transform: translate(3%,-5%) } 100% { transform: translate(-2%,2%) } }
         @media (prefers-reduced-motion: reduce) { .film-grain { animation: none; } }
       `}</style>

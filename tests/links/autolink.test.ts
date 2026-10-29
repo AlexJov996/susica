@@ -75,3 +75,9 @@ test("cyrillic quotes and × survive", () => {
   expect(r.html.replace(/<a [^>]+>|<\/a>/g, "")).toBe(html);
   expect(r.html).toContain('<a href="/atar/dojan-bunar">Дојан бунар</a>');
 });
+
+test("photo embeds are not treated as wikilinks", () => {
+  const r = translateWikilinks("Текст\n\n![[jevtic/4-31.webp]]\n\nдаље", registry);
+  expect(r.unresolved).toEqual([]);
+  expect(r.md).toContain("![[jevtic/4-31.webp]]");
+});

@@ -35,3 +35,13 @@ test("ambiguous name is a warning", () => {
   expect(r.warnings).toContainEqual(expect.stringContaining("Јован"));
   expect(r.errors).toEqual([]);
 });
+
+test("embedded photo that does not exist is an error", () => {
+  const r = check([tacka("1455-defter", "Дефтер", 1455, 1, { bodyMd: "Јордан Крстић.\n\n![[jevtic/7-77.webp]]" })]);
+  expect(r.errors).toContainEqual(expect.stringContaining("jevtic/7-77.webp"));
+});
+
+test("embedded photo that exists is fine", () => {
+  const r = check([tacka("1455-defter", "Дефтер", 1455, 1, { bodyMd: "Јордан Крстић.\n\n![[jevtic/1-01.webp]]" })]);
+  expect(r.errors).toEqual([]);
+});

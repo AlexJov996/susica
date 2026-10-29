@@ -50,13 +50,15 @@ export function neighbours(page: RenderedPage, site: Site): { prev?: RenderedPag
   return { prev: list[i - 1], next: list[i + 1] };
 }
 
-export type KudaDaljeItem = { href: string; title: string; why: "prethodna" | "sledeca" | "iz-teksta" | "vidi-i" };
+export type KudaDaljeItem = { href: string; title: string; why: "prethodna" | "sledeca" | "iz-teksta" | "vidi-i"; hero?: string };
 
 /** Up to three ways on from a page (spec §6.4): the next (or previous) page, one thing named in the text, one related page. */
 export function kudaDalje(page: RenderedPage, site: Site): KudaDaljeItem[] {
   const out: KudaDaljeItem[] = [];
+  const heroByHref = new Map([...site.pages.values()].filter((p) => p.hero).map((p) => [`/${p.collection}/${p.slug}`, p.hero!]));
   const add = (item: KudaDaljeItem) => {
-    if (out.length < 3 && !out.some((o) => o.href === item.href)) out.push(item);
+    const hero = heroByHref.get(item.href);
+    if (out.length < 3 && !out.some((o) => o.href === item.href)) out.push(hero ? { ...item, hero } : item);
   };
   const { prev, next } = neighbours(page, site);
   if (next) add({ href: `/${next.collection}/${next.slug}`, title: next.title, why: "sledeca" });
