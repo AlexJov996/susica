@@ -9,16 +9,25 @@ test("enabling a route makes its collection linkable", () => {
   expect(linkableCollections(["/", "/letopis", "/atar"])).toEqual(["letopis", "atar"]);
 });
 
-test("Лозе, Атар and Црква are live; only Атар and Црква add wiki collections", async () => {
+test("Живот, Људи and Спомен are live and their collections linkable", async () => {
   const { isEnabled } = await import("@/lib/content/routes");
-  for (const r of ["/loze", "/atar", "/crkva"]) expect(isEnabled(r)).toBe(true);
-  expect(linkableCollections()).toEqual(["letopis", "atar", "crkva"]);
+  for (const r of ["/loze", "/atar", "/crkva", "/zivot", "/ljudi", "/spomen"]) expect(isEnabled(r)).toBe(true);
+  expect(linkableCollections()).toEqual(["letopis", "atar", "crkva", "zivot", "ljudi", "spomen"]);
 });
 
-test("the navigation reads Летопис · Лозе · Атар · Црква", async () => {
+test("the footer adds Људи and Спомен, and nothing that is not built yet", async () => {
+  const { renderToString } = await import("react-dom/server");
+  const { Footer } = await import("@/components/layout/Footer");
+  const html = renderToString(Footer());
+  expect(html).toMatch(/href="\/ljudi"/);
+  expect(html).toMatch(/href="\/spomen"/);
+  for (const r of ["brojevi", "dokumenti", "galerija", "recnik", "o-knjigama"]) expect(html).not.toContain(`href="/${r}"`);
+});
+
+test("the navigation reads Летопис · Лозе · Атар · Црква · Живот", async () => {
   const { renderToString } = await import("react-dom/server");
   const { Nav } = await import("@/components/layout/Nav");
   const html = renderToString(Nav());
   const labels = [...html.matchAll(/<a [^>]*href="\/(letopis|loze|atar|crkva|zivot)"[^>]*>([^<]+)</g)].map((m) => m[2]);
-  expect(labels).toEqual(["Летопис", "Лозе", "Атар", "Црква"]);
+  expect(labels).toEqual(["Летопис", "Лозе", "Атар", "Црква", "Живот"]);
 });
