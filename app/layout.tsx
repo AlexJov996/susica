@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_IMAGE, SITE_URL } from "@/lib/content/meta";
 import { Cormorant_Garamond, Inter, Onest, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ const text = Onest({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Сушица — седам векова једног села",
     template: "%s · Сушица",
@@ -43,7 +45,9 @@ export const metadata: Metadata = {
     description: "Летопис, лозе и атар села Сушица код Грачанице.",
     locale: "sr_RS",
     type: "website",
+    images: [SITE_IMAGE],
   },
+  twitter: { card: "summary_large_image", images: [SITE_IMAGE] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

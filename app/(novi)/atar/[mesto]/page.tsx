@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/content/meta";
 import { notFound } from "next/navigation";
 import { AtarMap } from "@/components/atar/AtarMap";
 import { kindName } from "@/components/atar/kinds";
@@ -17,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { mesto } = await params;
   const page = (await getSite()).pages.get(`atar:${mesto}`);
-  return page ? { title: `${page.title} · Атар`, description: page.summary } : {};
+  return page ? pageMetadata(page, "Атар") : {};
 }
 
 export default async function MestoPage({ params }: Props) {

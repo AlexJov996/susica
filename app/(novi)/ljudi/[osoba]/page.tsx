@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/content/meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/page/Article";
@@ -16,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { osoba } = await params;
   const page = (await getSite()).pages.get(`ljudi:${osoba}`);
-  return page ? { title: `${page.title} · Људи`, description: page.summary } : {};
+  return page ? pageMetadata(page, "Људи") : {};
 }
 
 export default async function OsobaPage({ params }: Props) {
