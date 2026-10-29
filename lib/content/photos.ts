@@ -1,0 +1,31 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import matter from "gray-matter";
+
+export interface PhotoMeta {
+  file: string;
+  caption: string;
+  source: string;
+  author: string;
+  skip: boolean;
+}
+
+const REGISTRY = join(process.cwd(), "wiki", "photos.md");
+
+/** The photo register (wiki/photos.md): one table row per published photo, keyed by its path under public/photos. */
+export async function loadPhotos(path: string = REGISTRY): Promise<Map<string, PhotoMeta>> {
+  let raw: string;
+  try {
+    raw = await readFile(path, "utf-8");
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return new Map();
+    throw e;
+  }
+  const rows = matter(raw).content.split("\n").filter((l) => l.startsWith("|"));
+  const out = new Map<string, PhotoMeta>();
+  for (const row of rows.slice(2)) {
+    const [file, caption, source, author, skip] = row.split("|").slice(1, -1).map((c) => c.trim());
+    if (file) out.set(file, { file, caption, source, author, skip: /^(да|yes|true)$/i.test(skip ?? "") });
+  }
+  return out;
+}

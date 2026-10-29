@@ -17,7 +17,8 @@
     "gen:section-media": "tsx scripts/generate-section-media.ts",
     "check:sections": "tsx scripts/check-sections.ts",
     "test": "vitest run",
-    "check:links": "tsx scripts/check-links.ts"
+    "check:links": "tsx scripts/check-links.ts",
+    "extract:books": "tsx scripts/extract-books.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
