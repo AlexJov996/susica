@@ -1,0 +1,46 @@
+import type { HousePerson, TreeNode } from "./types";
+
+// A word in capitals only (at least two letters) — the book prints some founders that way.
+const SHOUTED = /^[\p{Lu}]{2,}$/u;
+
+/** Display form of a name: words written entirely in capitals get title case, everything else is kept. */
+export function displayName(s: string): string {
+  return s.replace(/[\p{L}]+/gu, (w) => (SHOUTED.test(w) ? w[0] + w.slice(1).toLocaleLowerCase("sr") : w));
+}
+
+export function yearsLabel(birth: number | null, death: number | null): string | undefined {
+  if (birth == null && death == null) return undefined;
+  return `${birth ?? ""}–${death ?? ""}`;
+}
+
+/** The house description as paragraphs; the wiki source carries some breaks as a literal "\n\n". */
+export function houseParagraphs(description: string | null): string[] {
+  if (!description) return [];
+  return description
+    .replace(/\\n/g, "\n")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+const order = (a: HousePerson, b: HousePerson) => a.siblingOrder - b.siblingOrder || a.name.localeCompare(b.name, "sr");
+
+/** The tree of one house; several founders hang under a house root that is not a person. */
+export function buildHouseTree(house: { surname: string; slug: string }, people: HousePerson[]): TreeNode | null {
+  if (!people.length) return null;
+  const ids = new Set(people.map((p) => p.id));
+  const kids = new Map<string | null, HousePerson[]>();
+  for (const p of people) {
+    const parent = p.parentId && ids.has(p.parentId) ? p.parentId : null;
+    kids.set(parent, [...(kids.get(parent) ?? []), p]);
+  }
+  const node = (p: HousePerson): TreeNode => {
+    const n: TreeNode = { id: p.id, name: displayName(p.name), href: `/loze/${house.slug}/${p.slug}`, children: (kids.get(p.id) ?? []).sort(order).map(node) };
+    const years = yearsLabel(p.birthYear, p.deathYear);
+    if (years) n.years = years;
+    if (p.spouseName) n.spouse = displayName(p.spouseName);
+    return n;
+  };
+  const roots = (kids.get(null) ?? []).sort(order).map(node);
+  return roots.length === 1 ? roots[0] : { id: `house:${house.slug}`, name: house.surname, house: true, children: roots };
+}
