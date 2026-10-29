@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // Routes of the old site (spec §5). /monografija points home until О књигама exists.
+  // Routes of the old site (spec §5).
   async redirects() {
     return [
       { source: "/porodice", destination: "/loze", permanent: true },
@@ -13,8 +13,8 @@ const nextConfig: NextConfig = {
       { source: "/istorija", destination: "/letopis", permanent: true },
       { source: "/istorija/:path*", destination: "/letopis", permanent: true },
       { source: "/o-selu", destination: "/atar", permanent: true },
-      { source: "/monografija", destination: "/", permanent: true },
-      { source: "/monografija/:path*", destination: "/", permanent: true },
+      { source: "/monografija", destination: "/o-knjigama", permanent: true },
+      { source: "/monografija/:path*", destination: "/o-knjigama", permanent: true },
       { source: "/stara", destination: "/", permanent: true },
       // houses that were not a tree of the book (scripts/trees-table.ts NOT_A_TREE): Денић-Милана was a
       // split of tree 33; the other two have no single tree, so they lead to the list of houses

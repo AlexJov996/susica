@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/page/Article";
+import { Documents } from "@/components/page/Documents";
 import { Where } from "@/components/page/Where";
 import { loadCollection } from "@/lib/content/load";
-import type { Tacka } from "@/lib/content/types";
+import type { Dokument, Tacka } from "@/lib/content/types";
 import { getSite, kudaDalje, neighbours, placesOf } from "@/lib/links/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,6 +38,12 @@ export default async function TackaPage({ params }: Props) {
       next={ref(next, "Следећа")}
     >
       <Where places={placesOf(t.places, site)} />
+      <Documents
+        items={(t.documents ?? []).flatMap((slug) => {
+          const d = site.pages.get(`dokumenti:${slug}`) as unknown as Dokument | undefined;
+          return d ? [{ href: `/dokumenti/${d.slug}`, title: d.title, year: d.year }] : [];
+        })}
+      />
     </Article>
   );
 }

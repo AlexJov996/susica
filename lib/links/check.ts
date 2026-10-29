@@ -76,3 +76,8 @@ export function checkCrkvaIntro(intro: CrkvaIntro, site: Site, { photosDir }: { 
   for (const file of [intro.hero, ...intro.tokens.map((t) => t.photo)]) if (file && !existsSync(join(photosDir, file))) errors.push(`wiki/crkva/_crkva.md: photo ${file} not found in ${photosDir}`);
   return errors;
 }
+
+/** A file rendered with `renderInSite` (the glossary, the books page): every wikilink must lead somewhere. */
+export function checkStandalone(name: string, r: { unresolved: { text: string }[] }): string[] {
+  return r.unresolved.map((u) => `${name}: [[${u.text}]] does not lead anywhere`);
+}

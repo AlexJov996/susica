@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
-import type { AtarIntro, BasePage, Collection, CrkvaIntro } from "./types";
+import type { AtarIntro, BasePage, Collection, CrkvaIntro, OKnjigama, Recnik } from "./types";
 
 const WIKI_ROOT = join(process.cwd(), "wiki");
 
@@ -14,7 +14,7 @@ export function renderMarkdown(md: string): string {
 
 export function hrefFor(collection: Collection, slug: string): string {
   // a memorial group is a section of /spomen, not a page
-  if (collection === "spomen") return `/spomen#${slug}`;
+  if (collection === "spomen" || collection === "brojevi") return `/${collection}#${slug}`;
   return `/${collection}/${slug}`;
 }
 
@@ -35,7 +35,7 @@ async function readPage<T extends BasePage>(collection: Collection, file: string
 const KINDS = ["voda", "brdo", "potez", "objekat"];
 const PERSON_REF = /^[a-z0-9-]+\/[a-z0-9-]+$/;
 // collections read in a fixed order: two pages may not claim the same place in it
-const ORDERED: Collection[] = ["crkva", "zivot", "ljudi", "spomen"];
+const ORDERED: Collection[] = ["crkva", "zivot", "ljudi", "spomen", "brojevi", "dokumenti"];
 
 /** Per-type rules beyond the common fields: a place must sit on the sketch, an act must be one of six. */
 function validate(file: string, data: Record<string, unknown>) {
@@ -49,7 +49,26 @@ function validate(file: string, data: Record<string, unknown>) {
     if (typeof data.approx !== "boolean") fail("approx (true/false) is missing");
   }
   if (data.autolink !== undefined && typeof data.autolink !== "boolean") fail(`autolink must be true or false, not ${JSON.stringify(data.autolink)}`);
-  if (["tema", "licnost", "spomen"].includes(data.type as string) && typeof data.order !== "number") fail("order (a number) is missing");
+  if (["tema", "licnost", "spomen", "tabela", "dokument"].includes(data.type as string) && typeof data.order !== "number") fail("order (a number) is missing");
+  if (data.type === "tabela") {
+    const cols = data.columns as { key: string; num?: boolean }[] | undefined;
+    if (!Array.isArray(cols) || cols.length === 0) fail("columns must list at least one column");
+    const keys = new Set(cols!.map((c) => c.key));
+    const rows = data.rows as Record<string, unknown>[] | undefined;
+    if (!Array.isArray(rows) || rows.length === 0) fail("rows must list at least one row");
+    for (const row of [...rows!, ...(data.total ? [data.total as Record<string, unknown>] : [])]) {
+      for (const k of Object.keys(row)) if (!keys.has(k)) fail(`row key "${k}" is not a column (${[...keys].join(", ")})`);
+    }
+    const chart = data.chart as { x: string; y: string[] } | undefined;
+    if (chart) {
+      for (const k of [chart.x, ...(chart.y ?? [])]) if (!keys.has(k)) fail(`chart column "${k}" is not a column`);
+      for (const k of chart.y ?? []) if (!cols!.find((c) => c.key === k)?.num) fail(`chart column "${k}" must be a number column (num: true)`);
+    }
+  }
+  if (data.type === "dokument") {
+    if (!data.year) fail("year is missing");
+    if (typeof data.transcript !== "boolean") fail("transcript (true/false) is missing");
+  }
   if (data.type === "licnost") {
     if (!data.role) fail("role is missing");
     if (data.person !== undefined && !PERSON_REF.test(String(data.person))) fail(`person must be kuca/slug, not "${data.person}"`);
@@ -117,4 +136,24 @@ export async function loadAtarIntro(root: string = WIKI_ROOT): Promise<AtarIntro
 export async function loadCrkvaIntro(root: string = WIKI_ROOT): Promise<CrkvaIntro> {
   const { data, bodyHtml } = await readIntro("crkva", root);
   return { summary: data.summary, sources: data.sources, bodyHtml, hero: data.hero, plan: data.plan ?? [], people: data.people ?? [], tokens: data.tokens ?? [] };
+}
+
+async function readRootFile(name: string, root: string) {
+  const file = join(root, name);
+  const { data, content } = matter(await readFile(file, "utf-8"));
+  return { file, data, bodyMd: content.trim() };
+}
+
+/** `wiki/recnik.md`: the words in the book's order. */
+export async function loadRecnik(root: string = WIKI_ROOT): Promise<Recnik> {
+  const { file, data, bodyMd } = await readRootFile("recnik.md", root);
+  const words = (data.words ?? []) as Recnik["words"];
+  for (const w of words) if (!w.word || !w.meaning) throw new Error(`${file}: every word needs a word and a meaning (${JSON.stringify(w)})`);
+  return { summary: data.summary, sources: data.sources ?? [], words, bodyMd };
+}
+
+/** `wiki/o-knjigama.md`: the two books. */
+export async function loadOKnjigama(root: string = WIKI_ROOT): Promise<OKnjigama> {
+  const { data, bodyMd } = await readRootFile("o-knjigama.md", root);
+  return { title: data.title, summary: data.summary, sources: data.sources ?? [], bodyMd };
 }

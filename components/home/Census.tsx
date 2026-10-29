@@ -7,6 +7,11 @@ export interface Popis {
   napomena: string;
 }
 
+/** The census table (`wiki/brojevi/popisi.md`) as the home counter reads it. */
+export function censusRows(t: { rows: Record<string, string | number | null>[] }): Popis[] {
+  return t.rows.map((r) => ({ godina: Number(r.godina), kuce: (r.kuce as number | null) ?? null, zitelji: (r.zitelji as number | null) ?? null, napomena: String(r.napomena ?? "") }));
+}
+
 /** The three census figures that tell the village's last century, linked to the timeline (spec §5). */
 export function Census({ popisi, istaknuto }: { popisi: Popis[]; istaknuto: number[] }) {
   const shown = popisi.filter((p) => istaknuto.includes(p.godina) && p.zitelji);
