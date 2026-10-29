@@ -41,6 +41,9 @@ importers:
       lucide-react:
         specifier: ^0.469.0
         version: 0.469.0(react@19.2.6)
+      marked:
+        specifier: ^18.0.4
+        version: 18.0.4
       next:
         specifier: ^15.5.4
         version: 15.5.18(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -87,9 +90,6 @@ importers:
       eslint-config-next:
         specifier: ^15.5.4
         version: 15.5.18(eslint@9.39.4(jiti@1.21.7))(typescript@5.9.3)
-      marked:
-        specifier: ^18.0.4
-        version: 18.0.4
       postcss:
         specifier: ^8.5.6
         version: 8.5.14
