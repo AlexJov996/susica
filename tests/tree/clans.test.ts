@@ -1,0 +1,29 @@
+import { expect, test } from "vitest";
+import { CLANS, groupHouses } from "@/lib/tree/clans";
+import { house, person } from "./fixtures";
+
+const one = [person({ id: "x", name: "Х" })];
+const houses = [
+  house(one, { slug: "a", surname: "Мицић", clan: "MARKOVCANI", treeNumber: 12 }),
+  house([], { slug: "roma", surname: "Породице Рома", clan: "ROMA" }),
+  house(one, { slug: "b", surname: "Данић", clan: "RAJKOVCANI", treeNumber: 2 }),
+  house(one, { slug: "c", surname: "Крстић", clan: "RAJKOVCANI", treeNumber: 1 }),
+  house(one, { slug: "d", surname: "Велић", clan: "OTHER_SERBIAN", treeNumber: null }),
+  house(one, { slug: "e", surname: "Бранковић", clan: "OTHER_SERBIAN", treeNumber: null }),
+];
+
+test("clans come in the book's order and empty houses are left out", () => {
+  const g = groupHouses(houses);
+  expect(g.map((x) => x.clan.key)).toEqual(["RAJKOVCANI", "MARKOVCANI", "OTHER_SERBIAN"]);
+  expect(g.flatMap((x) => x.houses.map((h) => h.slug))).not.toContain("roma");
+});
+
+test("houses inside a clan go by tree number, then surname", () => {
+  const g = groupHouses(houses);
+  expect(g[0].houses.map((h) => h.slug)).toEqual(["c", "b"]);
+  expect(g[2].houses.map((h) => h.slug)).toEqual(["e", "d"]);
+});
+
+test("every clan has a Cyrillic title", () => {
+  expect(CLANS.map((c) => c.title)).toEqual(["Рајковчани", "Марковчани", "Остале српске куће", "Албанске куће", "Ромске куће"]);
+});

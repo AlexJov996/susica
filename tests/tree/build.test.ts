@@ -52,3 +52,9 @@ test("houseParagraphs splits on blank lines and on the literal \\n\\n of the wik
   expect(houseParagraphs("а\\n\\nб\n\nв")).toEqual(["а", "б", "в"]);
   expect(houseParagraphs(null)).toEqual([]);
 });
+
+test("plural picks the Serbian form for the number", async () => {
+  const { plural } = await import("@/lib/tree/build");
+  const f = (n: number) => plural(n, "особа", "особе", "особа");
+  expect([1, 2, 4, 5, 11, 12, 21, 22, 52, 164].map(f)).toEqual(["особа", "особе", "особе", "особа", "особа", "особа", "особа", "особе", "особе", "особе"]);
+});

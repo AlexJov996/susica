@@ -44,3 +44,12 @@ export function buildHouseTree(house: { surname: string; slug: string }, people:
   const roots = (kids.get(null) ?? []).sort(order).map(node);
   return roots.length === 1 ? roots[0] : { id: `house:${house.slug}`, name: house.surname, house: true, children: roots };
 }
+
+/** Serbian noun form for a count: 1, 21 → one; 2–4, 22–24 → few; everything else, 11–14 included → many. */
+export function plural(n: number, one: string, few: string, many: string): string {
+  const d = n % 10;
+  const h = n % 100;
+  if (d === 1 && h !== 11) return one;
+  if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return few;
+  return many;
+}

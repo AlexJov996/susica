@@ -37,3 +37,8 @@ test("person alias with birth year is unique", () => {
 test("person is reachable by full name with the house surname", () => {
   expect(reg.lookupAlias("Јордан Крстић").map((e) => e.key)).toEqual(["person:krstic/jordan"]);
 });
+
+test("a house whose branch repeats the surname is found once, not twice", () => {
+  const r = buildRegistry({ families: [{ slug: "jevtic-jevtic", surname: "Јевтић", branch: "Јевтић" }], people: [], pages: [] });
+  expect(r.lookupAlias("Јевтић").map((e) => e.key)).toEqual(["family:jevtic-jevtic"]);
+});

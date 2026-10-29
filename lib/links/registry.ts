@@ -89,7 +89,7 @@ export function buildRegistry(input: RegistryInput, { linkPeople = true }: { lin
       key: `family:${f.slug}`,
       title: f.surname,
       href: `/loze/${f.slug}`,
-      aliases: [f.surname, ...(f.branch ? [f.branch] : [])],
+      aliases: [...new Set([f.surname, ...(f.branch ? [f.branch] : [])])],
       linkable: linkPeople,
     });
   }
