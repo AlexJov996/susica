@@ -76,3 +76,11 @@ export function kudaDalje(page: RenderedPage, site: Site): KudaDaljeItem[] {
   }
   return out;
 }
+
+/** The places a page names in its frontmatter that have a page of their own, for „Где“. */
+export function placesOf(slugs: string[] | undefined, site: Site): { slug: string; title: string }[] {
+  return (slugs ?? []).flatMap((slug) => {
+    const p = site.pages.get(`atar:${slug}`);
+    return p ? [{ slug, title: p.title }] : [];
+  });
+}

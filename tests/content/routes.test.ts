@@ -9,8 +9,16 @@ test("enabling a route makes its collection linkable", () => {
   expect(linkableCollections(["/", "/letopis", "/atar"])).toEqual(["letopis", "atar"]);
 });
 
-test("Лозе is live and does not add a wiki collection", async () => {
+test("Лозе, Атар and Црква are live; only Атар and Црква add wiki collections", async () => {
   const { isEnabled } = await import("@/lib/content/routes");
-  expect(isEnabled("/loze")).toBe(true);
-  expect(linkableCollections()).toEqual(["letopis"]);
+  for (const r of ["/loze", "/atar", "/crkva"]) expect(isEnabled(r)).toBe(true);
+  expect(linkableCollections()).toEqual(["letopis", "atar", "crkva"]);
+});
+
+test("the navigation reads Летопис · Лозе · Атар · Црква", async () => {
+  const { renderToString } = await import("react-dom/server");
+  const { Nav } = await import("@/components/layout/Nav");
+  const html = renderToString(Nav());
+  const labels = [...html.matchAll(/<a [^>]*href="\/(letopis|loze|atar|crkva|zivot)"[^>]*>([^<]+)</g)].map((m) => m[2]);
+  expect(labels).toEqual(["Летопис", "Лозе", "Атар", "Црква"]);
 });

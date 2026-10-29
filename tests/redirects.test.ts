@@ -10,7 +10,7 @@ test("old routes go permanently to the new ones", async () => {
     "/porodice/:slug": "/loze/:slug",
     "/istorija": "/letopis",
     "/istorija/:path*": "/letopis",
-    "/o-selu": "/",
+    "/o-selu": "/atar",
     "/monografija": "/",
     "/monografija/:path*": "/",
     "/stara": "/",

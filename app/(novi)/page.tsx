@@ -1,10 +1,14 @@
+import { Atar, homePlaces } from "@/components/home/Atar";
 import { Census, type Popis } from "@/components/home/Census";
+import { Crkva } from "@/components/home/Crkva";
 import { FromBooks } from "@/components/home/FromBooks";
 import { Loze } from "@/components/home/Loze";
 import { WhatIs } from "@/components/home/WhatIs";
 import { Odometer, type OdometerItem } from "@/components/scenes/Odometer";
 import { WindowGrow } from "@/components/scenes/WindowGrow";
-import { loadCollection } from "@/lib/content/load";
+import { mapPlaces } from "@/app/(novi)/atar/places";
+import { loadAtarIntro, loadCollection, loadCrkvaIntro } from "@/lib/content/load";
+import { getSite } from "@/lib/links/site";
 import { getPhoto } from "@/lib/content/photos";
 import type { BasePage, Tacka } from "@/lib/content/types";
 
@@ -16,6 +20,10 @@ export default async function HomePage() {
   );
   const popisi = brojevi.find((b) => b.slug === "popisi");
   const [hero, krstic, jevtic] = await Promise.all([getPhoto("jevtic/1-05.webp"), getPhoto("krstic/korica.webp"), getPhoto("jevtic/1-01.webp")]);
+  const [site, atar, crkva] = await Promise.all([getSite(), loadAtarIntro(), loadCrkvaIntro()]);
+  const places = homePlaces(mapPlaces(site), tacke.map((t) => t.places ?? []));
+  // the church in three pictures: the rebuilt iconostasis, the old oaks, the fresco
+  const crkvaPhotos = (await Promise.all(["jevtic/3-27.webp", "jevtic/3-14.webp", "jevtic/4-10.webp"].map((f) => getPhoto(f)))).filter((p) => !!p);
 
   return (
     <>
@@ -29,6 +37,8 @@ export default async function HomePage() {
       <WhatIs />
       {items.length > 0 && <Odometer items={items} heading="Летопис, година по година" />}
       <Loze />
+      <Atar places={places} summary={atar.summary} />
+      <Crkva photos={crkvaPhotos} summary={crkva.summary} />
       {popisi && <Census popisi={popisi.popisi} istaknuto={popisi.istaknuto} />}
       <FromBooks krstic={krstic} jevtic={jevtic} />
     </>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/page/Article";
+import { Where } from "@/components/page/Where";
 import { loadCollection } from "@/lib/content/load";
 import type { Cin } from "@/lib/content/types";
-import { getSite, kudaDalje, neighbours } from "@/lib/links/site";
+import { getSite, kudaDalje, neighbours, placesOf } from "@/lib/links/site";
 
 type Props = { params: Promise<{ cin: string }> };
 
@@ -34,6 +35,8 @@ export default async function CinPage({ params }: Props) {
       kudaDalje={kudaDalje(page, site)}
       prev={ref(prev, "Претходни чин")}
       next={ref(next, "Следећи чин")}
-    />
+    >
+      <Where places={placesOf(c.places, site)} />
+    </Article>
   );
 }

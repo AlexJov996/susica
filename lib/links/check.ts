@@ -19,6 +19,16 @@ export function checkSite(site: Site, { photosDir }: { photosDir: string }): Che
     for (const file of photoEmbeds(page.bodyMd)) if (!existsSync(join(photosDir, file))) errors.push(`${page.file}: embedded photo ${file} not found in ${photosDir}`);
     for (const a of page.ambiguous) warnings.push(`${page.file}: "${a.text}" is ambiguous (${a.candidates.join(", ")}); use [[kuca/slug]]`);
   }
+  // a page's „Где“ may only name places that have a page (once the land is live)
+  const placesLive = site.registry.entities.some((e) => e.kind === "place");
+  if (placesLive) {
+    for (const page of site.pages.values()) {
+      for (const slug of (page as { places?: string[] }).places ?? []) {
+        if (!site.registry.byKey(`atar:${slug}`)) errors.push(`${page.file}: place "${slug}" has no page in wiki/atar`);
+      }
+    }
+  }
+
   // one name, one place: a variant shared by two places would send readers to the wrong one
   const byAlias = new Map<string, { name: string; keys: Set<string> }>();
   for (const e of site.registry.entities) {
