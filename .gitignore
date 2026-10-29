@@ -61,3 +61,6 @@ public/generated/.tmp/
 Thumbs.db
 .cache/
 data/extracted/
+
+# taste skill working files (inspector screenshots, direction sheets)
+.taste-skill/

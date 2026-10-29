@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="sr-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сушица — Филм</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=erode@400,500,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="../tree/tree.css">
+<style>
+:root {
+  --bg: #0c0a08; --surface: #181512; --ink: #f2ede6; --muted: #aaa39b;
+  --accent: #c9a45a; --accent-ink: #0c0a08;
+  --font-display: 'Erode', Georgia, serif; --font-text: 'Hanken Grotesk', system-ui, sans-serif;
+  --margin: 2rem;
+}
+@media (max-width: 47.99em) { :root { --margin: 1.25rem; } }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.03em; line-height: .95; }
+img.old { filter: sepia(.4) saturate(.75) contrast(1.06) brightness(.94); }
+/* film grain over the whole page: a still raster of noise, stepped so it flickers like a projected print */
+body::after { content: ''; position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 0.9s steps(6) infinite; }
+@keyframes grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-4%, 3%); } 66% { transform: translate(3%, -5%); } 100% { transform: translate(-2%, 2%); } }
+@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem var(--margin); }
+.nav a { text-decoration: none; }
+.nav .word { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+.nav .menu { display: flex; gap: 1.75rem; font-size: 1rem; }
+@media (max-width: 47.99em) { .nav .menu a:not(:last-child) { display: none; } }
+
+/* hero: window grows. Rest: the full photograph with the title and sentence. */
+.hero .scene-stage { position: relative; min-height: 100svh; overflow: hidden; }
+.grow-pic { position: absolute; inset: 0; }
+.grow-pic img { width: 100%; height: 100%; object-fit: cover; }
+.grow-pic::after { content: ''; position: absolute; inset: 0; background: rgba(12, 10, 8, .42); }
+.hero h1 { position: absolute; inset: 0; z-index: 2; pointer-events: none; font-size: clamp(3rem, 7.4vw, 8rem); line-height: .9; }
+.hero h1 span { white-space: nowrap; }
+.hero h1 .split-a { position: absolute; left: var(--margin); top: 18%; }
+.hero h1 .split-b { position: absolute; right: var(--margin); top: 52%; text-align: right; }
+.grow-copy { position: absolute; z-index: 3; left: var(--margin); bottom: 2.5rem; max-width: 34rem; }
+.grow-copy p { font-size: 1.25rem; line-height: 1.4; max-width: 36ch; }
+.grow-copy .button { margin-top: 1.5rem; }
+.grow-copy .cap { margin-top: 1.25rem; font-size: .9375rem; color: var(--muted); }
+@media (max-width: 47.99em) { .hero h1 { font-size: 8.4vw; } .hero h1 .split-a { top: 16%; } .hero h1 .split-b { top: 36%; } }
+
+/* intro */
+.intro { padding: 10rem var(--margin) 8rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+.intro .col { grid-column: 2 / 6; }
+.intro h2 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); margin-bottom: 2rem; }
+.intro .col p { font-size: 1.0625rem; line-height: 1.55; color: var(--muted); }
+.intro .col p:first-of-type { color: var(--ink); font-size: 1.25rem; line-height: 1.4; }
+.intro .col p + p { margin-top: 1em; }
+.intro figure { grid-column: 7 / 13; overflow: hidden; aspect-ratio: 4 / 3; margin-top: 6rem; }
+.intro figure img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 47.99em) { .intro { display: block; padding-top: 6rem; } .intro figure { margin-top: 3rem; } }
+
+/* odometer timeline. Rest: every year listed with its picture. */
+.odo .scene-stage { padding: 6rem var(--margin) 3rem; }
+.odo h2 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
+.odo-grid { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.odo-num { display: none; }
+.odo-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.odo-pic { overflow: hidden; aspect-ratio: 4 / 3; }
+.odo-pic img { width: 100%; height: 100%; object-fit: cover; }
+.odo-notes { display: grid; gap: 1.75rem; }
+.odo-note b { display: block; font-family: var(--font-display); font-size: 2rem; font-weight: 500; letter-spacing: -0.03em; color: var(--accent); }
+.odo-note h3 { font-family: var(--font-text); font-size: 1.375rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; margin-top: .25rem; }
+.odo-note p { margin-top: .5rem; font-size: 1.0625rem; color: var(--muted); max-width: 40ch; }
+.odo-note a { display: inline-block; margin-top: .8rem; color: var(--ink); }
+.odo-bar { display: none; }
+.odo.is-live .scene-stage { height: 100svh; display: grid; grid-template-rows: auto 1fr auto; }
+.odo.is-live .odo-grid { grid-template-columns: 1.1fr 1fr; align-items: center; margin-top: 0; }
+.odo.is-live .odo-num { display: flex; font-family: var(--font-display); font-weight: 500; font-size: clamp(7rem, 19vw, 19rem); line-height: 1; letter-spacing: -0.04em; color: var(--accent); height: 1em; overflow: hidden; align-items: flex-start; font-variant-numeric: lining-nums tabular-nums; }
+.odo-col { display: flex; flex-direction: column; }
+.odo-col span { height: 1em; display: block; }
+.odo.is-live .odo-left { display: flex; flex-direction: column; gap: 2rem; }
+.odo.is-live .odo-notes { display: grid; }
+.odo.is-live .odo-note { grid-area: 1 / 1; }
+.odo.is-live .odo-note:not(:first-child) { opacity: 0; visibility: hidden; }
+.odo.is-live .odo-pics { display: grid; grid-template-columns: 1fr; }
+.odo.is-live .odo-pic { grid-area: 1 / 1; aspect-ratio: 4 / 5; max-height: 72svh; }
+.odo.is-live .odo-pic:not(:first-child) { clip-path: inset(100% 0 0 0); }
+.odo.is-live .odo-bar { display: block; height: 3px; background: var(--surface); margin-top: 1.5rem; }
+.odo.is-live .odo-note b { display: none; }
+.odo-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; }
+@media (max-width: 47.99em) {
+  .odo-grid, .odo.is-live .odo-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .odo.is-live .odo-num { font-size: 28vw; }
+  .odo.is-live .odo-pic { aspect-ratio: 4 / 3; max-height: 34svh; }
+  .odo.is-live .odo-grid { align-content: start; }
+  .odo-note p { font-size: 1rem; }
+}
+
+/* family tree: styles in ../tree/tree.css */
+.grow { background: var(--bg); }
+
+/* contact sheet wall */
+.wall { padding: 9rem var(--margin) 6rem; }
+.wall h2 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); margin-bottom: 2.5rem; }
+.wall .cols { columns: 5; column-gap: 6px; }
+.wall figure { break-inside: avoid; margin-bottom: 6px; overflow: hidden; }
+.wall img { width: 100%; filter: grayscale(1) contrast(1.08) brightness(.9); transition: filter 600ms ease, transform 900ms var(--ease-out); }
+.wall figure:hover img { filter: sepia(.3); transform: scale(1.04); }
+@media (max-width: 47.99em) { .wall .cols { columns: 2; } }
+
+/* stats */
+.stats { padding: 6rem var(--margin) 10rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; }
+.stats h2 { grid-column: 1 / 13; font-size: clamp(2.25rem, 3.4vw, 3.25rem); margin-bottom: 2.5rem; }
+.stat { grid-column: span 3; }
+.stat b { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(4rem, 8vw, 8rem); letter-spacing: -0.04em; line-height: .9; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
+.stat span { display: block; margin-top: .75rem; font-size: 1.0625rem; color: var(--muted); max-width: 22ch; }
+@media (max-width: 47.99em) { .stat { grid-column: span 6; } }
+
+/* footer */
+.foot { background: var(--surface); padding: 3rem var(--margin) 1.25rem; min-height: 90svh; display: grid; grid-template-rows: auto 1fr auto auto; }
+.foot .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; font-size: 1rem; }
+.foot .cols p { color: var(--muted); }
+.foot .cols b { display: block; color: var(--ink); font-weight: 500; }
+.foot .mark { grid-row: 3; font-family: var(--font-display); font-weight: 500; font-size: 23.2vw; line-height: .78; letter-spacing: -0.05em; color: var(--accent); overflow: hidden; padding-top: .06em; margin-left: -.04em; white-space: nowrap; }
+.foot .legal { grid-row: 4; font-size: .8125rem; color: var(--muted); margin-top: 1.25rem; }
+@media (max-width: 47.99em) { .foot { min-height: 0; row-gap: 5rem; } .foot .cols { grid-template-columns: 1fr 1fr; } }
+
+/* what the scenes reveal starts hidden only while a scene runs */
+.scene.is-live .node, .scene.is-live .zoom-copy > *, .scene.is-live .grow-copy > * { opacity: 0; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="word" href="#">Сушица</a>
+  <nav class="menu" aria-label="Главна"><a class="link" href="#letopis">Летопис</a><a class="link" href="#loze">Лозе</a><a class="link" href="#slike">Слике</a></nav>
+</header>
+
+<section class="scene hero" data-scene="window-grow" data-options='{"hold":2}' aria-label="Сушица">
+  <div class="scene-stage">
+    <div class="grow-pic"><img class="old" src="../img/k5.jpg" alt="Сушица пред олују, црвени кровови испод тамног неба" width="1600" height="866"></div>
+    <h1><span class="split-a">Сушица,</span> <span class="split-b">седам векова опстанка</span></h1>
+    <div class="grow-copy">
+      <p>Српско село код Грачанице, први пут записано у повељи краља Милутина 1321. Ово је његов летопис.</p>
+      <a class="button" href="#letopis">Пусти летопис</a>
+    </div>
+  </div>
+</section>
+
+<section class="intro" data-in>
+  <div class="col">
+    <h2 data-in-item>Шта је у архиви</h2>
+    <p data-in-item>Сушица лежи на ободу Косовског поља, испод Велетина. Име је вероватно добила по води које никад није било довољно.</p>
+    <p data-in-item>Овде су сабрани текстови Крсте Г. Крстића (1998) и Ђорђа и Небојше Јевтића (2020), фотографије села и стабла сушичких кућа.</p>
+  </div>
+  <figure data-in-item><img class="old" data-drift src="../img/k3.jpg" alt="Долина испод Сушице" width="1200" height="900" loading="lazy"></figure>
+</section>
+
+<section class="scene odo" id="letopis" data-scene="odometer" data-options='{"hold":5}' aria-label="Летопис">
+  <div class="scene-stage">
+    <h2>Летопис, година по година</h2>
+    <div class="odo-grid">
+      <div class="odo-left">
+        <div class="odo-num" aria-hidden="true">
+          <span class="odo-col"><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>2</span></span>
+          <span class="odo-col"><span>3</span><span>4</span><span>6</span><span>7</span><span>8</span><span>9</span><span>9</span><span>9</span><span>9</span><span>0</span></span>
+          <span class="odo-col"><span>2</span><span>5</span><span>9</span><span>3</span><span>7</span><span>1</span><span>4</span><span>6</span><span>9</span><span>2</span></span>
+          <span class="odo-col"><span>1</span><span>5</span><span>0</span><span>7</span><span>8</span><span>2</span><span>1</span><span>1</span><span>9</span><span>0</span></span>
+        </div>
+        <div class="odo-notes">
+          <div class="odo-note"><b>1321.</b><h3>Грачаничка повеља</h3><p>Краљ Милутин уписује Сушицу „са засеоцима и са међама“ и бележи прве мештане: Ђураша, сина Смиља, и попа Радицу.</p><a class="link-plain" href="#">Отвори страну</a></div>
+          <div class="odo-note"><b>1455.</b><h3>Турски дефтер</h3><p>Попис Области Бранковића бележи Сушицу као тимар спахије из Једрена.</p><a class="link-plain" href="#">Отвори страну</a></div>
+          <div class="odo-note"><b>1690.</b><h3>Велика сеоба</h3><p>После слома аустријске војске села око Приштине и Вучитрна остају пуста.</p><a class="link-plain" href="#">Отвори страну</a></div>
+          <div class="odo-note"><b>1737.</b><h3>Други талас</h3><p>Сеоба се понавља; повратак првих српских породица бележи катастих манастира Девич.</p><a class="link-plain" href="#">Отвори страну</a></div>
+          <div class="odo-note"><b>1878.</b><h3>Мухаџири и сеча шума</h3><p>После Берлинског конгреса долазе прве албанске породице из Топлице.</p><a class="link-plain" href="#">Отвори страну</a></div>
+          <div class="odo-note"><b>1912.</b><h3>Ослобођење</h3><p>Балкански ратови; учитељ Рајко Вучић пише извештај о приликама у селу.</p><a class="link-plain" href="#">Отвори страну</a></div>
+          <div class="odo-note"><b>1941.</b><h3>Окупација</h3><p>Рат односи Јована и Драгутина Филића и још младих Сушичана.</p><a class="link-plain" href="#">Отвори страну</a></div>
+          <div class="odo-note"><b>1961.</b><h3>757 житеља</h3><p>Највише Сушичана у историји села: вршидбе, задруге и пуне куће.</p><a class="link-plain" href="#">Отвори страну</a></div>
+          <div class="odo-note"><b>1999.</b><h3>Последњи егзодус</h3><p>Породице одлазе у Ниш, Београд и Грачаницу.</p><a class="link-plain" href="#">Отвори страну</a></div>
+          <div class="odo-note"><b>2020.</b><h3>Седам векова опстанка</h3><p>Неки су се вратили; село и даље слави Митровдан.</p><a class="link-plain" href="#">Отвори страну</a></div>
+        </div>
+      </div>
+      <div class="odo-pics">
+        <figure class="odo-pic"><img class="old" src="../img/k11.jpg" alt="Почетак Грачаничке повеље" width="800" height="1000"></figure>
+        <figure class="odo-pic"><img class="old" src="../img/k7.jpg" alt="Скица сушичког атара" width="800" height="1000"></figure>
+        <figure class="odo-pic"><img class="old" src="../img/k12.jpg" alt="Јањево са Велетина" width="800" height="1000"></figure>
+        <figure class="odo-pic"><img class="old" src="../img/k21.jpg" alt="Поглед од Појата на Чуку" width="800" height="1000"></figure>
+        <figure class="odo-pic"><img class="old" src="../img/k2.jpg" alt="Храстова шума изнад села" width="800" height="1000"></figure>
+        <figure class="odo-pic"><img class="old" src="../img/k29.jpg" alt="Стара и нова кућа Мицића" width="800" height="1000"></figure>
+        <figure class="odo-pic"><img class="old" src="../img/k17.jpg" alt="Породица Пере Андрејевића Пушкара" width="800" height="1000"></figure>
+        <figure class="odo-pic"><img class="old" src="../img/k33.jpg" alt="Вршидба са вршилицом" width="800" height="1000"></figure>
+        <figure class="odo-pic"><img class="old" src="../img/k15.jpg" alt="Јужни део села" width="800" height="1000"></figure>
+        <figure class="odo-pic"><img class="old" src="../img/k32.jpg" alt="Коло у дворишту" width="800" height="1000"></figure>
+      </div>
+    </div>
+    <div class="odo-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section class="scene grow" id="loze" data-scene="grow" data-options='{"hold":4}' aria-label="Родословно стабло Крстића">
+  <div class="scene-stage">
+    <aside class="side">
+      <h2>Лоза Крстића расте</h2>
+      <p class="gen" aria-live="polite"><b>Колено 1</b><span>Ивко</span></p>
+      <form class="find" role="search">
+        <label for="q">Пронађите претка</label>
+        <input id="q" type="search" placeholder="нпр. Јордан" autocomplete="off">
+        <div class="hits"></div>
+      </form>
+      <div class="card empty"></div>
+    </aside>
+    <div class="box" role="group" aria-label="Стабло; свака особа је дугме">
+      <canvas aria-hidden="true"></canvas>
+      <div class="people"></div>
+      <div class="zoom" role="group" aria-label="Увећање"><button type="button" data-z="1.6" aria-label="Увећај">+</button><button type="button" data-z="0.625" aria-label="Умањи">−</button><button type="button" data-z="reset" aria-label="Цело стабло">↺</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="wall" id="slike" data-in>
+  <h2 data-in-item>Контакт-лист села</h2>
+  <div class="cols">
+    <figure data-in-item><img src="../img/k6.jpg" alt="Шашковац и Велетин" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k22.jpg" alt="Извор изнад Божанке" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k34.jpg" alt="Љушћење кукуруза" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k30.jpg" alt="Кућа моравског типа" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k36.jpg" alt="Женска ношња" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k27.jpg" alt="Куће испод брда" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k31.jpg" alt="Задруга Андрејевића" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k28.jpg" alt="План старе куће" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k18.jpg" alt="Стрњика" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k26.jpg" alt="Изворска пећина" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k16.jpg" alt="Порта Светог Димитрија" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k38.jpg" alt="Старо гробље" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k9.jpg" alt="Под Велетином" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k14.jpg" alt="Поглед ка Грачаници" loading="lazy"></figure>
+    <figure data-in-item><img src="../img/k19.jpg" alt="Део села према цркви" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="stats" data-in>
+  <h2 data-in-item>Пописи</h2>
+  <p class="stat" data-in-item><b data-count="575">575</b><span>житеља 1948, по првом послератном попису</span></p>
+  <p class="stat" data-in-item><b data-count="757">757</b><span>житеља 1961, највише у историји села</span></p>
+  <p class="stat" data-in-item><b data-count="614">614</b><span>житеља 1991, после три деценије одлазака</span></p>
+  <p class="stat" data-in-item><b data-count="99">99</b><span>исељених породица у Грачаницу, Приштину и Београд</span></p>
+</section>
+
+<footer class="foot">
+  <div class="cols">
+    <p><b>Сушица</b>Општина Грачаница<br>Косово и Метохија</p>
+    <p><b>Сајт</b><a class="link" href="#letopis">Летопис</a><br><a class="link" href="#loze">Лозе</a><br><a class="link" href="#slike">Слике</a></p>
+    <p><b>Књиге</b>К. Г. Крстић, 1998<br>Ђ. и Н. Јевтић, 2020</p>
+    <p><b>Фотографије</b>Небојша Јевтић<br>Мирослав Андрејевић</p>
+  </div>
+  <div class="mark">Сушица</div>
+  <p class="legal">Текст и фотографије из књиге „Сушица код Грачанице – седам векова опстанка“, Дом културе Грачаница, 2020.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+<script src="stage.js"></script>
+<script src="../tree.js"></script>
+<script src="scenes.js"></script>
+<script src="../tree/krstic.js"></script>
+<script src="../tree/engine.js"></script>
+<script src="../tree/page.js"></script>
+<script>
+treePage({ layout: 'upright', style: 'gold' }, { init: false });
+Stage.smooth(); Stage.init(); quietLayer();
+</script>
+</body>
+</html>
