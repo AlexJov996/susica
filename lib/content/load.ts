@@ -94,5 +94,5 @@ export async function loadAtarIntro(root: string = WIKI_ROOT): Promise<AtarIntro
 /** The church as a whole: its people and tokens. */
 export async function loadCrkvaIntro(root: string = WIKI_ROOT): Promise<CrkvaIntro> {
   const { data, bodyHtml } = await readIntro("crkva", root);
-  return { summary: data.summary, sources: data.sources, bodyHtml, people: data.people ?? [], tokens: data.tokens ?? [] };
+  return { summary: data.summary, sources: data.sources, bodyHtml, hero: data.hero, plan: data.plan ?? [], people: data.people ?? [], tokens: data.tokens ?? [] };
 }

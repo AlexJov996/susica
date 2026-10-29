@@ -334,3 +334,18 @@ body:has([data-theme="film"]) { background: #0c0a08; }
   .atar-names dt::after { content: " — "; font-weight: 400; }
   .atar-names dd { display: inline; margin: 0; }
 }
+
+/* Црква: acts, floor plan, people (components/crkva) */
+@layer components {
+  .acts { list-style: none; padding: 0; display: grid; gap: 4rem; max-width: 64rem; border-left: 1px solid #3a3128; padding-left: clamp(1.25rem, 3vw, 2.5rem); }
+  .acts > li { position: relative; }
+  .acts > li::before { content: ""; position: absolute; left: calc(-1 * clamp(1.25rem, 3vw, 2.5rem) - 6px); top: .5rem; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+  .floor-plan { width: 100%; height: auto; }
+  .floor-plan .fp-wall { fill: #3a3128; stroke: var(--ink); stroke-width: 2; }
+  .floor-plan .fp-part path, .floor-plan .fp-part rect, .floor-plan g > path, .floor-plan g > g > rect { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--accent); stroke-width: 1.5; transition: fill 200ms ease; }
+  .floor-plan .fp-part:hover path, .floor-plan .fp-part:hover rect, .floor-plan .fp-part:focus-visible path, .floor-plan .fp-part:focus-visible rect { fill: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .floor-plan .fp-pilastri rect { fill: var(--accent); }
+  .floor-plan .fp-dome { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; pointer-events: none; }
+  .floor-plan text { fill: var(--ink); font-size: 15px; pointer-events: none; }
+  .church-people { list-style: none; padding: 0; display: grid; gap: .6rem; }
+}

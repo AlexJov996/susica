@@ -69,6 +69,13 @@ export interface CrkvaIntro {
   summary: string;
   sources: string[];
   bodyHtml: string;
+  /** The picture the window scene opens on. */
+  hero?: string;
+  /** Which act tells each part of the floor plan. */
+  plan: { part: FloorPart; cin: number }[];
   people: { name: string; role: string; ref?: string; cin: number }[];
   tokens: { title: string; photo: string; cin: number; text: string }[];
 }
+
+/** The parts the 1991 drawing of the foundations names. */
+export type FloorPart = "oltar" | "naos" | "pilastri";
