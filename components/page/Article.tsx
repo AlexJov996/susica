@@ -1,3 +1,4 @@
+import type React from "react";
 import { embedPhotos, photoEmbeds } from "@/lib/content/embeds";
 import { getPhoto, type PhotoInfo } from "@/lib/content/photos";
 import type { KudaDaljeItem, RenderedPage } from "@/lib/links/site";
@@ -18,10 +19,12 @@ export interface ArticleProps {
   kudaDalje: KudaDaljeItem[];
   prev?: { href: string; label: string; title: string };
   next?: { href: string; label: string; title: string };
+  /** Extra blocks after the text and before the sources (a map of the place, „Где“). */
+  children?: React.ReactNode;
 }
 
 /** One reading page: summary, picture, the book text, its sources, where else it is mentioned, and where to go next. */
-export async function Article({ page, crumbs, marker, backlinks, kudaDalje, prev, next }: ArticleProps) {
+export async function Article({ page, crumbs, marker, backlinks, kudaDalje, prev, next, children }: ArticleProps) {
   const hero = await getPhoto(page.hero);
   const embedded = await Promise.all(photoEmbeds(page.bodyMd).map(async (f) => [f, await getPhoto(f)] as const));
   const html = embedPhotos(page.html, new Map(embedded.filter((e): e is [string, PhotoInfo] => !!e[1])));
@@ -36,6 +39,7 @@ export async function Article({ page, crumbs, marker, backlinks, kudaDalje, prev
       <Figure photo={hero} priority className="mx-[var(--margin)] mt-12 max-w-5xl" />
       <div className="px-[var(--margin)]">
         <div className="prose-film mt-14" dangerouslySetInnerHTML={{ __html: html }} />
+        {children}
         <Sources sources={page.sources} />
         <MentionedIn refs={backlinks} />
         <NextPrev prev={prev} next={next} />
