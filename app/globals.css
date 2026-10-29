@@ -389,3 +389,10 @@ body:has([data-theme="film"]) { background: #0c0a08; }
     .data-table td::before { content: attr(data-label); color: var(--muted); text-align: left; }
   }
 }
+
+/* Галерија и Речник */
+@layer components {
+  .gallery { list-style: none; padding: 0; display: grid; gap: 3rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  .glossary { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+  .glossary > div { break-inside: avoid; }
+}
