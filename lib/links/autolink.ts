@@ -12,6 +12,8 @@ export interface AutolinkOptions {
   registry: Registry;
   scope?: { familySlug?: string };
   selfKey?: string;
+  /** False where names have not been checked against the trees (documents): people are then never linked automatically. */
+  people?: boolean;
 }
 
 export interface AutolinkResult {
@@ -80,7 +82,7 @@ function matcherFor(registry: Registry, scope?: { familySlug?: string }): RegExp
 }
 
 export function autolink(html: string, opts: AutolinkOptions): AutolinkResult {
-  const { registry, scope, selfKey } = opts;
+  const { registry, scope, selfKey, people = true } = opts;
   const re = matcherFor(registry, scope);
   const links = new Set<string>();
   const ambiguous: AutolinkResult["ambiguous"] = [];
@@ -105,6 +107,7 @@ export function autolink(html: string, opts: AutolinkOptions): AutolinkResult {
         entity = hits[0];
       }
       if (!entity || entity.key === selfKey || seen.has(entity.key)) return m;
+      if (!people && entity.kind === "person") return m;
       seen.add(entity.key);
       links.add(entity.key);
       return `<a href="${entity.href}">${m}</a>`;

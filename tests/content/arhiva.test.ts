@@ -112,3 +112,13 @@ test("the census counter reads the generic table rows", async () => {
   expect([by.get(1948), by.get(1961), by.get(1991)]).toEqual([575, 757, 614]);
   expect(popisi.istaknuto).toEqual([1948, 1961, 1991]);
 });
+
+test("names in a document are not linked to tree people automatically (nobody has confirmed them), houses still are", () => {
+  const doc = { type: "dokument", collection: "dokumenti", slug: "popis-1912", title: "Попис 1912.", order: 3, year: "1912", transcript: true, summary: "s", sources: ["x"], bodyMd: "| | |\n|---|---|\n| Никола Стевић 5, | Јордан Крстић 3 |\n\nКућа Крстић.", bodyHtml: "", file: "d.md" } as unknown as BasePage;
+  const theme = { type: "tema", collection: "zivot", slug: "kuca", title: "Кућа", order: 1, summary: "s", sources: ["x"], bodyMd: "Јордан Крстић је свирао.", bodyHtml: "", file: "z.md" } as unknown as BasePage;
+  const site = assembleSite({ families: [{ slug: "krstic", surname: "Крстић", branch: null }], people: [{ slug: "jordan", name: "Јордан", familySlug: "krstic", birthYear: 1912 }] }, [doc, theme], { linkPeople: true });
+  const html = site.pages.get("dokumenti:popis-1912")!.html;
+  expect(html).not.toContain("/loze/krstic/jordan");
+  expect(html).toContain('href="/loze/krstic"');
+  expect(site.pages.get("zivot:kuca")!.html).toContain("/loze/krstic/jordan");
+});

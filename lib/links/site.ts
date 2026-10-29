@@ -24,7 +24,8 @@ export function assembleSite(people: Omit<RegistryInput, "pages">, pages: BasePa
   const rendered = pages.map((p): RenderedPage => {
     const key = `${p.collection}:${p.slug}`;
     const wiki = translateWikilinks(p.bodyMd, registry);
-    const linked = autolink(renderMarkdown(wiki.md), { registry, selfKey: key });
+    // a document's names were never matched against the trees, so only a hand-written [[kuca/slug]] leads to a person
+    const linked = autolink(renderMarkdown(wiki.md), { registry, selfKey: key, people: p.collection !== "dokumenti" });
     // explicit links written as markdown or wikilinks count as outgoing links too
     const explicit = [...linked.html.matchAll(/<a href="([^"]+)"/g)]
       .map((m) => registry.entities.find((e) => e.href === m[1])?.key)
