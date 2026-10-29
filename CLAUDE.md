@@ -90,11 +90,15 @@ app/(novi)/                    — the site, Film theme, Nav/Footer/Grain/QuietL
   crkva/[cin]/page.tsx         — one act
   zivot/page.tsx, zivot/[tema] — themes of village life
   ljudi/page.tsx, ljudi/[osoba] — personalities; `person: kuca/slug` links the tree and takes over that person's full name in text
+  brojevi/page.tsx             — tables of numbers with SVG charts (components/brojevi); a table has no page, its href is `/brojevi#<slug>`; `total` is the book's sum, never computed
+  dokumenti/page.tsx, dokumenti/[slug] — facsimiles; `transcript: true` only when the body is the book's printed text; no automatic person links on these pages
+  galerija/page.tsx            — every photo of wiki/photos.md by part of the book, with the pages that show it (lib/content/gallery.ts)
+  recnik/page.tsx, o-knjigama/page.tsx — read wiki/recnik.md and wiki/o-knjigama.md through renderInSite (checked by check-links)
   spomen/page.tsx              — memorial lists; a group has no page, its href is `/spomen#<slug>`; names in frontmatter (`ref` to a tree person, else the house when the surname names exactly one)
 app/(pristup)/pristup/         — the password page, no navigation
 ```
 
-Old routes (`/porodice`, `/istorija`, `/o-selu` → `/atar`, `/monografija`, `/stara`) redirect permanently (`next.config.ts`). `wiki/atar/_atar.md` and `wiki/crkva/_crkva.md` hold each collection's intro (route of the processions, other names; people, tokens, floor-plan parts); places whose name is an ordinary word carry `autolink: false`.
+Old routes (`/porodice`, `/istorija`, `/o-selu` → `/atar`, `/monografija` → `/o-knjigama`, `/stara`) redirect permanently (`next.config.ts`). `wiki/atar/_atar.md` and `wiki/crkva/_crkva.md` hold each collection's intro (route of the processions, other names; people, tokens, floor-plan parts); places whose name is an ordinary word carry `autolink: false`.
 
 `lib/content/routes.ts` `ENABLED_ROUTES` lists the new routes that exist; nav, footer, home sections and the link registry only point at those. Enable a route there when its pages ship.
 
