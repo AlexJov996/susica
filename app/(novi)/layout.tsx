@@ -1,6 +1,8 @@
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { Grain } from "@/components/layout/Grain";
+import { QuietLayer } from "@/lib/motion/QuietLayer";
+import { Smooth } from "@/lib/motion/Smooth";
 
 export default function NewSiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -11,6 +13,8 @@ export default function NewSiteLayout({ children }: { children: React.ReactNode 
         <Footer />
       </div>
       <Grain />
+      <Smooth />
+      <QuietLayer />
     </div>
   );
 }
