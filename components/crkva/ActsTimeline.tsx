@@ -16,7 +16,7 @@ export function ActsTimeline({ acts }: { acts: { act: Cin; photo: PhotoInfo | nu
               <span className="mt-2 block font-display text-3xl leading-tight transition-colors group-hover:text-film-gold">{act.title}</span>
               <span className="mt-3 block max-w-[52ch] text-[1.0625rem] leading-relaxed text-film-ink/90">{act.summary}</span>
             </div>
-            {photo && <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.caption} sizes="16rem" className="h-auto w-full" style={{ filter: "sepia(.25) saturate(.85)" }} />}
+            {photo && <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.caption} sizes="(min-width: 768px) 16rem, 100vw" className="h-auto w-full" style={{ filter: "sepia(.25) saturate(.85)" }} />}
           </Link>
         </li>
       ))}

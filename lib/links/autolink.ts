@@ -38,7 +38,8 @@ export function translateWikilinks(md: string, registry: Registry): { md: string
   const unresolved: { text: string }[] = [];
   const out = md.replace(WIKILINK, (_m, bang: string, target: string, label?: string) => {
     target = target.trim();
-    if (bang) return label ?? target;
+    // an opt-out stays plain through the automatic pass too (spec §6.2); autolink() drops the marker
+    if (bang) return `<nolink>${label ?? target}</nolink>`;
     const entity = resolveTarget(target, registry);
     if (!entity) {
       unresolved.push({ text: target });
@@ -50,7 +51,7 @@ export function translateWikilinks(md: string, registry: Registry): { md: string
   return { md: out, unresolved };
 }
 
-const BLOCKED = new Set(["a", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "code", "pre"]);
+const BLOCKED = new Set(["a", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "code", "pre", "nolink"]);
 const PARAGRAPH = new Set(["p", "li", "td", "th", "figcaption"]);
 const YEAR = String.raw`\d{3,4}(?:\s?[–-]\s?\d{3,4})?`;
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -123,5 +124,5 @@ export function autolink(html: string, opts: AutolinkOptions): AutolinkResult {
     })
     .join("");
 
-  return { html: out, links: [...links], unresolved: [], ambiguous };
+  return { html: out.replace(/<\/?nolink>/g, ""), links: [...links], unresolved: [], ambiguous };
 }

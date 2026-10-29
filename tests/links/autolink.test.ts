@@ -16,7 +16,7 @@ test("wikilink with label", () => {
 });
 
 test("opt-out keeps text", () => {
-  const out = md("Неки [[!Марко]] из Сиринића.");
+  const out = autolink(md("Неки [[!Марко]] из Сиринића."), { registry }).html;
   expect(out).toContain("Неки Марко из Сиринића.");
   expect(out).not.toContain("<a");
 });
@@ -116,4 +116,10 @@ test("a range that is not a timeline point is not linked", () => {
 test("no links inside h4–h6", () => {
   const r = autolink("<h4>Дојан бунар</h4>", { registry });
   expect(r.html).toBe("<h4>Дојан бунар</h4>");
+});
+
+test("an opt-out is not linked by the automatic pass either, and leaves no markup behind", () => {
+  const out = autolink(md("[[!Крстић]] пише да је Крстић живео ту."), { registry });
+  expect(out.html).toMatch(/^<p>Крстић пише да је <a href="\/loze\/krstic">Крстић<\/a> живео ту\.<\/p>/);
+  expect(out.html).not.toContain("nolink");
 });
