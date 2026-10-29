@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
-    "vercel-build": "prisma generate && prisma db push --accept-data-loss --skip-generate && next build",
+    "build": "prisma generate && pnpm check:links && next build",
+    "vercel-build": "prisma generate && prisma db push --accept-data-loss --skip-generate && pnpm check:links && next build",
     "start": "next start",
     "lint": "next lint",
     "postinstall": "prisma generate || true",
@@ -16,7 +16,8 @@
     "gen:images": "tsx scripts/generate-images.ts",
     "gen:section-media": "tsx scripts/generate-section-media.ts",
     "check:sections": "tsx scripts/check-sections.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:links": "tsx scripts/check-links.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
