@@ -13,14 +13,14 @@ test("every page is one of the book's tree pages", () => {
   for (const t of TREES) for (const p of t.pages) expect(p, `tree ${t.n}`).toBeLessThanOrEqual(105);
 });
 
-test("the slug is what the parser derives from the file name, and the file exists unless it is new", () => {
+test("the slug is what the parser derives from the file name, and the file exists unless it is new and not yet written", () => {
   for (const t of TREES) {
     const path = `wiki/families/${t.file}.md`;
-    if (NEW_FILES.has(t.file)) {
-      expect(existsSync(path), path).toBe(false);
+    // files new in this plan may not be written yet
+    if (!existsSync(path)) {
+      expect(NEW_FILES.has(t.file), `${path} missing`).toBe(true);
       continue;
     }
-    expect(existsSync(path), path).toBe(true);
     expect(parseFamilyMarkdown(`${t.file}.md`, readFileSync(path, "utf-8")).slug).toBe(t.slug);
   }
 });
