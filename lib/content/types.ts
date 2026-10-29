@@ -31,3 +31,44 @@ export interface Tacka extends BasePage {
   places?: string[];
   documents?: string[];
 }
+
+export type MestoKind = "voda" | "brdo" | "potez" | "objekat";
+
+/** A place of the village land (spec §4.2): `coords` in percent of the cropped boundary sketch. */
+export interface Mesto extends BasePage {
+  type: "mesto";
+  kind: MestoKind;
+  coords: [number, number];
+  /** True when the position comes from the book's directions, not from a name printed on the sketch. */
+  approx: boolean;
+  /** False for names that are ordinary words (Липе, Ступ, Брег): they link only through a wikilink. */
+  autolink?: boolean;
+  eras?: string[];
+}
+
+/** One of the six acts of the church's story. */
+export interface Cin extends BasePage {
+  type: "cin";
+  order: 1 | 2 | 3 | 4 | 5 | 6;
+  years: string;
+  persons?: string[];
+  places?: string[];
+}
+
+/** `wiki/atar/_atar.md`: the land as a whole, the procession route, names too slight for a page. */
+export interface AtarIntro {
+  summary: string;
+  sources: string[];
+  bodyHtml: string;
+  route: string[];
+  names: { name: string; text: string; source: string }[];
+}
+
+/** `wiki/crkva/_crkva.md`: the church as a whole, its people and its tokens. */
+export interface CrkvaIntro {
+  summary: string;
+  sources: string[];
+  bodyHtml: string;
+  people: { name: string; role: string; ref?: string; cin: number }[];
+  tokens: { title: string; photo: string; cin: number; text: string }[];
+}

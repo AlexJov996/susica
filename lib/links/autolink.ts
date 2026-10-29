@@ -58,7 +58,7 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const matcherCache = new WeakMap<Registry, Map<string, RegExp>>();
 
 function aliasAllowed(e: Entity, alias: string, scope?: { familySlug?: string }): boolean {
-  if (e.linkable === false) return false;
+  if (e.linkable === false || e.autolink === false) return false;
   if (/^\d/.test(alias)) return false; // years are matched separately
   if (e.kind !== "person") return alias.length >= 3;
   return alias.includes(" ") || (!!scope?.familySlug && e.familySlug === scope.familySlug);

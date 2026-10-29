@@ -16,6 +16,8 @@ export interface Entity {
   year?: number | string;
   /** False while the entity's page does not exist yet: mentions resolve but render as plain text. */
   linkable?: boolean;
+  /** False when the name is an ordinary word: only an explicit wikilink leads to it. */
+  autolink?: boolean;
 }
 
 export interface RegistryInput {
@@ -121,6 +123,7 @@ export function buildRegistry(input: RegistryInput, { linkPeople = true }: { lin
       // a point is named in text by its year; its title is often an ordinary word ("Данас", "Окупација")
       aliases: kind === "tacka" ? [t.yearLabel] : [page.title, ...(page.aliases ?? [])],
       year: kind === "tacka" ? t.year : undefined,
+      ...((page as { autolink?: boolean }).autolink === false ? { autolink: false } : {}),
     });
   }
 

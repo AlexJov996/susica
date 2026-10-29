@@ -39,10 +39,11 @@ export const getSite = cache(async (): Promise<Site> => {
   return assembleSite(people, collections.flat());
 });
 
+/** A collection in reading order: by `order`, except places, which go by the Serbian alphabet (spec §6.2). */
 export function collectionPages(site: Site, collection: Collection): RenderedPage[] {
-  return [...site.pages.values()]
-    .filter((p) => p.collection === collection)
-    .sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.slug.localeCompare(b.slug));
+  const pages = [...site.pages.values()].filter((p) => p.collection === collection);
+  if (collection === "atar") return pages.sort((a, b) => a.title.localeCompare(b.title, "sr-Cyrl"));
+  return pages.sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.slug.localeCompare(b.slug));
 }
 
 export function neighbours(page: RenderedPage, site: Site): { prev?: RenderedPage; next?: RenderedPage } {
