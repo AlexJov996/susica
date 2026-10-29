@@ -55,7 +55,7 @@ export function Footer() {
         </p>
       </div>
       <FooterMark text="Сушица" />
-      <p className="-mt-20 text-[0.8125rem] text-film-muted">
+      <p className="-mt-20 max-w-[64ch] text-base text-film-muted">
         Текст и фотографије из књига „Сушица код Грачанице“ (Крстић, 1998) и „Сушица код Грачанице – седам векова опстанка“ (Јевтић, 2020).
       </p>
     </footer>

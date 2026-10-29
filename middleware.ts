@@ -4,7 +4,7 @@ const COOKIE_NAME = "susica-access";
 
 export const config = {
   // Run on everything except: static assets, auth API, the password page itself
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt|generated|api/auth|pristup).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt|api/auth|pristup).*)"],
 };
 
 export function middleware(req: NextRequest) {

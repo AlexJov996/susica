@@ -236,11 +236,12 @@ body:has([data-theme="film"]) { background: #0c0a08; }
   .tree.is-live .tree-box { min-height: 0; }
   .tree-box canvas { position: absolute; inset: 0; display: block; }
   .tree-box .people { position: absolute; inset: 0; }
-  .tree-box .person { --sz: 16px; position: absolute; left: 0; top: 0; width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); padding: 0; opacity: 0; transition: opacity 600ms cubic-bezier(.2,.8,.2,1); }
-  .tree-box .person.on { opacity: 1; }
+  .tree-box .person { --sz: 16px; position: absolute; left: 0; top: 0; width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); padding: 0; transition: opacity 600ms cubic-bezier(.2,.8,.2,1); }
+  /* people appear as their branch arrives; with reduced motion the tree is simply there */
+  @media (prefers-reduced-motion: no-preference) { .tree-box .person:not(.on) { opacity: 0; } }
   .tree-box .person.dim { opacity: .3; }
   .tree-box .person .face { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-display), serif; font-size: calc(var(--sz) * .48); line-height: 1; transition: transform 300ms cubic-bezier(.2,.8,.2,1), background-color 200ms ease; }
-  .tree-box .person .nm { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .8125rem; color: var(--ink); opacity: 0; transition: opacity 200ms ease; pointer-events: none; text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); }
+  .tree-box .person .nm { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .8125rem; color: var(--ink); opacity: 0; transition: opacity 200ms ease; pointer-events: none; padding: 0 .3em; border-radius: 4px; background: color-mix(in srgb, var(--bg) 78%, transparent); }
   .tree-box .person.g0 { --sz: 46px; } .tree-box .person.g1 { --sz: 38px; } .tree-box .person.g2 { --sz: 32px; } .tree-box .person.g3 { --sz: 24px; } .tree-box .person.g4 { --sz: 20px; }
   .tree-box .person.g5 .face, .tree-box .person.g6 .face, .tree-box .person.g7 .face, .tree-box .person.g8 .face, .tree-box .person.g9 .face { font-size: 0; }
   .tree-box .person.g0 .nm, .tree-box .person.g1 .nm, .tree-box .person.g2 .nm { opacity: 1; top: 50%; left: calc(100% + 8px); transform: translateY(-50%); font-size: .9375rem; }
@@ -286,6 +287,6 @@ body:has([data-theme="film"]) { background: #0c0a08; }
   }
 
   .lineage { list-style: none; padding: 0; }
-  .lineage .lineage { margin: .35rem 0 .35rem .35rem; padding-left: 1rem; border-left: 1px solid #3a2c1a; }
+  .lineage .lineage { margin: .35rem 0 .35rem 1.25rem; }
   .lineage li { margin-top: .35rem; }
 }
