@@ -33,3 +33,7 @@ test("family is reachable by surname", () => {
 test("person alias with birth year is unique", () => {
   expect(reg.lookupAlias("Јован 1912").map((e) => e.key)).toEqual(["person:krstic/jovan-1912"]);
 });
+
+test("person is reachable by full name with the house surname", () => {
+  expect(reg.lookupAlias("Јордан Крстић").map((e) => e.key)).toEqual(["person:krstic/jordan"]);
+});

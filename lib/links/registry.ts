@@ -86,13 +86,15 @@ export function buildRegistry(input: RegistryInput): Registry {
     });
   }
 
+  const surname = new Map(input.families.map((f) => [f.slug, f.surname]));
   for (const p of input.people) {
+    const full = surname.get(p.familySlug) ? `${p.name} ${surname.get(p.familySlug)}` : null;
     entities.push({
       kind: "person",
       key: `person:${p.familySlug}/${p.slug}`,
       title: p.name,
       href: `/loze/${p.familySlug}/${p.slug}`,
-      aliases: [p.name, ...(p.birthYear ? [`${p.name} ${p.birthYear}`] : [])],
+      aliases: [p.name, ...(full ? [full] : []), ...(p.birthYear ? [`${p.name} ${p.birthYear}`] : [])],
       familySlug: p.familySlug,
     });
   }
