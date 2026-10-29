@@ -1,5 +1,5 @@
 import { personSurname } from "@/lib/tree/clans";
-import type { BasePage, Collection, Tacka } from "@/lib/content/types";
+import type { BasePage, Collection, Licnost, Tacka } from "@/lib/content/types";
 import { hrefFor } from "@/lib/content/load";
 
 // Every thing on the site a text can point at, with the names it goes by (spec §6.1).
@@ -97,6 +97,9 @@ export function buildRegistry(input: RegistryInput, { linkPeople = true }: { lin
     });
   }
 
+  // a personality with a tree person owns that person's full name: in text it means the personality's page
+  const claimed = new Set(input.pages.flatMap((p) => (p.collection === "ljudi" && (p as Licnost).person ? [(p as Licnost).person!] : [])));
+
   // a person's full name only where the house has one surname (lib/tree/clans personSurname)
   const surname = new Map(input.families.map((f) => [f.slug, personSurname({ surname: f.surname, branch: f.branch ?? null })]));
   for (const p of input.people) {
@@ -106,7 +109,7 @@ export function buildRegistry(input: RegistryInput, { linkPeople = true }: { lin
       key: `person:${p.familySlug}/${p.slug}`,
       title: p.name,
       href: `/loze/${p.familySlug}/${p.slug}`,
-      aliases: [p.name, ...(full ? [full] : []), ...(p.birthYear ? [`${p.name} ${p.birthYear}`] : [])],
+      aliases: claimed.has(`${p.familySlug}/${p.slug}`) ? [p.name] : [p.name, ...(full ? [full] : []), ...(p.birthYear ? [`${p.name} ${p.birthYear}`] : [])],
       familySlug: p.familySlug,
       linkable: linkPeople,
     });

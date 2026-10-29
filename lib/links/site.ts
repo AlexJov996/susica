@@ -1,7 +1,8 @@
 import { cache } from "react";
 import { loadCollection, renderMarkdown } from "@/lib/content/load";
 import { isEnabled, linkableCollections } from "@/lib/content/routes";
-import type { BasePage, Collection } from "@/lib/content/types";
+import { resolveSpomenName } from "@/lib/content/spomen";
+import type { BasePage, Collection, Licnost, SpomenGrupa } from "@/lib/content/types";
 import { loadPeopleIndex } from "@/lib/data/people";
 import { autolink, resolveTarget, translateWikilinks } from "./autolink";
 import { computeBacklinks, type PageRef, type RenderedPage } from "./backlinks";
@@ -28,9 +29,25 @@ export function assembleSite(people: Omit<RegistryInput, "pages">, pages: BasePa
     const explicit = [...linked.html.matchAll(/<a href="([^"]+)"/g)]
       .map((m) => registry.entities.find((e) => e.href === m[1])?.key)
       .filter((k): k is string => !!k && k !== key);
-    return { ...p, key, html: linked.html, links: [...new Set([...linked.links, ...explicit])], unresolved: wiki.unresolved, ambiguous: linked.ambiguous };
+    return { ...p, key, html: linked.html, links: [...new Set([...linked.links, ...explicit, ...frontmatterLinks(p, registry)])], unresolved: wiki.unresolved, ambiguous: linked.ambiguous };
   });
   return { registry, pages: new Map(rendered.map((p) => [p.key, p])), backlinks: computeBacklinks(rendered) };
+}
+
+/**
+ * People a page names in its frontmatter rather than its text: a personality's tree person, and the names on a
+ * memorial list (the person, or the house when only the surname leads anywhere). They count as outgoing links,
+ * so the person page shows the page under „Помиње се у“.
+ */
+export function frontmatterLinks(page: BasePage, registry: Registry): string[] {
+  if (page.collection === "ljudi" && (page as Licnost).person) return [`person:${(page as Licnost).person}`];
+  if (page.collection !== "spomen") return [];
+  return ((page as SpomenGrupa).names ?? []).flatMap((n) => {
+    if (n.ref) return [`person:${n.ref}`];
+    const { href } = resolveSpomenName(n, registry);
+    const house = href && registry.entities.find((e) => e.kind === "family" && e.href === href);
+    return house ? [house.key] : [];
+  });
 }
 
 /** The whole site, read once per build/request. */

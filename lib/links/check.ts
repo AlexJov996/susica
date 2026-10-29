@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { photoEmbeds } from "@/lib/content/embeds";
-import type { CrkvaIntro } from "@/lib/content/types";
+import { resolveSpomenName } from "@/lib/content/spomen";
+import type { CrkvaIntro, Licnost, SpomenGrupa } from "@/lib/content/types";
 import type { Site } from "./site";
 
 export interface CheckResult {
@@ -18,6 +19,12 @@ export function checkSite(site: Site, { photosDir }: { photosDir: string }): Che
     if (page.links.length === 0) errors.push(`${page.file}: no outgoing links in the text`);
     if (page.hero && !existsSync(join(photosDir, page.hero))) errors.push(`${page.file}: hero photo ${page.hero} not found in ${photosDir}`);
     for (const file of photoEmbeds(page.bodyMd)) if (!existsSync(join(photosDir, file))) errors.push(`${page.file}: embedded photo ${file} not found in ${photosDir}`);
+    // people named by hand must exist; a memorial name that leads nowhere is allowed but reported (spec §6.5)
+    const refs = page.collection === "ljudi" ? [(page as unknown as Licnost).person] : page.collection === "spomen" ? (page as unknown as SpomenGrupa).names.map((n) => n.ref) : [];
+    for (const ref of refs) if (ref && !site.registry.byKey(`person:${ref}`)) errors.push(`${page.file}: ${ref} is not a person in the trees`);
+    if (page.collection === "spomen") {
+      for (const n of (page as unknown as SpomenGrupa).names) if (!n.ref && resolveSpomenName(n, site.registry).via === "none") warnings.push(`${page.file}: ${n.name} без везе (no tree person, no single house)`);
+    }
     for (const a of page.ambiguous) warnings.push(`${page.file}: "${a.text}" is ambiguous (${a.candidates.join(", ")}); use [[kuca/slug]]`);
   }
   // a page's „Где“ may only name places that have a page (once the land is live)
