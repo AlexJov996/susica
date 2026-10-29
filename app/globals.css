@@ -350,3 +350,13 @@ body:has([data-theme="film"]) { background: #0c0a08; }
   .floor-plan text { fill: var(--ink); font-size: 15px; pointer-events: none; }
   .church-people { list-style: none; padding: 0; display: grid; gap: .6rem; }
 }
+
+/* Живот, Људи, Спомен: lists of themes and personalities, memorial names (app/(novi)/zivot, ljudi; components/spomen) */
+@layer components {
+  .topics { list-style: none; padding: 0; display: grid; gap: 3.5rem; max-width: 64rem; }
+  .spomen-names { list-style: decimal; padding-left: 1.75rem; max-width: 64rem; columns: 1; column-gap: 3rem; font-size: 1.125rem; line-height: 1.6; }
+  .spomen-names > li { break-inside: avoid; padding-left: .25rem; }
+  .spomen-names > li::marker { color: var(--muted); }
+  @media (min-width: 768px) { .spomen-names { columns: 2; } }
+  @media (min-width: 1024px) { .spomen-names { columns: 3; } }
+}
