@@ -11,8 +11,7 @@ prisma/dev.db-journal
 .raw/
 .idea/
 
-# Wiki source (data already in DB; remove if you want SSG fallback from md)
-wiki/
+# wiki/ is uploaded: the new site (app/(novi)) reads its collections at build time.
 
 # Local env state
 .env
