@@ -129,6 +129,8 @@ export interface Tabela extends BasePage {
   total?: Record<string, string | number | null>;
   chart?: { kind: "line" | "bar" | "pyramid"; x: string; y: string[] };
   notes?: string[];
+  /** Years the page highlights (the home counter); their labels win when two collide on a chart. */
+  istaknuto?: number[];
 }
 
 /** A document the books print (`wiki/dokumenti/`); `transcript` says whether the body is the book's text of it. */

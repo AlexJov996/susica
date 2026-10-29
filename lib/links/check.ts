@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { photoEmbeds } from "@/lib/content/embeds";
+import { hrefFor } from "@/lib/content/load";
 import { resolveSpomenName } from "@/lib/content/spomen";
 import type { CrkvaIntro, Licnost, SpomenGrupa } from "@/lib/content/types";
 import type { Site } from "./site";
@@ -37,6 +38,15 @@ export function checkSite(site: Site, { photosDir }: { photosDir: string }): Che
     }
   }
 
+  // a point's „Документ“ may only name documents that have a page (once documents are live)
+  if (site.registry.entities.some((e) => e.kind === "dokument")) {
+    for (const page of site.pages.values()) {
+      for (const slug of (page as { documents?: string[] }).documents ?? []) {
+        if (!site.registry.byKey(`dokumenti:${slug}`)) errors.push(`${page.file}: document "${slug}" has no page in wiki/dokumenti`);
+      }
+    }
+  }
+
   // one name, one place: a variant shared by two places would send readers to the wrong one
   const byAlias = new Map<string, { name: string; keys: Set<string> }>();
   for (const e of site.registry.entities) {
@@ -59,7 +69,8 @@ export function sourceHrefs(src: string): string[] {
 /** Links written by hand in components must point at an existing page or an enabled route; static files are fine. */
 export function checkHrefs(hrefs: { file: string; href: string }[], site: Site, routes: string[]): string[] {
   // wiki pages, plus houses and people once their routes are live
-  const pages = new Set([...[...site.pages.values()].map((p) => `/${p.collection}/${p.slug}`), ...site.registry.entities.filter((e) => e.linkable !== false).map((e) => e.href)]);
+  // an anchor-only page (/spomen#g, /brojevi#t) counts as its route, never as /spomen/g
+  const pages = new Set([...[...site.pages.values()].map((p) => hrefFor(p.collection, p.slug)), ...site.registry.entities.filter((e) => e.linkable !== false).map((e) => e.href)].map((h) => h.split("#")[0]));
   const errors: string[] = [];
   for (const { file, href } of hrefs) {
     const path = href.split(/[?#]/)[0];

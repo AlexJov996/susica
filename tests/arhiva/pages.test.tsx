@@ -91,7 +91,7 @@ test("/dokumenti leads to both documents; a document without a transcript says s
 
 test("the gallery groups by part of the book, drops skipped photos, names a captionless one and lists where each is used", async () => {
   const groups = galleryGroups(await getSite(), registry, [{ file: "jevtic/3-27.webp", href: "/crkva", title: "Црква" }]);
-  expect(groups.map((g) => g.key)).toEqual(["1", "2", "3", "4", "5"]);
+  expect(groups.map((g) => g.key)).toEqual(["1", "2", "3", "4p", "5"]);
   // a photo without a caption keeps its own source; it is not sent to the photo appendix
   expect(groups.flatMap((g) => g.photos).find((p) => p.file === "jevtic/3-09.webp")!.caption).toBe("");
   // facsimiles shown on document pages, and pictures of the church page, count as uses

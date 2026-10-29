@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { loadCollection, renderMarkdown } from "@/lib/content/load";
+import { hrefFor, loadCollection, renderMarkdown } from "@/lib/content/load";
 import { isEnabled, linkableCollections } from "@/lib/content/routes";
 import { resolveSpomenName } from "@/lib/content/spomen";
 import type { BasePage, Collection, Licnost, SpomenGrupa } from "@/lib/content/types";
@@ -32,7 +32,17 @@ export function assembleSite(people: Omit<RegistryInput, "pages">, pages: BasePa
       .filter((k): k is string => !!k && k !== key);
     return { ...p, key, html: linked.html, links: [...new Set([...linked.links, ...explicit, ...frontmatterLinks(p, registry)])], unresolved: wiki.unresolved, ambiguous: linked.ambiguous };
   });
-  return { registry, pages: new Map(rendered.map((p) => [p.key, p])), backlinks: computeBacklinks(rendered) };
+  const backlinks = computeBacklinks(rendered);
+  // a tree person a personality claims is named in text through the personality: its mentions are the person's too
+  for (const p of pages) {
+    const person = p.collection === "ljudi" ? (p as Licnost).person : undefined;
+    if (!person) continue;
+    const key = `person:${person}`;
+    const own = backlinks.get(key) ?? [];
+    const via = (backlinks.get(`ljudi:${p.slug}`) ?? []).filter((r) => !own.some((o) => o.href === r.href));
+    if (via.length) backlinks.set(key, [...own, ...via]);
+  }
+  return { registry, pages: new Map(rendered.map((p) => [p.key, p])), backlinks };
 }
 
 /**
@@ -82,14 +92,14 @@ export type KudaDaljeItem = { href: string; title: string; why: "prethodna" | "s
 /** Up to three ways on from a page (spec §6.4): the next (or previous) page, one thing named in the text, one related page. */
 export function kudaDalje(page: RenderedPage, site: Site): KudaDaljeItem[] {
   const out: KudaDaljeItem[] = [];
-  const heroByHref = new Map([...site.pages.values()].filter((p) => p.hero).map((p) => [`/${p.collection}/${p.slug}`, p.hero!]));
+  const heroByHref = new Map([...site.pages.values()].filter((p) => p.hero).map((p) => [hrefFor(p.collection, p.slug), p.hero!]));
   const add = (item: KudaDaljeItem) => {
     const hero = heroByHref.get(item.href);
     if (out.length < 3 && !out.some((o) => o.href === item.href)) out.push(hero ? { ...item, hero } : item);
   };
   const { prev, next } = neighbours(page, site);
-  if (next) add({ href: `/${next.collection}/${next.slug}`, title: next.title, why: "sledeca" });
-  else if (prev) add({ href: `/${prev.collection}/${prev.slug}`, title: prev.title, why: "prethodna" });
+  if (next) add({ href: hrefFor(next.collection, next.slug), title: next.title, why: "sledeca" });
+  else if (prev) add({ href: hrefFor(prev.collection, prev.slug), title: prev.title, why: "prethodna" });
   const fromText = page.links.map((k) => site.registry.byKey(k)).find((e) => e && !out.some((o) => o.href === e.href));
   if (fromText) add({ href: fromText.href, title: fromText.title, why: "iz-teksta" });
   for (const r of page.related ?? []) {
