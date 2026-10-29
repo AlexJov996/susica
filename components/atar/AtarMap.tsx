@@ -15,6 +15,8 @@ export type MapPlace = { slug: string; title: string; kind: MestoKind; coords: [
 export function AtarMap({ places, route, compact = false, current }: { places: MapPlace[]; route: string[]; compact?: boolean; current?: string }) {
   const [on, setOn] = useState<Record<MestoKind, boolean>>({ voda: true, brdo: true, potez: true, objekat: true });
   const [showRoute, setShowRoute] = useState(false);
+  // on a touch screen the points sit closer than a finger: the first tap names the place, the second opens it
+  const [picked, setPicked] = useState<string | null>(null);
   const bySlug = new Map(places.map((p) => [p.slug, p]));
   const stops = route.map((s) => bySlug.get(s)).filter((p): p is MapPlace => !!p);
 
@@ -33,7 +35,12 @@ export function AtarMap({ places, route, compact = false, current }: { places: M
             <a
               key={p.slug}
               href={p.href}
-              className={`atar-pt k-${p.kind}`}
+              className={`atar-pt k-${p.kind}${picked === p.slug ? " sel" : ""}`}
+              onClick={(e) => {
+                if (e.detail === 0 || picked === p.slug) return; // keyboard, or the second tap: follow the link
+                e.preventDefault();
+                setPicked(p.slug);
+              }}
               style={{ left: `${p.coords[0]}%`, top: `${p.coords[1]}%` }}
               aria-current={current === p.slug ? "page" : undefined}
               hidden={hidden}

@@ -64,3 +64,23 @@ test("the list groups places by kind and gives the other names with their source
   expect(html).toMatch(/Воде[^]*Доњи бунар[^]*Брда[^]*Велетин[^]*Потези[^]*Рид[^]*Објекти[^]*Црквиште/);
   expect(html).toMatch(/Ступ[^]*њива јужно од села[^]*Јевтић 2020, део 1/);
 });
+
+test("on a tap, the first touch shows the name and the second opens the place; a key press opens it at once", async () => {
+  const { el } = await mount();
+  const rid = el.querySelector<HTMLAnchorElement>('a[href="/atar/rid"]')!;
+  const tap = () => {
+    const ev = new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 });
+    rid.dispatchEvent(ev);
+    return ev.defaultPrevented;
+  };
+  let first = false;
+  await act(async () => void (first = tap()));
+  expect(first).toBe(true);
+  expect(rid.classList.contains("sel")).toBe(true);
+  let second = true;
+  await act(async () => void (second = tap()));
+  expect(second).toBe(false);
+  const key = new MouseEvent("click", { bubbles: true, cancelable: true, detail: 0 });
+  el.querySelector('a[href="/atar/veletin"]')!.dispatchEvent(key);
+  expect(key.defaultPrevented).toBe(false);
+});

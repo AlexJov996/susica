@@ -85,3 +85,15 @@ test("hand-written links to houses and people count when the registry has them",
   );
   expect(errors).toEqual(["components/home/Loze.tsx: link /loze/nepostoji does not lead to a page"]);
 });
+
+test("the church intro may only link people who exist and show photos that exist", async () => {
+  const { checkCrkvaIntro } = await import("@/lib/links/check");
+  const { assembleSite } = await import("@/lib/links/site");
+  const site = assembleSite({ families: [{ slug: "krstic", surname: "Крстић", branch: null }], people: [{ slug: "milutin", name: "Милутин", familySlug: "krstic", birthYear: 1934 }] }, [], { linkPeople: true });
+  const intro = (ref: string, photo: string) => ({ summary: "s", sources: ["x"], bodyHtml: "", plan: [], hero: photo, people: [{ name: "Милутин", role: "зидар", ref, cin: 5 }], tokens: [{ title: "Т", photo, cin: 1, text: "т" }] });
+  const dir = process.cwd() + "/public/photos";
+  expect(checkCrkvaIntro(intro("krstic/milutin", "jevtic/3-27.webp"), site, { photosDir: dir })).toEqual([]);
+  const errors = checkCrkvaIntro(intro("krstic/milutin-1999", "jevtic/nema.webp"), site, { photosDir: dir }).join("\n");
+  expect(errors).toMatch(/krstic\/milutin-1999/);
+  expect(errors).toMatch(/jevtic\/nema\.webp/);
+});

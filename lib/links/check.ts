@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { photoEmbeds } from "@/lib/content/embeds";
+import type { CrkvaIntro } from "@/lib/content/types";
 import type { Site } from "./site";
 
 export interface CheckResult {
@@ -58,5 +59,13 @@ export function checkHrefs(hrefs: { file: string; href: string }[], site: Site, 
     if (/\.[a-z0-9]+$/i.test(path) || routes.includes(path) || pages.has(path)) continue;
     errors.push(`${file}: link ${path} does not lead to a page`);
   }
+  return errors;
+}
+
+/** The church intro links people by hand (`ref`) and shows photos: each must exist, or the page loses them silently. */
+export function checkCrkvaIntro(intro: CrkvaIntro, site: Site, { photosDir }: { photosDir: string }): string[] {
+  const errors: string[] = [];
+  for (const p of intro.people) if (p.ref && !site.registry.byKey(`person:${p.ref}`)) errors.push(`wiki/crkva/_crkva.md: ${p.name} links to ${p.ref}, which is not a person in the trees`);
+  for (const file of [intro.hero, ...intro.tokens.map((t) => t.photo)]) if (file && !existsSync(join(photosDir, file))) errors.push(`wiki/crkva/_crkva.md: photo ${file} not found in ${photosDir}`);
   return errors;
 }
