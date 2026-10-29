@@ -24,7 +24,7 @@ export interface AutolinkResult {
 const WIKILINK = /\[\[(!?)([^\]|]+?)(?:\|([^\]]+))?\]\]/g;
 const PERSON_KEY = /^[a-z0-9-]+\/[a-z0-9-]+$/;
 
-function resolveTarget(target: string, registry: Registry): Entity | undefined {
+export function resolveTarget(target: string, registry: Registry): Entity | undefined {
   if (target.includes(":")) return registry.byKey(target);
   if (PERSON_KEY.test(target)) return registry.byKey(`person:${target}`);
   const year = registry.years().get(target);

@@ -1,0 +1,74 @@
+import { cache } from "react";
+import { loadCollection, renderMarkdown } from "@/lib/content/load";
+import type { BasePage, Collection } from "@/lib/content/types";
+import { loadPeopleIndex } from "@/lib/data/people";
+import { autolink, resolveTarget, translateWikilinks } from "./autolink";
+import { computeBacklinks, type PageRef, type RenderedPage } from "./backlinks";
+import { buildRegistry, type Registry, type RegistryInput } from "./registry";
+
+export type { RenderedPage } from "./backlinks";
+
+export interface Site {
+  registry: Registry;
+  pages: Map<string, RenderedPage>;
+  backlinks: Map<string, PageRef[]>;
+}
+
+export const COLLECTIONS: Collection[] = ["letopis", "atar", "crkva", "zivot", "ljudi", "spomen", "dokumenti", "brojevi"];
+
+/** Registry, rendered pages and backlinks from people + wiki pages. Pure, so it is testable without a database. */
+export function assembleSite(people: Omit<RegistryInput, "pages">, pages: BasePage[]): Site {
+  const registry = buildRegistry({ ...people, pages });
+  const rendered = pages.map((p): RenderedPage => {
+    const key = `${p.collection}:${p.slug}`;
+    const wiki = translateWikilinks(p.bodyMd, registry);
+    const linked = autolink(renderMarkdown(wiki.md), { registry, selfKey: key });
+    // explicit links written as markdown or wikilinks count as outgoing links too
+    const explicit = [...linked.html.matchAll(/<a href="([^"]+)"/g)]
+      .map((m) => registry.entities.find((e) => e.href === m[1])?.key)
+      .filter((k): k is string => !!k && k !== key);
+    return { ...p, key, html: linked.html, links: [...new Set([...linked.links, ...explicit])], unresolved: wiki.unresolved, ambiguous: linked.ambiguous };
+  });
+  return { registry, pages: new Map(rendered.map((p) => [p.key, p])), backlinks: computeBacklinks(rendered) };
+}
+
+/** The whole site, read once per build/request. */
+export const getSite = cache(async (): Promise<Site> => {
+  const [people, ...collections] = await Promise.all([loadPeopleIndex(), ...COLLECTIONS.map((c) => loadCollection(c))]);
+  return assembleSite(people, collections.flat());
+});
+
+export function collectionPages(site: Site, collection: Collection): RenderedPage[] {
+  return [...site.pages.values()]
+    .filter((p) => p.collection === collection)
+    .sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.slug.localeCompare(b.slug));
+}
+
+export function neighbours(page: RenderedPage, site: Site): { prev?: RenderedPage; next?: RenderedPage } {
+  const list = collectionPages(site, page.collection);
+  const i = list.findIndex((p) => p.key === page.key);
+  return { prev: list[i - 1], next: list[i + 1] };
+}
+
+export type KudaDaljeItem = { href: string; title: string; why: "prethodna" | "sledeca" | "iz-teksta" | "vidi-i" };
+
+/** Up to three ways on from a page (spec §6.4): the next (or previous) page, one thing named in the text, one related page. */
+export function kudaDalje(page: RenderedPage, site: Site): KudaDaljeItem[] {
+  const out: KudaDaljeItem[] = [];
+  const add = (item: KudaDaljeItem) => {
+    if (out.length < 3 && !out.some((o) => o.href === item.href)) out.push(item);
+  };
+  const { prev, next } = neighbours(page, site);
+  if (next) add({ href: `/${next.collection}/${next.slug}`, title: next.title, why: "sledeca" });
+  else if (prev) add({ href: `/${prev.collection}/${prev.slug}`, title: prev.title, why: "prethodna" });
+  const fromText = page.links.map((k) => site.registry.byKey(k)).find((e) => e && !out.some((o) => o.href === e.href));
+  if (fromText) add({ href: fromText.href, title: fromText.title, why: "iz-teksta" });
+  for (const r of page.related ?? []) {
+    const e = resolveTarget(r, site.registry);
+    if (e) {
+      add({ href: e.href, title: e.title, why: "vidi-i" });
+      break;
+    }
+  }
+  return out;
+}
