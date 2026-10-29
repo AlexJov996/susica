@@ -53,3 +53,10 @@ export function plural(n: number, one: string, few: string, many: string): strin
   if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return few;
   return many;
 }
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Plain-text paragraphs as HTML, ready for autolinking. */
+export function paragraphsHtml(paragraphs: string[]): string {
+  return paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n");
+}

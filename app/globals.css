@@ -210,3 +210,82 @@ body:has([data-theme="film"]) { background: #0c0a08; }
     .odo.is-live .odo-pics { order: -1; }
   }
 }
+
+/* ---------- Growing tree (components/tree, port of mockups/tree/tree.css) ---------- */
+@layer components {
+  .tree-stage { display: grid; grid-template-columns: minmax(17rem, 23rem) 1fr; gap: 2rem; padding: 5rem var(--margin) 1.5rem; min-height: 100svh; }
+  .tree-side { display: flex; flex-direction: column; gap: 1.75rem; align-self: center; position: relative; z-index: 2; }
+  .tree-title { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
+  .tree-gen b { display: block; font-family: var(--font-display), serif; font-size: 1.5rem; font-weight: 500; color: var(--accent); letter-spacing: -0.02em; }
+  .tree-gen span { display: block; margin-top: .35rem; font-size: 1.0625rem; color: var(--muted); min-height: 3em; }
+  .tree-card { background: var(--surface); padding: 1.5rem; display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem; align-items: start; min-height: 12rem; }
+  .tree-card .ph { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: #2a231b; color: var(--accent); display: grid; place-items: center; font-family: var(--font-display), serif; font-size: 2rem; }
+  .tree-card h3 { font-size: 1.75rem; }
+  .tree-card .meta { margin-top: .4rem; }
+  .tree-card .bio { margin-top: .9rem; font-size: 1rem; }
+  .tree-card.empty { display: block; color: var(--muted); font-size: 1rem; }
+  .tree-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tree-more, .tree-add { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; font-size: .9375rem; text-decoration: none; transition: transform 120ms cubic-bezier(.2,.8,.2,1), filter 180ms ease, background-color 180ms ease; }
+  .tree-more { background: var(--accent); color: var(--accent-ink) !important; }
+  .tree-more:hover { filter: brightness(1.08); }
+  .tree-add { background: #241f1a; }
+  .tree-add:hover { background: #332b23; }
+  .tree-more:active, .tree-add:active { transform: scale(.97); }
+
+  .tree-box { position: relative; min-height: 80svh; overflow: clip; }
+  .tree.is-live .tree-box { min-height: 0; }
+  .tree-box canvas { position: absolute; inset: 0; display: block; }
+  .tree-box .people { position: absolute; inset: 0; }
+  .tree-box .person { --sz: 16px; position: absolute; left: 0; top: 0; width: var(--sz); height: var(--sz); margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2); padding: 0; opacity: 0; transition: opacity 600ms cubic-bezier(.2,.8,.2,1); }
+  .tree-box .person.on { opacity: 1; }
+  .tree-box .person.dim { opacity: .3; }
+  .tree-box .person .face { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-family: var(--font-display), serif; font-size: calc(var(--sz) * .48); line-height: 1; transition: transform 300ms cubic-bezier(.2,.8,.2,1), background-color 200ms ease; }
+  .tree-box .person .nm { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .8125rem; color: var(--ink); opacity: 0; transition: opacity 200ms ease; pointer-events: none; text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); }
+  .tree-box .person.g0 { --sz: 46px; } .tree-box .person.g1 { --sz: 38px; } .tree-box .person.g2 { --sz: 32px; } .tree-box .person.g3 { --sz: 24px; } .tree-box .person.g4 { --sz: 20px; }
+  .tree-box .person.g5 .face, .tree-box .person.g6 .face, .tree-box .person.g7 .face, .tree-box .person.g8 .face, .tree-box .person.g9 .face { font-size: 0; }
+  .tree-box .person.g0 .nm, .tree-box .person.g1 .nm, .tree-box .person.g2 .nm { opacity: 1; top: 50%; left: calc(100% + 8px); transform: translateY(-50%); font-size: .9375rem; }
+  .tree-box .person:hover .face, .tree-box .person:focus-visible .face, .tree-box .person.sel .face { transform: scale(1.25); background: #f6d48e; }
+  .tree-box .person:hover .nm, .tree-box .person:focus-visible .nm, .tree-box .person.lit .nm, .tree-box .person.sel .nm { opacity: 1; }
+  .tree-box .person:hover, .tree-box .person:focus-visible, .tree-box .person.sel { z-index: 3; }
+  .tree-box.zoomed .person .nm { opacity: 1; }
+  .tree-box.zoomed .person .face { font-size: calc(var(--sz) * .48); }
+  .tree-box.can-pan { cursor: grab; touch-action: none; }
+  .tree-box.can-pan:active { cursor: grabbing; }
+
+  .tree-find { display: grid; gap: .5rem; position: relative; }
+  .tree-find label { font-size: .9375rem; color: var(--muted); }
+  .tree-find input { width: 100%; min-height: 3rem; padding: 0 1rem; border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 1rem; }
+  .tree-find input::placeholder { color: #8a8178; }
+  .tree-hits { position: absolute; top: 100%; left: 0; right: 0; z-index: 5; display: grid; gap: 2px; margin-top: 4px; }
+  .tree-hits button { text-align: left; padding: .65rem 1rem; background: #241f1a; color: var(--ink); font-size: .9375rem; transition: background-color 180ms ease; }
+  .tree-hits button:hover, .tree-hits button:focus-visible { background: #332b23; }
+  .tree-hits b { font-weight: 500; }
+  .tree-hits span { display: block; font-size: .8125rem; color: var(--muted); }
+  .tree-zoom { position: absolute; right: 0; bottom: 0; z-index: 4; display: flex; gap: 6px; }
+  .tree-zoom button { width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #241f1a; color: var(--ink); font-size: 1.25rem; transition: background-color 180ms ease, transform 120ms cubic-bezier(.2,.8,.2,1); }
+  .tree-zoom button:hover { background: #332b23; }
+  .tree-zoom button:active { transform: scale(.94); }
+
+  @media (max-width: 63.99em) {
+    .tree-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: .75rem; padding-top: 4.5rem; }
+    .tree-side { gap: .75rem; align-self: start; }
+    .tree-title { font-size: 1.75rem; }
+    .tree-gen span { min-height: 0; font-size: .9375rem; }
+    .tree-find { order: 3; } .tree-find label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .tree-card { position: absolute; left: 0; right: 0; top: calc(100svh - 15rem); z-index: 6; min-height: 0; padding: 1rem; grid-template-columns: 3.25rem 1fr; }
+    .tree-card .ph { width: 3.25rem; height: 3.25rem; font-size: 1.5rem; }
+    .tree-card.empty { display: none; }
+    .tree-box { min-height: 70svh; }
+    .tree-zoom { top: 0; bottom: auto; }
+    .tree-box .person.g3 .nm { opacity: 0; }
+  }
+  @media (max-width: 47.99em) {
+    .tree-box .person { --sz: 9px; } .tree-box .person.g0 { --sz: 34px; } .tree-box .person.g1 { --sz: 28px; } .tree-box .person.g2 { --sz: 22px; } .tree-box .person.g3 { --sz: 14px; } .tree-box .person.g4 { --sz: 11px; }
+    .tree-box .person.g3 .face, .tree-box .person.g4 .face { font-size: 0; }
+    .tree-box .person.g0 .nm, .tree-box .person.g1 .nm, .tree-box .person.g2 .nm { font-size: .8125rem; }
+  }
+
+  .lineage { list-style: none; padding: 0; }
+  .lineage .lineage { margin: .35rem 0 .35rem .35rem; padding-left: 1rem; border-left: 1px solid #3a2c1a; }
+  .lineage li { margin-top: .35rem; }
+}
