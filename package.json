@@ -18,7 +18,8 @@
     "extract:books": "tsx scripts/extract-books.ts",
     "tree:crops": "tsx scripts/tree-crops.ts",
     "tree:preview": "tsx scripts/tree-preview.ts",
-    "check:families": "tsx scripts/check-families.ts"
+    "check:families": "tsx scripts/check-families.ts",
+    "db:export": "tsx scripts/export-families.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
