@@ -18,7 +18,10 @@ beforeEach(() => {
   el.innerHTML = '<canvas></canvas><div class="people"></div>';
   document.body.append(el);
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 test("one button per person, none for the house root", () => {
   new GrowingTree(el, { data: people });
@@ -45,4 +48,49 @@ test("under reduced motion the tree is always fully grown", () => {
   const t = new GrowingTree(el, { data: people });
   t.setProgress(0.2);
   expect(t.progress).toBe(1);
+});
+
+test("a press on a zoom button while zoomed in is not a drag of the tree", () => {
+  const t = new GrowingTree(el, { data: people });
+  (t as unknown as { view: { z: number } }).view.z = 2;
+  vi.spyOn(performance, "now").mockReturnValue(10_000); // far from the last tap, so this is not a double tap
+  el.setPointerCapture = vi.fn();
+  const zoom = document.createElement("div");
+  zoom.className = "tree-zoom";
+  const btn = document.createElement("button");
+  zoom.append(btn);
+  el.append(zoom);
+  btn.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 1, clientX: 5, clientY: 5 }));
+  expect(el.setPointerCapture).not.toHaveBeenCalled();
+});
+
+function counting() {
+  const calls: Record<string, number> = {};
+  HTMLCanvasElement.prototype.getContext = (() =>
+    new Proxy({}, { get: (_t, k: string) => (...a: unknown[]) => void (calls[k] = (calls[k] ?? 0) + 1, a), set: () => true })) as never;
+  let frame: FrameRequestCallback = () => {};
+  vi.stubGlobal("requestAnimationFrame", vi.fn((f: FrameRequestCallback) => ((frame = f), 7)));
+  return { calls, tick: (ms: number) => frame(ms) };
+}
+
+test("under reduced motion a still tree is drawn once, not on every frame", () => {
+  reduced = true;
+  const { calls, tick } = counting();
+  const t = new GrowingTree(el, { data: people });
+  tick(16);
+  tick(32);
+  tick(48);
+  expect(calls.clearRect).toBe(1);
+  t.zoomAt(2);
+  tick(64);
+  expect(calls.clearRect).toBe(2);
+});
+
+test("a frame draws each branch with a few strokes, not one per segment", () => {
+  reduced = true;
+  const { calls, tick } = counting();
+  new GrowingTree(el, { data: people });
+  tick(16);
+  // 4 branches + 7 roots, three passes each, plus the leaves
+  expect((calls.stroke ?? 0) + (calls.fill ?? 0)).toBeLessThan(11 * 3 + 10);
 });

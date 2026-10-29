@@ -50,7 +50,7 @@ export interface Layout {
 }
 
 export const WORLD = { w: 1400, h: 1000 };
-const LEAF_COLOURS = ["#6d6a35", "#857a3c", "#a08a45"];
+export const LEAF_COLOURS = ["#6d6a35", "#857a3c", "#a08a45"];
 
 export const rand = (seed: number) => () => {
   seed |= 0;

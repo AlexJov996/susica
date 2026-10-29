@@ -17,6 +17,8 @@ export interface HousePerson {
   name: string;
   nickname: string | null;
   spouseName: string | null;
+  spouseBirth: number | null;
+  spouseDeath: number | null;
   birthYear: number | null;
   deathYear: number | null;
   parentId: string | null;

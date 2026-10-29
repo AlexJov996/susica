@@ -13,6 +13,13 @@ export function yearsLabel(birth: number | null, death: number | null): string |
   return `${birth ?? ""}–${death ?? ""}`;
 }
 
+/** "Магда (1820–1900)": the spouse as the book gives them. */
+export function spouseLabel(p: { spouseName: string | null; spouseBirth: number | null; spouseDeath: number | null }): string | undefined {
+  if (!p.spouseName) return undefined;
+  const years = yearsLabel(p.spouseBirth, p.spouseDeath);
+  return years ? `${displayName(p.spouseName)} (${years})` : displayName(p.spouseName);
+}
+
 /** The house description as paragraphs; the wiki source carries some breaks as a literal "\n\n". */
 export function houseParagraphs(description: string | null): string[] {
   if (!description) return [];
@@ -38,7 +45,8 @@ export function buildHouseTree(house: { surname: string; slug: string }, people:
     const n: TreeNode = { id: p.id, name: displayName(p.name), href: `/loze/${house.slug}/${p.slug}`, children: (kids.get(p.id) ?? []).sort(order).map(node) };
     const years = yearsLabel(p.birthYear, p.deathYear);
     if (years) n.years = years;
-    if (p.spouseName) n.spouse = displayName(p.spouseName);
+    const spouse = spouseLabel(p);
+    if (spouse) n.spouse = spouse;
     return n;
   };
   const roots = (kids.get(null) ?? []).sort(order).map(node);

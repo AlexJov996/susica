@@ -1,7 +1,7 @@
 import type { House, HousePerson } from "@/lib/tree/types";
 
 export const person = (p: Partial<HousePerson> & { id: string; name: string }): HousePerson => ({
-  slug: p.name.toLowerCase(), nickname: null, spouseName: null, birthYear: null, deathYear: null, parentId: null,
+  slug: p.name.toLowerCase(), nickname: null, spouseName: null, spouseBirth: null, spouseDeath: null, birthYear: null, deathYear: null, parentId: null,
   generation: 0, siblingOrder: 0, isCasualty: false, casualtyNote: null, ...p,
 });
 

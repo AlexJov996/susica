@@ -47,3 +47,15 @@ test("bookNote is the nickname only when it is not the spouse again", () => {
 test("unknown slug gives null", () => {
   expect(personView(h, "nepostoji")).toBeNull();
 });
+
+test("founders of a several-founder house are not called siblings", () => {
+  const two = house([person({ id: "a", name: "Ђула", slug: "djula" }), person({ id: "b", name: "Исен", slug: "isen", siblingOrder: 1 })], { slug: "k" });
+  const v = personView(two, "djula")!;
+  expect(v.siblings).toEqual([]);
+  expect(v.nextSibling).toBeUndefined();
+});
+
+test("the person page shows the spouse with years", () => {
+  const one = house([person({ id: "a", name: "Крста", slug: "krsta", spouseName: "Магда", spouseBirth: 1820, spouseDeath: 1900 })], { slug: "k" });
+  expect(personView(one, "krsta")!.spouse).toBe("Магда (1820–1900)");
+});

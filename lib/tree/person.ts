@@ -1,4 +1,4 @@
-import { displayName, yearsLabel } from "./build";
+import { displayName, spouseLabel, yearsLabel } from "./build";
 import type { House, HousePerson } from "./types";
 
 export interface Ref {
@@ -43,7 +43,8 @@ export function personView(house: House, slug: string): PersonView | null {
   for (let k = person.parentId ? byId.get(person.parentId) : undefined; k; k = k.parentId ? byId.get(k.parentId) : undefined) line.push(ref(k));
 
   const parentId = person.parentId && byId.has(person.parentId) ? person.parentId : null;
-  const brood = childrenOf(parentId);
+  // founders of one house are not siblings unless the book says so, so a founder has none
+  const brood = parentId ? childrenOf(parentId) : [person];
   const i = brood.indexOf(person);
   const nickname = person.nickname?.trim();
 
@@ -51,7 +52,7 @@ export function personView(house: House, slug: string): PersonView | null {
     person,
     name: displayName(person.name),
     years: yearsLabel(person.birthYear, person.deathYear),
-    spouse: person.spouseName ? displayName(person.spouseName) : undefined,
+    spouse: spouseLabel(person),
     bookNote: nickname && nickname !== person.spouseName?.trim() ? nickname : undefined,
     parent: line[0],
     line,

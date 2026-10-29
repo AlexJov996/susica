@@ -7,7 +7,7 @@
 //   t.destroy()           on unmount
 //
 // rootEl holds a <canvas> and a <div class="people">.
-import { layoutTree, type LaidNode, type Leaf, type P, type Root } from "@/lib/tree/layout";
+import { LEAF_COLOURS, layoutTree, type LaidNode, type Leaf, type P, type Root } from "@/lib/tree/layout";
 import type { TreeNode } from "@/lib/tree/types";
 
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -62,6 +62,12 @@ export class GrowingTree {
   private dpr = 1;
   private s0 = 1;
   private byGen: string[][] = [];
+  /** branches, thick first; sorted once */
+  private order: LaidNode[];
+  /** something changed since the last frame (progress, focus, camera, size) */
+  private dirty = true;
+  private lastDraw = -Infinity;
+  private shown = new Map<number, { t: string; cls: number }>();
   private onResize = () => this.resize();
 
   constructor(el: HTMLElement, o: GrowingTreeOptions) {
@@ -79,6 +85,7 @@ export class GrowingTree {
     this.roots = l.roots;
     this.leaves = l.leaves;
     for (const n of this.nodes) if (!n.node.house) (this.byGen[n.d] ||= []).push(n.node.name);
+    this.order = this.nodes.filter((n) => n.p).sort((a, b) => a.d - b.d);
     this.people();
     this.controls();
     this.resize();
@@ -86,12 +93,17 @@ export class GrowingTree {
     if (typeof IntersectionObserver !== "undefined") {
       this.io = new IntersectionObserver(([e]) => {
         this.visible = e.isIntersecting;
+        this.dirty = true;
       });
       this.io.observe(el);
     }
     const tick = (ts: number) => {
       this.time = ts / 1000;
-      if (this.visible) this.draw();
+      if (this.visible && this.wantsFrame(ts)) {
+        this.dirty = false;
+        this.lastDraw = ts;
+        this.draw();
+      }
       this.raf = requestAnimationFrame(tick);
     };
     this.raf = requestAnimationFrame(tick);
@@ -99,6 +111,14 @@ export class GrowingTree {
 
   get progress() {
     return this.p;
+  }
+
+  // Every frame while something moves; a grown, idle tree only sways and pulses, so 30 fps is enough;
+  // under reduced motion nothing moves by itself, so only a change draws.
+  private wantsFrame(ts: number) {
+    if (this.dirty || this.tween) return true;
+    if (this.reduced) return false;
+    return this.p < 1 || ts - this.lastDraw >= 33;
   }
 
   destroy() {
@@ -124,12 +144,13 @@ export class GrowingTree {
       nm.textContent = n.node.name;
       b.append(face, nm);
       b.setAttribute("aria-label", n.node.years ? `${n.node.name}, ${n.node.years}` : n.node.name);
-      b.addEventListener("mouseenter", () => (this.hover = n));
-      b.addEventListener("mouseleave", () => (this.hover = null));
-      b.addEventListener("focus", () => (this.hover = n));
-      b.addEventListener("blur", () => (this.hover = null));
+      b.addEventListener("mouseenter", () => this.setHover(n));
+      b.addEventListener("mouseleave", () => this.setHover(null));
+      b.addEventListener("focus", () => this.setHover(n));
+      b.addEventListener("blur", () => this.setHover(null));
       b.addEventListener("click", () => {
         this.sel = this.sel === n ? null : n;
+        this.dirty = true;
         this.onSelect?.(this.sel);
         this.lastPulse = 0;
       });
@@ -150,10 +171,18 @@ export class GrowingTree {
     this.canvas.style.width = `${r.width}px`;
     this.canvas.style.height = `${r.height}px`;
     this.s0 = Math.min(this.cw / 1400, this.ch / 1000) * 0.98;
+    this.dirty = true;
+  }
+
+  private setHover(n: LaidNode | null) {
+    this.hover = n;
+    this.dirty = true;
   }
 
   setProgress(p: number) {
-    this.p = this.reduced ? 1 : p;
+    const next = this.reduced ? 1 : p;
+    if (next !== this.p) this.dirty = true;
+    this.p = next;
   }
 
   // world → screen, with the camera that starts close on the seed and pulls back as the tree grows
@@ -203,6 +232,7 @@ export class GrowingTree {
     const dx = (n.X - c.f[0]) * s;
     const dy = (n.Y - c.f[1]) * s;
     this.sel = n;
+    this.dirty = true;
     this.onSelect?.(n);
     this.lastPulse = 0;
     this.setView({ z, x: -dx * z, y: -dy * z + this.ch * 0.08 }, 1100);
@@ -225,7 +255,7 @@ export class GrowingTree {
       return [e.clientX - r.left, e.clientY - r.top];
     };
     el.addEventListener("pointerdown", (e) => {
-      if ((e.target as HTMLElement).closest?.(".person, .zoom")) return;
+      if ((e.target as HTMLElement).closest?.(".person, .tree-zoom")) return;
       touches.set(e.pointerId, [e.clientX, e.clientY]);
       if (touches.size === 2) {
         const [a, b] = [...touches.values()];
@@ -257,7 +287,10 @@ export class GrowingTree {
         pinch.dist = dist;
         return;
       }
-      if (drag) this.view = { ...this.view, x: drag.vx + e.clientX - drag.x, y: drag.vy + e.clientY - drag.y };
+      if (drag) {
+        this.view = { ...this.view, x: drag.vx + e.clientX - drag.x, y: drag.vy + e.clientY - drag.y };
+        this.dirty = true;
+      }
     });
     const end = (e: PointerEvent) => {
       touches.delete(e.pointerId);
@@ -307,8 +340,7 @@ export class GrowingTree {
     for (const r of this.roots) this.branch(r.ctrl, r.ws, r.we, rg, cam, C.root, false, false);
 
     // branches, thick first
-    const order = this.nodes.filter((n) => n.p).sort((a, b) => a.d - b.d);
-    for (const n of order) {
+    for (const n of this.order) {
       const g = this.growth(n);
       if (g <= 0) continue;
       const lit = !!onPath && onPath.has(n);
@@ -317,18 +349,21 @@ export class GrowingTree {
 
     const lg = clamp((G - 0.86) / 0.14);
     if (lg > 0) {
-      for (const l of this.leaves) {
-        const [x, y] = this.toScreen(this.sway([l.n.X + l.dx, l.n.Y + l.dy]), cam);
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(l.rot + (this.reduced ? 0 : Math.sin(this.time * 1.3 + l.ph) * 0.25));
-        ctx.globalAlpha = lg * (onPath ? 0.35 : 0.85);
-        ctx.fillStyle = l.col;
-        const ls = l.s * Math.min(cam.s, this.s0 * 1.5);
+      // one path per leaf colour: three fills for the whole crown
+      ctx.globalAlpha = lg * (onPath ? 0.35 : 0.85);
+      const k = Math.min(cam.s, this.s0 * 1.5);
+      for (const col of LEAF_COLOURS) {
+        ctx.fillStyle = col;
         ctx.beginPath();
-        ctx.ellipse(0, 0, ls, ls * 0.42, 0, 0, Math.PI * 2);
+        for (const l of this.leaves) {
+          if (l.col !== col) continue;
+          const [x, y] = this.toScreen(this.sway([l.n.X + l.dx, l.n.Y + l.dy]), cam);
+          const rot = l.rot + (this.reduced ? 0 : Math.sin(this.time * 1.3 + l.ph) * 0.25);
+          const ls = l.s * k;
+          ctx.moveTo(x + ls * Math.cos(rot), y + ls * Math.sin(rot));
+          ctx.ellipse(x, y, ls, ls * 0.42, rot, 0, Math.PI * 2);
+        }
         ctx.fill();
-        ctx.restore();
       }
       ctx.globalAlpha = 1;
     }
@@ -350,19 +385,41 @@ export class GrowingTree {
     const n = Math.max(1, Math.ceil(N * g));
     for (let i = 0; i <= n; i++) pts.push(this.toScreen(this.sway(bez(...ctrl, Math.min(g, i / N))), cam));
     const W = (i: number) => lerp(ws, we, i / N) * cam.s * 1.05;
-    for (let pass = 0; pass < 3; pass++) {
-      ctx.strokeStyle = pass === 0 ? C.under : pass === 1 ? col : bright ? C.light : col;
-      ctx.globalAlpha = pass === 2 ? 0.55 : 1;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const w = W(i);
-        ctx.lineWidth = pass === 0 ? w + 2.2 : pass === 1 ? w : Math.max(0.6, w * 0.22);
-        const off = pass === 2 ? w * 0.22 : 0;
-        ctx.beginPath();
-        ctx.moveTo(pts[i][0] - off, pts[i][1]);
-        ctx.lineTo(pts[i + 1][0] - off, pts[i + 1][1]);
-        ctx.stroke();
+    // the tapered branch as one filled outline per pass, not one stroke per segment
+    const ribbon = (extra: number) => {
+      const left: P[] = [];
+      const right: P[] = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[Math.max(0, i - 1)];
+        const b = pts[Math.min(pts.length - 1, i + 1)];
+        let nx = -(b[1] - a[1]);
+        let ny = b[0] - a[0];
+        const len = Math.hypot(nx, ny) || 1;
+        nx /= len;
+        ny /= len;
+        const h = (W(i) + extra) / 2;
+        left.push([pts[i][0] + nx * h, pts[i][1] + ny * h]);
+        right.push([pts[i][0] - nx * h, pts[i][1] - ny * h]);
       }
-    }
+      ctx.beginPath();
+      ctx.moveTo(left[0][0], left[0][1]);
+      for (const q of left) ctx.lineTo(q[0], q[1]);
+      for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]);
+      ctx.closePath();
+      ctx.fill();
+    };
+    ctx.fillStyle = C.under;
+    ribbon(2.2);
+    ctx.fillStyle = col;
+    ribbon(0);
+    // thin lit edge
+    const mid = W(Math.floor(pts.length / 2));
+    ctx.strokeStyle = bright ? C.light : col;
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = Math.max(0.6, mid * 0.22);
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x - W(i) * 0.22, y) : ctx.moveTo(x - W(i) * 0.22, y)));
+    ctx.stroke();
     ctx.globalAlpha = 1;
     if (tip && pts.length) {
       const [x, y] = pts[pts.length - 1];
@@ -411,11 +468,20 @@ export class GrowingTree {
       const b = this.buttons.get(n.id);
       if (!b) continue;
       const [x, y] = this.toScreen(this.sway([n.X, n.Y]), cam);
-      b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      b.classList.toggle("on", this.growth(n) >= 0.98);
-      b.classList.toggle("lit", !!onPath && onPath.has(n));
-      b.classList.toggle("dim", !!onPath && !onPath.has(n));
-      b.classList.toggle("sel", this.sel === n);
+      const t = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      const on = this.growth(n) >= 0.98;
+      const lit = !!onPath && onPath.has(n);
+      const cls = (on ? 1 : 0) | (lit ? 2 : 0) | (onPath && !lit ? 4 : 0) | (this.sel === n ? 8 : 0);
+      // touch the DOM only where something changed
+      const was = this.shown.get(n.id);
+      if (was?.t !== t) b.style.transform = t;
+      if (was?.cls !== cls) {
+        b.classList.toggle("on", on);
+        b.classList.toggle("lit", lit);
+        b.classList.toggle("dim", !!(cls & 4));
+        b.classList.toggle("sel", !!(cls & 8));
+      }
+      this.shown.set(n.id, { t, cls });
     }
   }
 }
