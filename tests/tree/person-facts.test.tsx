@@ -1,0 +1,38 @@
+import { expect, test } from "vitest";
+import { renderToString } from "react-dom/server";
+import { PersonFacts } from "@/components/tree/PersonFacts";
+import type { PersonView } from "@/lib/tree/person";
+import { person } from "./fixtures";
+
+const view = (over: Partial<PersonView> = {}): PersonView => ({
+  person: person({ id: "j", name: "Јован" }),
+  name: "Јован",
+  line: [],
+  children: [],
+  siblings: [],
+  generation: 2,
+  ...over,
+});
+
+test("parent and every child are links", () => {
+  const html = renderToString(
+    <PersonFacts view={view({ parent: { href: "/loze/h/petar", name: "Петар" }, line: [{ href: "/loze/h/petar", name: "Петар" }], children: [{ href: "/loze/h/a", name: "А" }, { href: "/loze/h/b", name: "Б" }] })} />,
+  );
+  expect(html).toContain('href="/loze/h/petar"');
+  expect(html).toContain('href="/loze/h/a"');
+  expect(html).toContain('href="/loze/h/b"');
+});
+
+test("rows without data are left out", () => {
+  const html = renderToString(<PersonFacts view={view()} />);
+  expect(html).not.toContain("Супружник");
+  expect(html).not.toContain("Деца");
+  expect(html).not.toContain("Страдање");
+  expect(html).toContain("Колено");
+});
+
+test("Страдање with the note only when the person is a casualty", () => {
+  const html = renderToString(<PersonFacts view={view({ person: person({ id: "j", name: "Јован", isCasualty: true, casualtyNote: "погинуо 1943." }) })} />);
+  expect(html).toContain("Страдање");
+  expect(html).toContain("погинуо 1943.");
+});

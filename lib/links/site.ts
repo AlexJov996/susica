@@ -51,7 +51,7 @@ export function neighbours(page: RenderedPage, site: Site): { prev?: RenderedPag
   return { prev: list[i - 1], next: list[i + 1] };
 }
 
-export type KudaDaljeItem = { href: string; title: string; why: "prethodna" | "sledeca" | "iz-teksta" | "vidi-i"; hero?: string };
+export type KudaDaljeItem = { href: string; title: string; why: "prethodna" | "sledeca" | "iz-teksta" | "vidi-i"; hero?: string; /** overrides the label the reason gives */ label?: string };
 
 /** Up to three ways on from a page (spec §6.4): the next (or previous) page, one thing named in the text, one related page. */
 export function kudaDalje(page: RenderedPage, site: Site): KudaDaljeItem[] {
