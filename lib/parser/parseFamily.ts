@@ -115,7 +115,16 @@ function parseBulletText(raw: string): Omit<
   const isCasualty = /⚔️|⚔/.test(raw);
   let casualtyNote: string | null = null;
 
-  // Split off spouse: "× SPOUSE (years) → notes" — take everything after first ×
+  // Pull notes after em-dash or arrow first, so a note after the spouse ("× Верица (1971) — занимање") survives
+  let notes: string | null = null;
+  const dashIdx = s.search(/—|→|--/);
+  if (dashIdx !== -1) {
+    notes = s.slice(dashIdx + 1).trim().replace(/^[—→\-]\s*/, "");
+    s = s.slice(0, dashIdx).trim();
+    if (isCasualty) casualtyNote = notes;
+  }
+
+  // Split off spouse: "× SPOUSE (years)" — everything after the first ×
   let spouseName: string | null = null;
   let spouseBirth: number | null = null;
   let spouseDeath: number | null = null;
@@ -127,15 +136,6 @@ function parseBulletText(raw: string): Omit<
     spouseName = sp.name;
     spouseBirth = sp.birthYear;
     spouseDeath = sp.deathYear;
-  }
-
-  // Pull notes after em-dash or arrow
-  let notes: string | null = null;
-  const dashIdx = s.search(/—|→|--/);
-  if (dashIdx !== -1) {
-    notes = s.slice(dashIdx + 1).trim().replace(/^[—→\-]\s*/, "");
-    s = s.slice(0, dashIdx).trim();
-    if (isCasualty) casualtyNote = notes;
   }
 
   const { name, nickname, birthYear, deathYear } = parseNameAndDates(s);
@@ -257,20 +257,20 @@ export function parseFamilyMarkdown(filename: string, raw: string): ParsedFamily
 
   // ## Опис (new) — full narrative description
   let description: string | null = null;
-  const descMatch = content.match(/##\s*Опис[^\n]*\n+([\s\S]*?)(?=\n##\s|\Z)/);
+  const descMatch = content.match(/##\s*Опис[^\n]*\n+([\s\S]*?)(?=\n##\s|$)/);
   if (descMatch) description = descMatch[1].trim();
 
   // ## Родоначелник (legacy) intro
   let story: string | null = null;
-  const storyMatch = content.match(/##\s*Родоначелник[^\n]*\n+([\s\S]*?)(?=\n##\s|\Z)/);
+  const storyMatch = content.match(/##\s*Родоначелник[^\n]*\n+([\s\S]*?)(?=\n##\s|$)/);
   if (storyMatch) story = storyMatch[1].trim();
 
   // ## Биографије — per-person blocks. Build a map name → bio.
   const bioMap = new Map<string, string>();
-  const biosMatch = content.match(/##\s*Биографије[^\n]*\n+([\s\S]*?)(?=\n##\s|\Z)/);
+  const biosMatch = content.match(/##\s*Биографије[^\n]*\n+([\s\S]*?)(?=\n##\s|$)/);
   if (biosMatch) {
     const block = biosMatch[1];
-    const subRe = /^###\s+(.+?)(?:\s*\((?:[^)]*)\))?\s*\n([\s\S]*?)(?=\n###\s|\Z)/gm;
+    const subRe = /^###\s+(.+?)(?:\s*\((?:[^)]*)\))?\s*\n([\s\S]*?)(?=\n###\s|(?![\s\S]))/gm;
     let m: RegExpExecArray | null;
     while ((m = subRe.exec(block)) !== null) {
       const name = m[1].trim();
@@ -288,7 +288,7 @@ export function parseFamilyMarkdown(filename: string, raw: string): ParsedFamily
 
   // Notes section (legacy)
   let notes: string | null = null;
-  const notesMatch = content.match(/##\s*Напомене[^\n]*\n+([\s\S]*?)(?=\n##\s|\Z)/);
+  const notesMatch = content.match(/##\s*Напомене[^\n]*\n+([\s\S]*?)(?=\n##\s|$)/);
   if (notesMatch) notes = notesMatch[1].trim();
 
   const bullets = extractTreeSection(content);
