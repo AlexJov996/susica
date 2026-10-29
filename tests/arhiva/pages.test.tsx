@@ -29,7 +29,7 @@ vi.mock("@/lib/content/load", async (orig) => ({
       { word: "уздило", meaning: "позив на славу" },
     ],
   }),
-  loadOKnjigama: async () => ({ title: "О књигама", summary: "Две књиге.", sources: ["Крстић 1998"], bodyMd: "## Крстић\n\nВиди [[letopis:1455-defter|дефтер]]." }),
+  loadOKnjigama: async () => ({ title: "О књигама", summary: "Две књиге.", sources: ["Крстић 1998"], bodyMd: "## Крстић\n\n![[jevtic/1-05.webp]]\n\nВиди [[letopis:1455-defter|дефтер]]." }),
 }));
 const meta = (file: string, caption: string, source: string, skip = false): PhotoMeta => ({ file, caption, source, author: "", skip });
 const registry = new Map(
@@ -114,8 +114,11 @@ test("/recnik keeps the book's order and links a word to the theme that tells it
   expect(html).toMatch(/види:[^]*href="\/zivot\/kuca"/);
 });
 
-test("/o-knjigama renders its body through the site's links", async () => {
-  expect(await render(OKnjigamaPage())).toContain('href="/letopis/1455-defter"');
+test("/o-knjigama renders its body through the site's links, with its pictures", async () => {
+  const html = await render(OKnjigamaPage());
+  expect(html).toContain('href="/letopis/1455-defter"');
+  expect(html).not.toContain("![[");
+  expect(html).toMatch(/<img[^>]*jevtic(\/|%2F)1-05\.webp/);
 });
 
 test("a letopis point shows its documents", async () => {
