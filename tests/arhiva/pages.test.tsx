@@ -39,6 +39,9 @@ const registry = new Map(
     meta("jevtic/1-08.webp", "Део поља", "Јевтић 2020, део 1"),
     meta("jevtic/5-01.webp", "", "Јевтић 2020, фото-прилог"),
     meta("jevtic/4-45.webp", "Ограда", "Јевтић 2020, део 4", true),
+    meta("jevtic/3-09.webp", "", "Јевтић 2020, део 3"),
+    meta("jevtic/4-32.webp", "Страница о Сушици", "Јевтић 2020, део 4"),
+    meta("jevtic/3-27.webp", "Црква", "Јевтић 2020, део 3"),
   ].map((m) => [m.file, m]),
 );
 vi.mock("@/lib/content/photos", async (orig) => ({
@@ -87,11 +90,16 @@ test("/dokumenti leads to both documents; a document without a transcript says s
 });
 
 test("the gallery groups by part of the book, drops skipped photos, names a captionless one and lists where each is used", async () => {
-  const groups = galleryGroups(await getSite(), registry);
-  expect(groups.map((g) => g.key)).toEqual(["1", "2", "5"]);
+  const groups = galleryGroups(await getSite(), registry, [{ file: "jevtic/3-27.webp", href: "/crkva", title: "Црква" }]);
+  expect(groups.map((g) => g.key)).toEqual(["1", "2", "3", "4", "5"]);
+  // a photo without a caption keeps its own source; it is not sent to the photo appendix
+  expect(groups.flatMap((g) => g.photos).find((p) => p.file === "jevtic/3-09.webp")!.caption).toBe("");
+  // facsimiles shown on document pages, and pictures of the church page, count as uses
+  expect(groups.flatMap((g) => g.photos).find((p) => p.file === "jevtic/4-32.webp")!.usedIn.map((u) => u.href)).toEqual(["/dokumenti/defter-1455"]);
+  expect(groups.flatMap((g) => g.photos).find((p) => p.file === "jevtic/3-27.webp")!.usedIn.map((u) => u.href)).toEqual(["/crkva"]);
   const all = groups.flatMap((g) => g.photos);
   expect(all.find((p) => p.file === "jevtic/4-45.webp")).toBeUndefined();
-  expect(all.find((p) => p.file === "jevtic/5-01.webp")!.caption).toBe("Јевтић 2020, фото-прилог");
+  expect(all.find((p) => p.file === "jevtic/5-01.webp")!.caption).toBe("");
   expect(all.find((p) => p.file === "jevtic/1-05.webp")!.usedIn.map((u) => u.href)).toEqual(["/letopis/1455-defter"]);
   expect(all.find((p) => p.file === "jevtic/1-08.webp")!.usedIn.map((u) => u.href)).toEqual(["/letopis/1455-defter"]);
   expect(all.find((p) => p.file === "jevtic/2-05.webp")!.usedIn).toEqual([]);

@@ -10,7 +10,6 @@ columns:
   - { key: lista, label: Списак }
   - { key: poslednji_broj, label: Последњи број у књизи, num: true }
   - { key: imena, label: Имена на списку, num: true }
-chart: { kind: bar, x: lista, y: [imena] }
 rows:
   - { lista: "Сушичани са вишом школом", poslednji_broj: 18, imena: 17 }
   - { lista: "Сушичани са факултетом", poslednji_broj: 42, imena: 42 }

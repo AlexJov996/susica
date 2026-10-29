@@ -18,7 +18,7 @@ columns:
 chart: { kind: line, x: godina, y: [zitelji] }
 rows:
   - { godina: 1455, kuce: 22, zitelji: null, napomena: "20 кућа, 2 удовице, 8 неожењених (Дефтер за област Бранковића); аутори процењују најмање две стотине житеља" }
-  - { godina: 1912, kuce: 39, zitelji: null, napomena: "30 српских и 9 албанских домаћинстава (извештај учитеља Рајка Вучића)" }
+  - { godina: 1912, kuce: null, zitelji: null, napomena: "30 српских и 9 албанских домаћинстава (извештај учитеља Рајка Вучића); књига не даје збир" }
   - { godina: 1945, kuce: 66, zitelji: 555, napomena: "49 српских и 17 албанских домова; 441 Србин и 114 Албанаца (Статистички преглед Месног одбора Грачанице, септембар 1945)" }
   - { godina: 1948, kuce: 74, zitelji: 575, napomena: "" }
   - { godina: 1953, kuce: 89, zitelji: 643, napomena: "" }

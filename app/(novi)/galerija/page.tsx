@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/page/Breadcrumbs";
 import { galleryGroups } from "@/lib/content/gallery";
+import { loadCrkvaIntro } from "@/lib/content/load";
 import { getPhoto, loadPhotos } from "@/lib/content/photos";
 import { getSite } from "@/lib/links/site";
 
@@ -12,9 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default async function GalerijaPage() {
-  const [site, photos] = await Promise.all([getSite(), loadPhotos()]);
+  const [site, photos, crkva] = await Promise.all([getSite(), loadPhotos(), loadCrkvaIntro()]);
+  // the church page shows its intro picture and its tokens outside any wiki page
+  const church = [...(crkva.hero ? [crkva.hero] : []), ...crkva.tokens.map((t) => t.photo)].map((file) => ({ file, href: "/crkva", title: "Црква" }));
   const groups = await Promise.all(
-    galleryGroups(site, photos).map(async (g) => ({ ...g, photos: (await Promise.all(g.photos.map(async (p) => ({ p, img: await getPhoto(p.file) })))).filter((x) => x.img) })),
+    galleryGroups(site, photos, church).map(async (g) => ({ ...g, photos: (await Promise.all(g.photos.map(async (p) => ({ p, img: await getPhoto(p.file) })))).filter((x) => x.img) })),
   );
   return (
     <div className="px-[var(--margin)] pt-32 md:pt-40">
@@ -37,10 +40,10 @@ export default async function GalerijaPage() {
             {g.photos.map(({ p, img }) => (
               <li key={p.file}>
                 <figure className="m-0">
-                  <Image src={img!.src} width={img!.width} height={img!.height} alt={p.caption} loading="lazy" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="h-auto w-full" style={{ filter: "sepia(.25) saturate(.85)" }} />
+                  <Image src={img!.src} width={img!.width} height={img!.height} alt={p.caption || `Фотографија из књиге (${p.source})`} loading="lazy" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="h-auto w-full" style={{ filter: "sepia(.25) saturate(.85)" }} />
                   <figcaption className="mt-3 text-base leading-snug">
                     {p.caption}
-                    <span className="meta mt-1 block">
+                    <span className={`meta block${p.caption ? " mt-1" : ""}`}>
                       {p.source}
                       {p.author && `, ${p.author}`}
                     </span>

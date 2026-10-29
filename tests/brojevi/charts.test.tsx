@@ -86,3 +86,15 @@ test("labels of points that sit too close are left to the table, and the last po
   for (const v of ["555", "757", "614"]) expect(html).toContain(`>${v}<`);
   expect(html).toContain("<title>1948: 575</title>");
 });
+
+test("long category names go above their bars instead of past the left edge", () => {
+  const long = table([{ rod: "Алимчевићи, Арнаути из фиса Крснићи", kuce: 5 }, { rod: "Рајковчани", kuce: 12 }], {
+    columns: [{ key: "rod", label: "Род" }, { key: "kuce", label: "Куће", num: true }],
+    chart: { kind: "bar", x: "rod", y: ["kuce"] },
+  });
+  const html = renderToString(BarChart({ table: long }));
+  const label = /<text([^>]*)>Алимчевићи, Арнаути из фиса Крснићи<\/text>/.exec(html)![1];
+  expect(label).toMatch(/x="0"/);
+  expect(label).not.toContain('text-anchor="end"');
+  expect(html).toMatch(/<path d="M0,/);
+});
