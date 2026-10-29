@@ -84,10 +84,14 @@ app/(novi)/                    — the site, Film theme, Nav/Footer/Grain/QuietL
   loze/page.tsx                — houses by clan, with tree thumbnails
   loze/[kuca]/page.tsx         — one house: growing tree, description, every member
   loze/[kuca]/[osoba]/page.tsx — one person
+  atar/page.tsx                — the land: boundary sketch as a map (components/atar), places by kind, procession route
+  atar/[mesto]/page.tsx        — one place
+  crkva/page.tsx               — the church: six acts, floor plan (components/crkva), people, tokens
+  crkva/[cin]/page.tsx         — one act
 app/(pristup)/pristup/         — the password page, no navigation
 ```
 
-Old routes (`/porodice`, `/istorija`, `/o-selu`, `/monografija`, `/stara`) redirect permanently (`next.config.ts`).
+Old routes (`/porodice`, `/istorija`, `/o-selu` → `/atar`, `/monografija`, `/stara`) redirect permanently (`next.config.ts`). `wiki/atar/_atar.md` and `wiki/crkva/_crkva.md` hold each collection's intro (route of the processions, other names; people, tokens, floor-plan parts); places whose name is an ordinary word carry `autolink: false`.
 
 `lib/content/routes.ts` `ENABLED_ROUTES` lists the new routes that exist; nav, footer, home sections and the link registry only point at those. Enable a route there when its pages ship.
 
