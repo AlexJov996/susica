@@ -2,8 +2,8 @@ import type { Tabela } from "@/lib/content/types";
 import { Legend } from "./Legend";
 import { barPath, label, niceMax, num, SERIES } from "./scale";
 
-const W = 640;
-const MID = 64;
+const W = 420;
+const MID = 60;
 const BAR = 14;
 const ROW = 18;
 
@@ -13,7 +13,7 @@ export function Pyramid({ table }: { table: Tabela }) {
   const [a, b] = y;
   const top = niceMax(Math.max(...table.rows.flatMap((r) => [num(r[a]) ?? 0, num(r[b]) ?? 0])));
   const cx = W / 2;
-  const half = W / 2 - MID / 2 - 36;
+  const half = W / 2 - MID / 2 - 30;
   const len = (v: number) => (v / top) * half;
   const H = table.rows.length * ROW;
   const aria = `${table.title}: ${label(table, a)} лево, ${label(table, b)} десно, по групама од ${table.rows[0][x]} до ${table.rows[table.rows.length - 1][x]}`;

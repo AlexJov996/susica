@@ -1,9 +1,11 @@
 import type { Tabela } from "@/lib/content/types";
 import { label, niceMax, num } from "./scale";
 
-const W = 640;
-const H = 300;
-const PAD = { l: 16, r: 28, t: 32, b: 40 };
+const W = 400;
+const H = 240;
+const PAD = { l: 18, r: 22, t: 30, b: 36 };
+/** Closer than this (in viewBox units) and a label would run into its neighbour. */
+const MIN_GAP = 34;
 
 /**
  * One series over the years. Only values the table gives are drawn: the line breaks across a missing value and the
@@ -34,6 +36,18 @@ export function LineChart({ table }: { table: Tabela }) {
   }
   const lo = valued.reduce((a, b) => (b.v < a.v ? b : a));
   const hi = valued.reduce((a, b) => (b.v > a.v ? b : a));
+  // label a point only when it clears the last labelled one; the last point is always labelled (it wins over its neighbour)
+  const labelled = new Set<number>();
+  let lastX = -Infinity;
+  valued.forEach((p, i) => {
+    const px = sx(p.x);
+    const isLast = i === valued.length - 1;
+    if (isLast && px - lastX < MIN_GAP && labelled.size > 0) labelled.delete([...labelled].pop()!);
+    if (px - lastX >= MIN_GAP || isLast) {
+      labelled.add(p.x);
+      lastX = px;
+    }
+  });
   const aria = `${table.title}: ${label(table, key).toLowerCase()} од ${lo.v} (${lo.x}) до ${hi.v} (${hi.x})`;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria} className="chart">
@@ -41,15 +55,19 @@ export function LineChart({ table }: { table: Tabela }) {
       <path d={d} className="chart-line chart-s1" fill="none" />
       {valued.map((p) => (
         <g key={p.x}>
-          <circle cx={sx(p.x)} cy={sy(p.v)} r={5} className="chart-dot chart-s1">
+          <circle cx={sx(p.x)} cy={sy(p.v)} r={4.5} className="chart-dot chart-s1">
             <title>{`${p.x}: ${p.v}`}</title>
           </circle>
-          <text x={sx(p.x)} y={sy(p.v) - 12} textAnchor="middle" className="chart-value">
-            {p.v}
-          </text>
-          <text x={sx(p.x)} y={H - PAD.b + 22} textAnchor="middle" className="chart-tick">
-            {p.x}
-          </text>
+          {labelled.has(p.x) && (
+            <>
+              <text x={sx(p.x)} y={sy(p.v) - 12} textAnchor="middle" className="chart-value">
+                {p.v}
+              </text>
+              <text x={sx(p.x)} y={H - PAD.b + 22} textAnchor="middle" className="chart-tick">
+                {p.x}
+              </text>
+            </>
+          )}
         </g>
       ))}
     </svg>

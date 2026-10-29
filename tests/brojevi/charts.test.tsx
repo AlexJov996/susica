@@ -78,3 +78,11 @@ test("a table block is an anchored section that lands below the navigation", () 
   expect(html).toMatch(/<section[^>]*id="popisi"[^>]*class="[^"]*scroll-mt-32/);
   expect(html).toContain("<p>Текст.</p>");
 });
+
+test("labels of points that sit too close are left to the table, and the last point is always labelled", () => {
+  const html = renderToString(LineChart({ table: table([{ godina: 1945, zitelji: 555 }, { godina: 1948, zitelji: 575 }, { godina: 1961, zitelji: 757 }, { godina: 1991, zitelji: 614 }]) }));
+  expect(html.match(/<circle/g)).toHaveLength(4);
+  expect(html).not.toContain(">575<");
+  for (const v of ["555", "757", "614"]) expect(html).toContain(`>${v}<`);
+  expect(html).toContain("<title>1948: 575</title>");
+});

@@ -16,7 +16,7 @@ export function TableBlock({ table, html }: { table: Tabela; html: string }) {
       </h2>
       <p className="mt-4 max-w-[60ch] text-[1.125rem] leading-relaxed">{table.summary}</p>
       {Chart && (
-        <div className="mt-10 max-w-3xl">
+        <div className="mt-10 max-w-[34rem]">
           <Chart table={table} />
         </div>
       )}
@@ -24,7 +24,7 @@ export function TableBlock({ table, html }: { table: Tabela; html: string }) {
         <DataTable table={table} />
       </div>
       {table.notes && table.notes.length > 0 && (
-        <ul className="meta mt-4 max-w-[64ch] space-y-1">
+        <ul className="mt-4 max-w-[64ch] list-disc space-y-1 pl-5 text-base leading-relaxed text-film-muted">
           {table.notes.map((n) => (
             <li key={n}>{n}</li>
           ))}
