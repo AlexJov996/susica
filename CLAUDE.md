@@ -32,7 +32,9 @@ pnpm dev                 # Next.js dev server on :3000
 pnpm build               # prisma generate + next build (local prod build)
 pnpm vercel-build        # build script Vercel runs (prisma db push on production only)
 pnpm db:push             # sync schema to DB (no migration history)
-pnpm db:seed             # parse wiki/ and populate the DB (idempotent: deleteMany + reinsert)
+pnpm db:export           # JSON backup of Family + Person to pdf-extract/ (run before a seed)
+pnpm db:seed             # parse wiki/ and populate the DB (idempotent: deleteMany + reinsert; the DB is shared with the live site)
+pnpm check:families      # count gate over wiki/families (also in pnpm test)
 pnpm db:studio           # Prisma Studio
 
 pnpm exec tsc --noEmit   # type-check
@@ -64,7 +66,7 @@ Neon Postgres
 app/**/page.tsx             ─ Server Components fetch via `lib/db.ts` (Prisma singleton)
 ```
 
-The parser is the single point of truth for genealogy structure. Indent depth becomes `Person.generation`; sibling order is preserved; spouse (`× NAME`) and dates (`(YYYY–YYYY)`) are extracted by regex. Roughly 9 of 91 families have OCR damage and parse to zero people — they're skipped, not errored.
+The parser is the single point of truth for genealogy structure. Indent depth becomes `Person.generation`; sibling order is preserved; spouse (`× NAME (YYYY–YYYY)`), dates (`(YYYY–YYYY)`, `(–YYYY)` = death only) and the note after `—` are extracted by regex. The 35 family files are one per tree of Krstić's book (`scripts/trees-table.ts` maps tree number → file → house slug → PDF pages); they were re-read from the book on 2026-10-29 (drawing for structure, the prose next to it for data) and each carries `peopleInDrawing`/`peopleInText` plus „Напомене о читању“. `pnpm check:families` (in `pnpm test`) fails when a file's people don't match its drawing count, when a spouse is merged into a name, or when a house slug drifts. Tools: `pnpm tree:crops <n>` (upright 250 dpi crops of a tree's pages into `pdf-extract/trees/<n>/`), `pnpm tree:preview <n>` (HTML of a file's tree without the database), `pnpm db:export` (JSON backup before a seed). The reading brief for agents is `docs/superpowers/stabla-uputstvo.md`.
 
 ### Growing family tree
 

@@ -7,7 +7,7 @@ import { NextPrev } from "@/components/page/NextPrev";
 import { PersonFacts } from "@/components/tree/PersonFacts";
 import { loadHouse, loadHouses } from "@/lib/data/houses";
 import { getSite, type KudaDaljeItem } from "@/lib/links/site";
-import { houseTitle } from "@/lib/tree/clans";
+import { houseTitle, personSurname } from "@/lib/tree/clans";
 import { personView } from "@/lib/tree/person";
 
 type Props = { params: Promise<{ kuca: string; osoba: string }> };
@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const house = await loadHouse(kuca);
   const v = house && personView(house, osoba);
   if (!house || !v) return {};
-  return { title: `${v.name} ${house.surname}${v.years ? ` (${v.years})` : ""}`, description: `${v.name} из куће ${houseTitle(house)} у Сушици, ${v.generation}. колено${v.parent ? `, од ${v.parent.name}` : ""}.` };
+  const surname = personSurname(house);
+  return { title: `${v.name}${surname ? ` ${surname}` : ""}${v.years ? ` (${v.years})` : ""}`, description: `${v.name} из куће ${houseTitle(house)} у Сушици, ${v.generation}. колено${v.parent ? `, од ${v.parent.name}` : ""}.` };
 }
 
 export default async function PersonPage({ params }: Props) {
@@ -41,7 +42,7 @@ export default async function PersonPage({ params }: Props) {
     <article className="px-[var(--margin)] pt-32 md:pt-40">
       <Breadcrumbs items={[{ href: "/", label: "Сушица" }, { href: "/loze", label: "Лозе" }, { href: `/loze/${house.slug}`, label: title }, { label: view.name }]} />
       <h1 className="text-[clamp(3rem,7vw,6rem)]">
-        {view.name} <span className="text-film-muted">{house.surname}</span>
+        {view.name}{personSurname(house) && <span className="text-film-muted"> {personSurname(house)}</span>}
       </h1>
       {view.years && <p className="nums mt-3 font-display text-[clamp(1.75rem,3vw,2.5rem)] text-film-gold">{view.years}</p>}
       <div className="mt-14">

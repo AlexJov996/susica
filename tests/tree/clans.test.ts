@@ -27,3 +27,11 @@ test("houses inside a clan go by tree number, then surname", () => {
 test("every clan has a Cyrillic title", () => {
   expect(CLANS.map((c) => c.title)).toEqual(["Рајковчани", "Марковчани", "Остале српске куће", "Албанске куће", "Ромске куће"]);
 });
+
+test("a person's surname is shown only when the house is one surname", async () => {
+  const { personSurname } = await import("@/lib/tree/clans");
+  expect(personSurname({ surname: "Крстић", branch: null })).toBe("Крстић");
+  expect(personSurname({ surname: "Јовановић", branch: "Глигорија" })).toBe("Јовановић");
+  expect(personSurname({ surname: "Јовановић и Столић", branch: null })).toBeNull();
+  expect(personSurname({ surname: "Петковић, Петровић и Јовановић", branch: null })).toBeNull();
+});

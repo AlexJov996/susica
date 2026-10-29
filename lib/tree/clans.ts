@@ -30,3 +30,8 @@ export function houseTitle(h: Pick<House, "surname" | "branch">): string {
 }
 
 export const generations = (h: House) => (h.people.length ? Math.max(...h.people.map((p) => p.generation)) + 1 : 0);
+
+/** The surname to print after a person's name; a house that joins several surnames gives none. */
+export function personSurname(h: Pick<House, "surname" | "branch">): string | null {
+  return /,| и /.test(h.surname) ? null : h.surname;
+}
