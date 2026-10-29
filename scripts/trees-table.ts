@@ -10,9 +10,10 @@ export interface TreeRow {
   pages: number[];
   /** crop grid [cols, rows] per book page; default 2×2 */
   grid?: [number, number];
-  /** rotation for pages scanned in landscape (most are portrait and get 270°) */
-  landscapeRotate?: 0 | 90 | 180 | 270;
 }
+
+/** Pages scanned in landscape that are upside down; the other landscape scans (75, 80, 83, 85, 89, 91, 99, 101, 104) are upright. */
+export const UPSIDE_DOWN = new Set([78, 95, 97]);
 
 const row = (n: number, file: string, pages: number[], grid?: [number, number]): TreeRow => ({ n, file, slug: slugify(file), pages, ...(grid ? { grid } : {}) });
 

@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
-import { TREES, treeByNumber, type TreeRow } from "./trees-table";
+import { TREES, UPSIDE_DOWN, treeByNumber, type TreeRow } from "./trees-table";
 
 const ROOT = process.cwd();
 const PDF = join(ROOT, "knjige", "Susica.pdf");
@@ -29,7 +29,7 @@ export async function cropTree(t: TreeRow): Promise<string[]> {
     renameSync(join(dir, raw), join(dir, "raw.png"));
     // most scans are portrait with the book sideways (270° puts it upright); a few are already landscape
     const rawMeta = await sharp(join(dir, "raw.png")).metadata();
-    const deg = (rawMeta.height ?? 0) > (rawMeta.width ?? 0) ? 270 : t.landscapeRotate ?? 0;
+    const deg = (rawMeta.height ?? 0) > (rawMeta.width ?? 0) ? 270 : UPSIDE_DOWN.has(p) ? 180 : 0;
     await sharp(join(dir, "raw.png")).rotate(deg).toFile(page);
     const { width: W = 0, height: H = 0 } = await sharp(page).metadata();
     files.push(page);

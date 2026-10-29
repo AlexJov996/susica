@@ -187,8 +187,13 @@ function parseNameAndDates(s: string): {
     const dateP = parens[dateIdx];
     const years = dateP.content.match(/\d{4}/g);
     if (years) {
-      birthYear = parseInt(years[0], 10);
-      if (years.length >= 2) deathYear = parseInt(years[1], 10);
+      // "(–1916)": a dash before the only year makes it the year of death
+      const deathOnly = years.length === 1 && /^\s*[–—-]\s*\d{4}/.test(dateP.content);
+      if (deathOnly) deathYear = parseInt(years[0], 10);
+      else {
+        birthYear = parseInt(years[0], 10);
+        if (years.length >= 2) deathYear = parseInt(years[1], 10);
+      }
     }
     name = (s.slice(0, dateP.start) + s.slice(dateP.end)).trim();
   }

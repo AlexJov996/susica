@@ -33,3 +33,11 @@ test("a second wife in the note stays a note and the casualty note is separate",
   expect(f.people[1].isCasualty).toBe(true);
   expect(f.people[1].casualtyNote).toBe("погинуо у интернацији у Бугарској");
 });
+
+test("a lone year after the dash is the year of death", () => {
+  const f = parseFamilyMarkdown("Проба.md", wrap("- **Петра** (–1973) × Јорга (–1916)"));
+  expect(f.people[0].birthYear).toBeNull();
+  expect(f.people[0].deathYear).toBe(1973);
+  expect(f.people[0].spouseBirth).toBeNull();
+  expect(f.people[0].spouseDeath).toBe(1916);
+});
