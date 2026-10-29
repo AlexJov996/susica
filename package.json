@@ -15,7 +15,10 @@
     "db:studio": "prisma studio",
     "test": "vitest run",
     "check:links": "tsx scripts/check-links.ts",
-    "extract:books": "tsx scripts/extract-books.ts"
+    "extract:books": "tsx scripts/extract-books.ts",
+    "tree:crops": "tsx scripts/tree-crops.ts",
+    "tree:preview": "tsx scripts/tree-preview.ts",
+    "check:families": "tsx scripts/check-families.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
