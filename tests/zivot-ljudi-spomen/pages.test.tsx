@@ -70,7 +70,7 @@ test("/spomen: one section per group, jump links, names in the book's order, lin
   expect(group).toMatch(/href="\/loze\/filic\/krsta-1925"[^>]*>Филић Крста</);
   expect(group).not.toMatch(/<a [^>]*>Велић Драгутин</);
   expect(group).toContain("код Јевтића: Велић Д.");
-  expect(html).toMatch(/<h2[^>]*class="[^"]*scroll-mt-28/);
+  expect(html).toMatch(/<section[^>]*id="internirani-nemacka"[^>]*class="[^"]*scroll-mt-32|<section[^>]*class="[^"]*scroll-mt-32[^"]*"[^>]*id="internirani-nemacka"/);
 });
 
 test("an unknown slug is not found", async () => {

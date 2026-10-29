@@ -31,3 +31,11 @@ test("the navigation reads Летопис · Лозе · Атар · Црква 
   const labels = [...html.matchAll(/<a [^>]*href="\/(letopis|loze|atar|crkva|zivot)"[^>]*>([^<]+)</g)].map((m) => m[2]);
   expect(labels).toEqual(["Летопис", "Лозе", "Атар", "Црква", "Живот"]);
 });
+
+test("on a phone the five nav items get a row of their own under the logo, so none is cut off", async () => {
+  const { renderToString } = await import("react-dom/server");
+  const { Nav } = await import("@/components/layout/Nav");
+  const html = renderToString(Nav());
+  expect(html).toMatch(/<header class="[^"]*\bflex-wrap\b[^"]*sm:flex-nowrap/);
+  expect(html).toMatch(/<nav [^>]*class="[^"]*\bw-full\b[^"]*\bjustify-between\b[^"]*sm:w-auto/);
+});

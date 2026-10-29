@@ -1,6 +1,6 @@
 ---
 type: spomen
-title: Интернирани на присилан рад у Албанију
+title: Присилан рад у Албанији
 slug: internirani-albanija
 order: 6
 years: "1941–1945"

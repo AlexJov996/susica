@@ -4,9 +4,9 @@ import type { SpomenGrupa } from "@/lib/content/types";
 /** One memorial list: heading, the years, the book's own words about it, the names in the book's order. */
 export function SpomenGroup({ group, html, names }: { group: SpomenGrupa; html: string; names: { name: string; note?: string; href?: string }[] }) {
   return (
-    <section id={group.slug} aria-labelledby={`${group.slug}-h`} className="mt-24">
+    <section id={group.slug} aria-labelledby={`${group.slug}-h`} className="mt-24 scroll-mt-32">
       <span className="nums block font-display text-2xl text-film-gold">{group.years}</span>
-      <h2 id={`${group.slug}-h`} className="scroll-mt-28 mt-1 max-w-[22ch] text-[clamp(2rem,3.4vw,3rem)]">
+      <h2 id={`${group.slug}-h`} className="mt-1 max-w-[22ch] text-[clamp(2rem,3.4vw,3rem)]">
         {group.title}
       </h2>
       <div className="prose-film mt-6" dangerouslySetInnerHTML={{ __html: html }} />
