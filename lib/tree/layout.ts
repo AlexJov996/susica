@@ -99,7 +99,8 @@ export function layoutTree(data: TreeNode, seed = 1321): Layout {
     const span = 0.9 / depth;
     const j = r() * 0.25 * span;
     n.s0 = 0.07 + (n.d - 1) * span * 0.98 + j;
-    n.s1 = n.s0 + span * 1.1;
+    // the last generation must finish by full growth, or its names never show
+    n.s1 = Math.min(1, n.s0 + span * 1.1);
   }
 
   const roots: Root[] = Array.from({ length: 7 }, (_, i) => {

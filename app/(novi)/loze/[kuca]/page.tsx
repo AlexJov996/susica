@@ -7,6 +7,7 @@ import { NextPrev } from "@/components/page/NextPrev";
 import { Sources } from "@/components/page/Sources";
 import { GrowingTree } from "@/components/tree/GrowingTree";
 import { Lineage } from "@/components/tree/Lineage";
+import { MembersFold } from "@/components/tree/MembersFold";
 import { loadHouse, loadHouses } from "@/lib/data/houses";
 import { autolink } from "@/lib/links/autolink";
 import type { KudaDaljeItem } from "@/lib/links/site";
@@ -64,10 +65,9 @@ export default async function HousePage({ params }: Props) {
           </section>
         )}
         <section aria-labelledby="clanovi" className="mt-20 max-w-[64ch]">
-          <h2 id="clanovi" className="text-[clamp(1.75rem,3vw,2.25rem)]">Сви чланови, по коленима</h2>
-          <div className="mt-6">
+          <MembersFold count={house.people.length}>
             <Lineage data={tree} />
-          </div>
+          </MembersFold>
         </section>
         <Sources sources={sources} />
         <MentionedIn refs={site.backlinks.get(key) ?? []} />

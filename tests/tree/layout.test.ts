@@ -33,3 +33,11 @@ test("a single person still lays out", () => {
   expect(l.nodes).toHaveLength(1);
   expect(Number.isFinite(l.nodes[0].X) && Number.isFinite(l.nodes[0].Y)).toBe(true);
 });
+
+test("every branch finishes growing by the end, however shallow the house", () => {
+  const chain = (d: number, k: number): TreeNode => ({ id: `${d}-${k}`, name: "x", children: d ? [chain(d - 1, 0), chain(d - 1, 1)] : [] });
+  for (let depth = 1; depth <= 12; depth++) {
+    const { nodes } = layoutTree(chain(depth, 0));
+    for (const n of nodes) if (n.p) expect(n.s1!).toBeLessThanOrEqual(1);
+  }
+});

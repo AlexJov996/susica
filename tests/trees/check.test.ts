@@ -45,3 +45,10 @@ test("a changed slug, an empty name and an impossible year are errors", () => {
   expect(checkFamily("Проба.md", file(front, "- **Велимир** (1818–2087)\n  - **Срђан**\n    - **Ана**"), row).errors.join("\n")).toMatch(/2087/);
   expect(checkFamily("Проба.md", file("reread: 2026-10-29\npeopleInDrawing: 3", good), row).errors.join("\n")).toMatch(/peopleInText/);
 });
+
+test("a +N line must name someone who is in the tree", () => {
+  const plus = good + "\n  - **Гордана**";
+  const r = checkFamily("Проба.md", file(front, plus, "- +1 Марија: у прози, не у цртежу"), row);
+  expect(r.errors.join("\n")).toMatch(/Марија.*not in the tree/);
+  expect(checkFamily("Проба.md", file(front, plus, "- +1 ГОРДАНА (1950): у прози"), row).status).toBe("ok");
+});

@@ -12,11 +12,14 @@ import { GrowingTree as Engine } from "./engine";
  * stage is held, then stays free to zoom, drag and search. Every person is a button; the card leads to
  * their page. Under reduced motion it is simply the grown tree.
  */
+const depth = (t: TreeNode): number => (t.children.length ? 1 + Math.max(...t.children.map(depth)) : 0);
+
 export function GrowingTree({ data, title, houseName, email, headingLevel = 2 }: { data: TreeNode; title: string; houseName: string; email?: string; headingLevel?: 1 | 2 }) {
   const scene = useRef<HTMLElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const tree = useRef<Engine | null>(null);
-  const [gen, setGen] = useState<{ n: number; total: number; names: string[] }>({ n: 0, total: 0, names: [] });
+  // the server page already knows how deep the tree goes; the engine reports the same number once it runs
+  const [gen, setGen] = useState<{ n: number; total: number; names: string[] }>(() => ({ n: 0, total: depth(data), names: [] }));
   const [sel, setSel] = useState<LaidNode | null>(null);
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<LaidNode[]>([]);
@@ -77,7 +80,7 @@ export function GrowingTree({ data, title, houseName, email, headingLevel = 2 }:
             <input
               id={`q-${data.id}`}
               type="search"
-              placeholder="нпр. Јован"
+              placeholder="нпр. Јован или Jovan"
               autoComplete="off"
               value={q}
               onChange={(e) => {
@@ -118,6 +121,7 @@ export function GrowingTree({ data, title, houseName, email, headingLevel = 2 }:
             <p className="tree-card empty">Кликните на име на стаблу или потражите претка по имену.</p>
           )}
         </aside>
+        <a className="tree-skip" href={`#posle-${data.id}`}>Прескочи стабло</a>
         <div ref={box} className="tree-box" role="group" aria-label="Стабло; свака особа је дугме">
           <canvas aria-hidden="true" />
           <div className="people" />
@@ -128,6 +132,7 @@ export function GrowingTree({ data, title, houseName, email, headingLevel = 2 }:
           </div>
         </div>
       </div>
+      <span id={`posle-${data.id}`} tabIndex={-1} />
     </section>
   );
 }

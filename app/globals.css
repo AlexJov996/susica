@@ -215,6 +215,8 @@ body:has([data-theme="film"]) { background: #0c0a08; }
 @layer components {
   .tree-stage { display: grid; grid-template-columns: minmax(17rem, 23rem) 1fr; gap: 2rem; padding: 5rem var(--margin) 1.5rem; min-height: 100svh; }
   .tree-side { display: flex; flex-direction: column; gap: 1.75rem; align-self: center; position: relative; z-index: 2; }
+  .tree-skip { position: absolute; left: 1rem; top: 1rem; z-index: 5; padding: .5rem .9rem; border-radius: 6px; background: var(--accent); color: var(--accent-ink); }
+  .tree-skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tree-title { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
   .tree-gen b { display: block; font-family: var(--font-display), serif; font-size: 1.5rem; font-weight: 500; color: var(--accent); letter-spacing: -0.02em; }
   .tree-gen span { display: block; margin-top: .35rem; font-size: 1.0625rem; color: var(--muted); min-height: 3em; }
@@ -291,6 +293,10 @@ body:has([data-theme="film"]) { background: #0c0a08; }
     .tree-box .person:hover .nm, .tree-box .person:focus-visible .nm, .tree-box .person.lit .nm, .tree-box .person.sel .nm, .tree-box.zoomed .person .nm { opacity: 1; }
   }
 
+  .members-fold > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; cursor: pointer; list-style: none; }
+  .members-fold > summary::-webkit-details-marker { display: none; }
+  .members-fold > summary::after { content: "+"; margin-left: auto; font-size: 1.5rem; line-height: 1; color: var(--accent); }
+  .members-fold[open] > summary::after { content: "−"; }
   .lineage { list-style: none; padding: 0; }
   .lineage .lineage { margin: .35rem 0 .35rem 1.25rem; }
   .lineage li { margin-top: .35rem; }

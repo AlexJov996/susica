@@ -8,6 +8,7 @@
 //
 // rootEl holds a <canvas> and a <div class="people">.
 import { LEAF_COLOURS, layoutTree, type LaidNode, type Leaf, type P, type Root } from "@/lib/tree/layout";
+import { nameMatches } from "@/lib/tree/search";
 import type { TreeNode } from "@/lib/tree/types";
 
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -57,6 +58,7 @@ export class GrowingTree {
   private visible = true;
   private raf = 0;
   private io?: IntersectionObserver;
+  private offs: (() => void)[] = [];
   private cw = 0;
   private ch = 0;
   private dpr = 1;
@@ -125,16 +127,21 @@ export class GrowingTree {
     cancelAnimationFrame(this.raf);
     removeEventListener("resize", this.onResize);
     this.io?.disconnect();
+    for (const off of this.offs.splice(0)) off();
     this.layer.replaceChildren();
     this.buttons.clear();
   }
 
   private people() {
+    // under a house root the founders sit one level down, but they are still the first generation
+    const lift = this.nodes[0]?.node.house ? 1 : 0;
     for (const n of this.nodes) {
       if (n.node.house) continue;
       const b = document.createElement("button");
       b.type = "button";
-      b.className = `person g${Math.min(n.d, 9)}`;
+      b.className = `person g${Math.min(n.d - lift, 9)}`;
+      // a name that has not grown in yet is invisible: keep it out of the Tab order until it shows
+      b.tabIndex = this.reduced ? 0 : -1;
       b.dataset.id = n.node.id;
       const face = document.createElement("span");
       face.className = "face";
@@ -239,13 +246,17 @@ export class GrowingTree {
     this.buttons.get(n.id)?.focus({ preventScroll: true });
   }
 
+  /** People whose name (or a word of it) starts with the query, typed in Cyrillic or Latin. */
   find(q: string): LaidNode[] {
-    q = q.trim().toLocaleLowerCase("sr");
-    return q ? this.nodes.filter((n) => !n.node.house && n.node.name.toLocaleLowerCase("sr").startsWith(q)) : [];
+    return this.nodes.filter((n) => !n.node.house && nameMatches(n.node.name, q));
   }
 
   private controls() {
     const el = this.el;
+    const on = <K extends keyof HTMLElementEventMap>(type: K, fn: (e: HTMLElementEventMap[K]) => void) => {
+      el.addEventListener(type, fn);
+      this.offs.push(() => el.removeEventListener(type, fn));
+    };
     const touches = new Map<number, P>();
     let drag: { x: number; y: number; vx: number; vy: number } | null = null;
     let pinch: { dist: number } | null = null;
@@ -254,7 +265,7 @@ export class GrowingTree {
       const r = el.getBoundingClientRect();
       return [e.clientX - r.left, e.clientY - r.top];
     };
-    el.addEventListener("pointerdown", (e) => {
+    on("pointerdown", (e) => {
       if ((e.target as HTMLElement).closest?.(".person, .tree-zoom")) return;
       touches.set(e.pointerId, [e.clientX, e.clientY]);
       if (touches.size === 2) {
@@ -277,7 +288,7 @@ export class GrowingTree {
       el.setPointerCapture?.(e.pointerId);
       this.tween = null;
     });
-    el.addEventListener("pointermove", (e) => {
+    on("pointermove", (e) => {
       if (touches.has(e.pointerId)) touches.set(e.pointerId, [e.clientX, e.clientY]);
       if (pinch && touches.size === 2) {
         const [a, b] = [...touches.values()];
@@ -300,8 +311,8 @@ export class GrowingTree {
         this.setView({ ...this.view }, 1);
       }
     };
-    el.addEventListener("pointerup", end);
-    el.addEventListener("pointercancel", end);
+    on("pointerup", end);
+    on("pointercancel", end);
   }
 
   private toScreen([x, y]: P, cam: Cam): P {
@@ -477,6 +488,7 @@ export class GrowingTree {
       if (was?.t !== t) b.style.transform = t;
       if (was?.cls !== cls) {
         b.classList.toggle("on", on);
+        if (!was || (was.cls & 1) !== (cls & 1)) b.tabIndex = on ? 0 : -1;
         b.classList.toggle("lit", lit);
         b.classList.toggle("dim", !!(cls & 4));
         b.classList.toggle("sel", !!(cls & 8));

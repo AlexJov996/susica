@@ -2,6 +2,7 @@
 // and prose hold, and the tree must match that number, person for person, or declare every difference.
 import matter from "gray-matter";
 import type { TreeRow } from "@/scripts/trees-table";
+import { foldName } from "@/lib/tree/search";
 import { parseFamilyMarkdown } from "./parseFamily";
 
 export interface CheckResult {
@@ -14,16 +15,25 @@ const CAPITAL_WORD = /^[\p{Lu}][\p{Ll}]+$/u;
 const YEAR_MIN = 1800;
 const YEAR_MAX = 2005;
 
+const noteLines = (content: string) =>
+  content.match(/##\s*Напомене о читању[^\n]*\n([\s\S]*?)(?=\n##\s|(?![\s\S]))/)?.[1].split("\n") ?? [];
+
 /** Sum of the `- +N …` / `- -N …` lines under „Напомене о читању“. */
 export function declaredDifference(content: string): number {
-  const m = content.match(/##\s*Напомене о читању[^\n]*\n([\s\S]*?)(?=\n##\s|(?![\s\S]))/);
-  if (!m) return 0;
   let sum = 0;
-  for (const line of m[1].split("\n")) {
+  for (const line of noteLines(content)) {
     const d = line.match(/^\s*-\s*([+-])(\d+)\b/);
     if (d) sum += (d[1] === "+" ? 1 : -1) * Number(d[2]);
   }
   return sum;
+}
+
+/** The first name of every `- +N Име …` line: someone added from the prose, who must then be in the tree. */
+export function declaredAdditions(content: string): string[] {
+  return noteLines(content).flatMap((line) => {
+    const m = line.match(/^\s*-\s*\+\d+\s+([\p{L}]+)/u);
+    return m ? [m[1]] : [];
+  });
 }
 
 export function checkFamily(filename: string, raw: string, row: TreeRow): CheckResult {
@@ -40,6 +50,11 @@ export function checkFamily(filename: string, raw: string, row: TreeRow): CheckR
   if (typeof data.peopleInDrawing === "number") {
     const expected = data.peopleInDrawing + declaredDifference(content);
     if (count !== expected) errors.push(`${count} people in the tree, ${expected} expected (peopleInDrawing ${data.peopleInDrawing} ± declared differences)`);
+  }
+
+  const firstNames = new Set(parsed.people.map((p) => foldName(p.name).split(" ")[0]));
+  for (const name of declaredAdditions(content)) {
+    if (!firstNames.has(foldName(name))) errors.push(`"+" note names ${name}, who is not in the tree`);
   }
 
   const doubleNames = data.doubleNames === true;

@@ -36,6 +36,12 @@ test("find is a case-insensitive prefix match on the name", () => {
   expect(t.find("  ")).toEqual([]);
 });
 
+test("find takes a name typed in Latin", () => {
+  const t = new GrowingTree(el, { data: people });
+  expect(t.find("jo").map((x) => x.node.name)).toEqual(["Јован"]);
+  expect(t.find("Jelena").map((x) => x.node.name)).toEqual(["Јелена"]);
+});
+
 test("destroy stops the loop and empties the people layer", () => {
   const t = new GrowingTree(el, { data: people });
   t.destroy();
@@ -93,4 +99,32 @@ test("a frame draws each branch with a few strokes, not one per segment", () => 
   tick(16);
   // 4 branches + 7 roots, three passes each, plus the leaves
   expect((calls.stroke ?? 0) + (calls.fill ?? 0)).toBeLessThan(11 * 3 + 10);
+});
+
+test("a name that has not grown yet is skipped by Tab; once grown it is reachable", () => {
+  const { tick } = counting();
+  const t = new GrowingTree(el, { data: people });
+  tick(16);
+  const tabs = () => [...el.querySelectorAll<HTMLButtonElement>(".person")].map((b) => b.tabIndex);
+  expect(tabs().every((i) => i === -1)).toBe(true);
+  t.setProgress(1);
+  tick(32);
+  expect(tabs().every((i) => i === 0)).toBe(true);
+});
+
+test("after destroy the tree no longer reacts to the pointer", () => {
+  const t = new GrowingTree(el, { data: people });
+  (t as unknown as { view: { z: number } }).view.z = 2;
+  vi.spyOn(performance, "now").mockReturnValue(10_000);
+  el.setPointerCapture = vi.fn();
+  t.destroy();
+  el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 1, clientX: 5, clientY: 5 }));
+  expect(el.setPointerCapture).not.toHaveBeenCalled();
+});
+
+test("founders under a house root are drawn as founders, their children one size down", () => {
+  new GrowingTree(el, { data: people });
+  const cls = (name: string) => [...el.querySelectorAll<HTMLButtonElement>(".person")].find((b) => b.querySelector(".nm")!.textContent === name)!.className;
+  expect(cls("Јован")).toMatch(/\bg0\b/);
+  expect(cls("Јелена")).toMatch(/\bg1\b/);
 });

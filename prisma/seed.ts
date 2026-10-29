@@ -104,15 +104,15 @@ async function seedFamilies() {
 async function seedHistory() {
   const conceptsDir = join(WIKI_ROOT, "concepts");
   const eraFiles = [
-    { file: "Srpska Despotovina.md", order: 1, image: "/generated/era/despotovina.webp" },
-    { file: "Velika Seoba Srba.md", order: 2, image: "/generated/era/seoba.webp" },
-    { file: "WWII u Sušici.md", order: 3, image: "/generated/era/wwii.webp" },
-    { file: "Posleratna Sušica.md", order: 4, image: "/generated/era/posleratna.webp" },
+    { file: "Srpska Despotovina.md", order: 1 },
+    { file: "Velika Seoba Srba.md", order: 2 },
+    { file: "WWII u Sušici.md", order: 3 },
+    { file: "Posleratna Sušica.md", order: 4 },
   ];
 
   await prisma.historicalEra.deleteMany({});
 
-  for (const { file, order, image } of eraFiles) {
+  for (const { file, order } of eraFiles) {
     const path = join(conceptsDir, file);
     try {
       const raw = readFileSync(path, "utf-8");
@@ -126,7 +126,8 @@ async function seedHistory() {
           endYear: parsed.endYear,
           summary: parsed.summary,
           body: parsed.body,
-          heroImage: image,
+          // no era pictures exist (the old /generated/era/*.webp were never made); the new site does not read this
+          heroImage: null,
           orderIndex: order,
         },
       });
