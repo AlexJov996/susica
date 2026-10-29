@@ -16,7 +16,7 @@ names:
   - { name: Велић Миладин, ref: velic/miladin }
   - { name: Живић Владимир, ref: trajkovic-zivic/vladimir }
   - { name: Јовановић Велимир, ref: jovanovic-i-stolic/velimir }
-  - { name: Јовановић Благоје }
+  - { name: Јовановић Благоје, ref: jovanovic-gligorija/blagoje-1910 }
   - { name: Јевтић Видосав, ref: jevtic-jevtic/vidosav }
   - { name: Максимовић Живојин, ref: maksimovic-jevrema-i-stavre/zivojin }
   - { name: Мицић Веселин, ref: micic/veselin, note: "нема га на првом Јевтићевом списку" }

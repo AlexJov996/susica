@@ -97,8 +97,11 @@ export function buildRegistry(input: RegistryInput, { linkPeople = true }: { lin
     });
   }
 
-  // a personality with a tree person owns that person's full name: in text it means the personality's page
-  const claimed = new Set(input.pages.flatMap((p) => (p.collection === "ljudi" && (p as Licnost).person ? [(p as Licnost).person!] : [])));
+  // a personality owns its name: in text „Крста Крстић“ means the personality's page, not one of the tree people
+  // who share it (the one it claims through `person` keeps only the bare first name, for links inside its house)
+  const licnosti = input.pages.filter((p) => p.collection === "ljudi");
+  const claimed = new Set(licnosti.flatMap((p) => ((p as Licnost).person ? [(p as Licnost).person!] : [])));
+  const taken = new Set(licnosti.flatMap((p) => [p.title, ...(p.aliases ?? [])]).map(norm));
 
   // a person's full name only where the house has one surname (lib/tree/clans personSurname)
   const surname = new Map(input.families.map((f) => [f.slug, personSurname({ surname: f.surname, branch: f.branch ?? null })]));
@@ -109,7 +112,7 @@ export function buildRegistry(input: RegistryInput, { linkPeople = true }: { lin
       key: `person:${p.familySlug}/${p.slug}`,
       title: p.name,
       href: `/loze/${p.familySlug}/${p.slug}`,
-      aliases: claimed.has(`${p.familySlug}/${p.slug}`) ? [p.name] : [p.name, ...(full ? [full] : []), ...(p.birthYear ? [`${p.name} ${p.birthYear}`] : [])],
+      aliases: claimed.has(`${p.familySlug}/${p.slug}`) ? [p.name] : [p.name, ...(full ? [full] : []), ...(p.birthYear ? [`${p.name} ${p.birthYear}`] : [])].filter((a) => !taken.has(norm(a))),
       familySlug: p.familySlug,
       linkable: linkPeople,
     });

@@ -142,3 +142,15 @@ test("a theme that is an ordinary word is not linked automatically", () => {
   const site = assembleSite({ families: [], people: [] }, [kuca, t], { linkPeople: false });
   expect(site.pages.get("zivot:jelo")!.html).not.toContain("/zivot/kuca");
 });
+
+test("a personality's name wins over every tree person of the same name, not only the one it claims", () => {
+  const twoKrstas = [...people, { slug: "krsta-1818", name: "Крста", familySlug: "filic", birthYear: 1818 }];
+  const krsta = page({ type: "licnost", collection: "ljudi", slug: "krsta-filic", title: "Крста Филић", person: "filic/krsta-1925", order: 1, role: "писац" } as Partial<Licnost> as Licnost);
+  const unclaimed = page({ type: "licnost", collection: "ljudi", slug: "danilo-aksic", title: "Данило Аксић", order: 2, role: "заробљеник" } as Partial<Licnost> as Licnost);
+  const text = page({ type: "tema", collection: "zivot", slug: "skola", title: "Школа", order: 1, bodyMd: "Крста Филић је писао. Данило Аксић је био у ропству." } as Partial<Tema> as Tema);
+  const site = assembleSite({ families, people: twoKrstas }, [krsta, unclaimed, text], { linkPeople: true });
+  const t = site.pages.get("zivot:skola")!;
+  expect(t.html).toContain('<a href="/ljudi/krsta-filic">Крста Филић</a>');
+  expect(t.html).toContain('<a href="/ljudi/danilo-aksic">Данило Аксић</a>');
+  expect(t.ambiguous).toEqual([]);
+});
