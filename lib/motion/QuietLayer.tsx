@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-// The quiet layer on every page (spec §8): parts of a page rise into view once, the footer name rises
-// letter by letter with the scroll. Nothing is hidden before this runs or under reduced motion.
+// The quiet layer on every page (spec §8): parts of a page rise into view once, re-run on every route.
+// Nothing is hidden before this runs or under reduced motion. The footer name has its own FooterMark.
 const TARGETS = "main .prose-film > *, main figure, main [data-in-item], main h1, main h2";
 
 export function QuietLayer() {
@@ -25,23 +25,7 @@ export function QuietLayer() {
     );
     els.forEach((el) => io.observe(el));
 
-    let revertMark: (() => void) | undefined;
-    (async () => {
-      const mark = document.querySelector<HTMLElement>("[data-mark]");
-      if (!mark || mark.dataset.split) return;
-      const { gsap } = await import("gsap");
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-      gsap.registerPlugin(ScrollTrigger);
-      const text = mark.textContent ?? "";
-      mark.dataset.split = "1";
-      mark.replaceChildren(...[...text].map((ch) => Object.assign(document.createElement("span"), { textContent: ch, style: "display:inline-block" })));
-      const tween = gsap.fromTo(mark.children, { yPercent: 105 }, { yPercent: 0, ease: "none", stagger: 0.06, scrollTrigger: { trigger: mark.parentElement, start: "top 85%", end: "bottom bottom", scrub: 0.6 } });
-      revertMark = () => tween.scrollTrigger?.kill();
-    })();
-    return () => {
-      io.disconnect();
-      revertMark?.();
-    };
+    return () => io.disconnect();
   }, [pathname]);
   return null;
 }

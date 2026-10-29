@@ -12,6 +12,16 @@ export interface PhotoMeta {
 
 const REGISTRY = join(process.cwd(), "wiki", "photos.md");
 
+/**
+ * The register after a re-extraction: rows produced now (keeping any hand-edited row for the same file),
+ * then every earlier row the extraction did not produce (hand-added photos such as krstic/*).
+ */
+export function mergeRegister(previous: Map<string, PhotoMeta>, produced: PhotoMeta[]): PhotoMeta[] {
+  const rows = produced.map((p) => previous.get(p.file) ?? p);
+  const seen = new Set(rows.map((r) => r.file));
+  return [...rows, ...[...previous.values()].filter((p) => !seen.has(p.file))];
+}
+
 /** The photo register (wiki/photos.md): one table row per published photo, keyed by its path under public/photos. */
 export async function loadPhotos(path: string = REGISTRY): Promise<Map<string, PhotoMeta>> {
   let raw: string;

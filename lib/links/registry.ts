@@ -32,11 +32,16 @@ const KIND_BY_COLLECTION: Partial<Record<Collection, EntityKind>> = {
 
 const norm = (s: string) => s.normalize("NFC").trim().toLocaleLowerCase("sr");
 
-/** "1690–1737" → ["1690", "1737", "1690–1737"]; 1455 → ["1455"]; "XIV век" → ["XIV век"]. */
+/**
+ * The year strings that lead to a timeline point: the year as written, its label, and the year a range starts with.
+ * "1690–1737" → ["1690–1737", "1690"]; 1455 → ["1455"]. A range's end year is not indexed: it is usually the start
+ * of the next point ("1999–2007", "2007–2025"), and on its own it rarely means the range.
+ */
 export function yearAliases(year: number | string, label?: string): string[] {
   const out = new Set<string>([String(year)]);
   if (label) out.add(label);
-  for (const m of String(year).matchAll(/\d{3,4}/g)) out.add(m[0]);
+  const start = String(year).match(/\d{3,4}/);
+  if (start) out.add(start[0]);
   return [...out];
 }
 
@@ -111,7 +116,8 @@ export function buildRegistry(input: RegistryInput, { linkPeople = true }: { lin
       key: `${page.collection}:${page.slug}`,
       title: page.title,
       href: hrefFor(page.collection, page.slug),
-      aliases: kind === "tacka" ? [t.yearLabel, page.title] : [page.title, ...(page.aliases ?? [])],
+      // a point is named in text by its year; its title is often an ordinary word ("Данас", "Окупација")
+      aliases: kind === "tacka" ? [t.yearLabel] : [page.title, ...(page.aliases ?? [])],
       year: kind === "tacka" ? t.year : undefined,
     });
   }

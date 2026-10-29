@@ -8,10 +8,10 @@ test("person href is /loze/<kuca>/<slug>", () => {
   expect(reg.byKey("person:krstic/jordan")?.href).toBe("/loze/krstic/jordan");
 });
 
-test("tacka year range yields three aliases", () => {
+test("tacka year range is reachable by the full range and its start year", () => {
   const years = reg.years();
   expect(years.get("1690")?.key).toBe("letopis:1690-seoba");
-  expect(years.get("1737")?.key).toBe("letopis:1690-seoba");
+  expect(years.get("1737")).toBeUndefined(); // end years are not indexed (final review fix)
   expect(years.get("1690–1737")?.key).toBe("letopis:1690-seoba");
   expect(years.get("1455")?.href).toBe("/letopis/1455-defter");
 });

@@ -35,8 +35,8 @@ export function Odometer({ items, heading }: { items: OdometerItem[]; heading: s
         const at = i * step - step * 0.35;
         cols.forEach((c) => tl.to(c, { yPercent: -(100 / n) * i, duration: step * 0.5, ease: "power3.inOut" }, at));
         tl.fromTo(pics[i], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: step * 0.55, ease: "power3.inOut" }, at)
-          .to(notes[i - 1], { opacity: 0, y: -24, duration: step * 0.2 }, at)
-          .fromTo(notes[i], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: step * 0.25 }, at + step * 0.2);
+          .to(notes[i - 1], { autoAlpha: 0, y: -24, duration: step * 0.2 }, at)
+          .fromTo(notes[i], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: step * 0.25 }, at + step * 0.2);
         const img = pics[i]?.querySelector("img");
         if (img) tl.fromTo(img, { scale: 1.2 }, { scale: 1, duration: step * 0.8, ease: "power2.out" }, at);
       }

@@ -34,3 +34,16 @@ test("emf images are skipped", () => {
   const xml = `<w:body>${p(img("rId9"))}${p(t("Натпис"))}</w:body>`;
   expect(extractDocxImages(xml, rels)).toEqual([]);
 });
+
+import { mergeRegister } from "@/lib/content/photos";
+
+test("re-extraction keeps hand-added rows it did not produce", () => {
+  const previous = new Map([
+    ["krstic/korica.webp", { file: "krstic/korica.webp", caption: "Корица", source: "Крстић 1998", author: "", skip: false }],
+    ["jevtic/1-07.webp", { file: "jevtic/1-07.webp", caption: "Ручно исправљен натпис", source: "Јевтић 2020, део 1", author: "", skip: false }],
+  ]);
+  const produced = [{ file: "jevtic/1-07.webp", caption: "аутоматски", source: "Јевтић 2020, део 1", author: "", skip: false }];
+  const rows = mergeRegister(previous, produced);
+  expect(rows.map((r) => r.file)).toEqual(["jevtic/1-07.webp", "krstic/korica.webp"]);
+  expect(rows[0].caption).toBe("Ручно исправљен натпис");
+});

@@ -4,7 +4,7 @@ import type { Entity, Registry } from "./registry";
 //
 // Wikilinks are translated before markdown:  [[krstic/jordan]]  [[letopis:1455-defter|дефтер]]  [[Дојан бунар]]  [[!Марко]]
 // Automatic links run on the rendered HTML: names, places, page titles and years that the registry knows,
-// first occurrence per paragraph, never inside an existing link, a heading or a quotation.
+// first occurrence per paragraph, never inside an existing link, a heading or a block quotation.
 // A bare first name ("Јован") is only linked on a page that belongs to one house (scope), because outside it
 // the same name means many people; elsewhere a person is linked by full name ("Јордан Крстић").
 
@@ -50,7 +50,7 @@ export function translateWikilinks(md: string, registry: Registry): { md: string
   return { md: out, unresolved };
 }
 
-const BLOCKED = new Set(["a", "h1", "h2", "h3", "blockquote", "code", "pre"]);
+const BLOCKED = new Set(["a", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "code", "pre"]);
 const PARAGRAPH = new Set(["p", "li", "td", "th", "figcaption"]);
 const YEAR = String.raw`\d{3,4}(?:\s?[–-]\s?\d{3,4})?`;
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -93,8 +93,8 @@ export function autolink(html: string, opts: AutolinkOptions): AutolinkResult {
       let entity: Entity | undefined;
       if (year) {
         const normalized = year.replace(/\s?[–-]\s?/, "–");
-        // a range links as a whole when it is a timeline point, else by its first year
-        entity = registry.years().get(normalized) ?? registry.years().get(normalized.split("–")[0]);
+        // a range links only when it is itself a timeline point
+        entity = registry.years().get(normalized);
       } else if (alias) {
         const hits = registry.lookupAlias(alias, scope).filter((e) => e.aliases.some((a) => a.toLocaleLowerCase("sr") === alias.toLocaleLowerCase("sr") && aliasAllowed(e, a, scope)));
         if (hits.length > 1) {

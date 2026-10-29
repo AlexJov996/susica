@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { isEnabled } from "@/lib/content/routes";
+import { FooterMark } from "./FooterMark";
 import { NAV_ITEMS } from "./Nav";
 
 const MORE = [
@@ -53,13 +54,7 @@ export function Footer() {
           )}
         </p>
       </div>
-      <p
-        aria-hidden="true"
-        className="overflow-hidden whitespace-nowrap font-display text-[23vw] font-medium leading-[0.78] tracking-[-0.05em] text-film-gold"
-        data-mark
-      >
-        Сушица
-      </p>
+      <FooterMark text="Сушица" />
       <p className="-mt-20 text-[0.8125rem] text-film-muted">
         Текст и фотографије из књига „Сушица код Грачанице“ (Крстић, 1998) и „Сушица код Грачанице – седам векова опстанка“ (Јевтић, 2020).
       </p>

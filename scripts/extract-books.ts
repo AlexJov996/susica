@@ -7,7 +7,7 @@ import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { extractDocxImages } from "../lib/content/docx";
-import { loadPhotos, type PhotoMeta } from "../lib/content/photos";
+import { loadPhotos, mergeRegister, type PhotoMeta } from "../lib/content/photos";
 
 const ROOT = process.cwd();
 const BOOKS = join(ROOT, "knjige");
@@ -39,20 +39,18 @@ const unzip = (docx: string, entry: string) => execFileSync("unzip", ["-p", docx
       if (rows.some((r) => r.file === file)) continue; // the same picture used twice in the book
       await sharp(unzip(path, `word/media/${media}`)).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).webp({ quality: 78 }).toFile(join(ROOT, "public", "photos", file));
       written++;
-      const kept = previous.get(file);
-      rows.push(
-        kept ?? {
-          file,
-          caption,
-          source: part === "5" ? "Јевтић 2020, фото-прилог" : `Јевтић 2020, део ${part}`,
-          author: "",
-          skip: /Скопља/.test(caption),
-        },
-      );
+      rows.push({
+        file,
+        caption,
+        source: part === "5" ? "Јевтић 2020, фото-прилог" : `Јевтић 2020, део ${part}`,
+        author: "",
+        skip: /Скопља/.test(caption),
+      });
     }
     console.log(`${doc}: ${images.length} pictures, ${written} written, ${images.filter((i) => i.caption).length} with a caption`);
   }
 
+  const register = mergeRegister(previous, rows);
   const cell = (s: string) => s.replace(/\|/g, "/");
   writeFileSync(
     REGISTER,
@@ -66,9 +64,9 @@ const unzip = (docx: string, entry: string) => execFileSync("unzip", ["-p", docx
       "",
       "| file | caption | source | author | skip |",
       "|---|---|---|---|---|",
-      ...rows.map((r) => `| ${r.file} | ${cell(r.caption)} | ${cell(r.source)} | ${cell(r.author)} | ${r.skip ? "да" : ""} |`),
+      ...register.map((r) => `| ${r.file} | ${cell(r.caption)} | ${cell(r.source)} | ${cell(r.author)} | ${r.skip ? "да" : ""} |`),
       "",
     ].join("\n"),
   );
-  console.log(`register: ${rows.length} photos, ${rows.filter((r) => r.caption).length} with a caption`);
+  console.log(`register: ${register.length} photos, ${register.filter((r) => r.caption).length} with a caption`);
 })();
