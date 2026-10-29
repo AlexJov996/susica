@@ -79,3 +79,36 @@ export interface CrkvaIntro {
 
 /** The parts the 1991 drawing of the foundations names. */
 export type FloorPart = "oltar" | "naos" | "pilastri";
+
+/** A theme of village life (`wiki/zivot/`). */
+export interface Tema extends BasePage {
+  type: "tema";
+  order: number;
+  /** False for titles that are ordinary words (Кућа, Јело): they link only through a wikilink. */
+  autolink?: boolean;
+}
+
+/** A personality (`wiki/ljudi/`); `person` is the `kuca/slug` of the same man or woman in a tree. */
+export interface Licnost extends BasePage {
+  type: "licnost";
+  order: number;
+  role: string;
+  born?: number;
+  died?: number;
+  person?: string;
+}
+
+/** One name on a memorial list, as the book prints it (surname first). */
+export interface SpomenIme {
+  name: string;
+  ref?: string;
+  note?: string;
+}
+
+/** A memorial group (`wiki/spomen/`): no page of its own, a section of `/spomen`. */
+export interface SpomenGrupa extends BasePage {
+  type: "spomen";
+  order: number;
+  years: string;
+  names: SpomenIme[];
+}

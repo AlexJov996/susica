@@ -6,7 +6,7 @@ import { Loze } from "@/components/home/Loze";
 import { WhatIs } from "@/components/home/WhatIs";
 import { Odometer, type OdometerItem } from "@/components/scenes/Odometer";
 import { WindowGrow } from "@/components/scenes/WindowGrow";
-import { mapPlaces } from "@/app/(novi)/atar/places";
+import { mapPlaces } from "@/lib/atar/places";
 import { loadAtarIntro, loadCollection, loadCrkvaIntro } from "@/lib/content/load";
 import { getSite } from "@/lib/links/site";
 import { getPhoto } from "@/lib/content/photos";

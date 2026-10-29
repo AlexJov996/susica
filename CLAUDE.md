@@ -88,6 +88,9 @@ app/(novi)/                    — the site, Film theme, Nav/Footer/Grain/QuietL
   atar/[mesto]/page.tsx        — one place
   crkva/page.tsx               — the church: six acts, floor plan (components/crkva), people, tokens
   crkva/[cin]/page.tsx         — one act
+  zivot/page.tsx, zivot/[tema] — themes of village life
+  ljudi/page.tsx, ljudi/[osoba] — personalities; `person: kuca/slug` links the tree and takes over that person's full name in text
+  spomen/page.tsx              — memorial lists; a group has no page, its href is `/spomen#<slug>`; names in frontmatter (`ref` to a tree person, else the house when the surname names exactly one)
 app/(pristup)/pristup/         — the password page, no navigation
 ```
 

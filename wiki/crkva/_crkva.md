@@ -9,7 +9,7 @@ sources:
 plan:
   - { part: oltar, cin: 3 }
   - { part: naos, cin: 1 }
-  - { part: pilastri, cin: 5 }
+  - { part: pilastri, cin: 1 }
 people:
   - { name: Георгије звани Костадин, role: "син Буислава, сахрањен крај цркве; његово име носи надгробна плоча из 14. или 15. века", cin: 1 }
   - { name: поп Радица, role: "свештеник у турском попису 1455.", cin: 1 }

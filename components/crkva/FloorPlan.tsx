@@ -34,8 +34,8 @@ export function FloorPlan({ parts }: { parts: { id: FloorPart; href: string; act
           </g>,
         )}
         <circle className="fp-dome" cx="352" cy="294" r="78" />
-        <text x="352" y="300" textAnchor="middle">наос</text>
-        <text x="178" y="300" textAnchor="middle">олтар</text>
+        <text x="352" y="300" textAnchor="middle" aria-hidden="true">наос</text>
+        <text x="178" y="300" textAnchor="middle" aria-hidden="true">олтар</text>
       </svg>
       <figcaption className="meta mt-3">Према скици основе из 1991. (Јевтић 2020, део 3). Испрекидани круг је кубе.</figcaption>
     </figure>
