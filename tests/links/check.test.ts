@@ -6,7 +6,7 @@ import { input, tacka } from "./fixtures";
 
 const photosDir = join(__dirname, "../fixtures/photos");
 const people = { families: input.families, people: input.people };
-const check = (pages: ReturnType<typeof tacka>[]) => checkSite(assembleSite(people, pages), { photosDir });
+const check = (pages: ReturnType<typeof tacka>[]) => checkSite(assembleSite(people, pages, { linkPeople: true }), { photosDir });
 
 test("unresolved wikilink is an error with file path", () => {
   const r = check([tacka("1455-defter", "Дефтер", 1455, 1, { bodyMd: "Види [[Непостојећи]] и Јордан Крстић.", file: "wiki/letopis/1455-defter.md" })]);
@@ -29,7 +29,7 @@ test("existing hero file is fine", () => {
 });
 
 test("ambiguous name is a warning", () => {
-  const site = assembleSite(people, [tacka("1455-defter", "Дефтер", 1455, 1, { bodyMd: "Јордан Крстић." })]);
+  const site = assembleSite(people, [tacka("1455-defter", "Дефтер", 1455, 1, { bodyMd: "Јордан Крстић." })], { linkPeople: true });
   site.pages.get("letopis:1455-defter")!.ambiguous.push({ text: "Јован", candidates: ["person:krstic/jovan-1860", "person:krstic/jovan-1912"] });
   const r = checkSite(site, { photosDir });
   expect(r.warnings).toContainEqual(expect.stringContaining("Јован"));
@@ -44,4 +44,30 @@ test("embedded photo that does not exist is an error", () => {
 test("embedded photo that exists is fine", () => {
   const r = check([tacka("1455-defter", "Дефтер", 1455, 1, { bodyMd: "Јордан Крстић.\n\n![[jevtic/1-01.webp]]" })]);
   expect(r.errors).toEqual([]);
+});
+
+import { checkHrefs, sourceHrefs } from "@/lib/links/check";
+
+test("hrefs written in components must lead to a page or an enabled route", () => {
+  const site = assembleSite(people, [tacka("1455-defter", "Дефтер", 1455, 1, { bodyMd: "Јордан Крстић." })], { linkPeople: true });
+  const errors = checkHrefs(
+    [
+      { file: "components/home/WhatIs.tsx", href: "/letopis/1455-defter" },
+      { file: "components/home/WhatIs.tsx", href: "/letopis" },
+      { file: "components/home/WhatIs.tsx", href: "/letopis/1961-vrhunac" },
+      { file: "components/home/WhatIs.tsx", href: "/loze" },
+      { file: "components/home/WhatIs.tsx", href: "/photos/jevtic/1-01.webp" },
+    ],
+    site,
+    ["/", "/letopis"],
+  );
+  expect(errors).toEqual([
+    "components/home/WhatIs.tsx: link /letopis/1961-vrhunac does not lead to a page",
+    "components/home/WhatIs.tsx: link /loze does not lead to a page",
+  ]);
+});
+
+test("sourceHrefs finds JSX and object hrefs", () => {
+  const src = `<Link href="/letopis/1321-povelja">x</Link> const a = { href: "/letopis", label: "Л" }; <a href={\`/letopis/\${t.slug}\`}>`;
+  expect(sourceHrefs(src)).toEqual(["/letopis/1321-povelja", "/letopis"]);
 });

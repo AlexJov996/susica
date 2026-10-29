@@ -54,8 +54,9 @@ export function Odometer({ items, heading }: { items: OdometerItem[]; heading: s
             <div className="odo-num" aria-hidden="true">
               {digits.map((col, d) => (
                 <span key={d} className="odo-col" data-odo-col>
+                  {/* digits are drawn from data-d so the counter is not read as text */}
                   {col.map((ch, i) => (
-                    <span key={i}>{ch}</span>
+                    <span key={i} data-d={ch} />
                   ))}
                 </span>
               ))}

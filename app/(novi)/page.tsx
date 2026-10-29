@@ -1,11 +1,34 @@
-export default function HomePage() {
+import { Census, type Popis } from "@/components/home/Census";
+import { FromBooks } from "@/components/home/FromBooks";
+import { WhatIs } from "@/components/home/WhatIs";
+import { Odometer, type OdometerItem } from "@/components/scenes/Odometer";
+import { WindowGrow } from "@/components/scenes/WindowGrow";
+import { loadCollection } from "@/lib/content/load";
+import { getPhoto } from "@/lib/content/photos";
+import type { BasePage, Tacka } from "@/lib/content/types";
+
+export default async function HomePage() {
+  const [tacke, brojevi] = await Promise.all([loadCollection<Tacka>("letopis"), loadCollection<BasePage & { popisi: Popis[]; istaknuto: number[] }>("brojevi")]);
+  const onHome = tacke.filter((t) => t.onHome);
+  const items: OdometerItem[] = await Promise.all(
+    onHome.map(async (t) => ({ year: t.slug.slice(0, 4), yearLabel: t.yearLabel, title: t.title, summary: t.summary, href: `/letopis/${t.slug}`, photo: await getPhoto(t.hero) })),
+  );
+  const popisi = brojevi.find((b) => b.slug === "popisi");
+  const [hero, krstic, jevtic] = await Promise.all([getPhoto("jevtic/1-05.webp"), getPhoto("krstic/korica.webp"), getPhoto("jevtic/1-01.webp")]);
+
   return (
-    <section className="px-[var(--margin)] pt-40">
-      <h1 className="text-[clamp(3rem,7vw,7rem)]">Сушица, седам векова опстанка</h1>
-      <p className="prose-film mt-8">
-        Српско село испод Велетина, на ободу Косовског поља, први пут записано у повељи краља Милутина 1321. године.
-        Ђурђевдан, Митровдан, Свети Никола: ћирилица са свим словима — љ, њ, џ, ђ, ћ, ж, ш.
-      </p>
-    </section>
+    <>
+      <WindowGrow
+        photo={hero}
+        lineA="Сушица,"
+        lineB="седам векова опстанка"
+        lead="Српско село код Грачанице, први пут записано у повељи краља Милутина 1321. Ово је његов летопис."
+        cta={{ href: "/letopis", label: "Летопис села" }}
+      />
+      <WhatIs />
+      {items.length > 0 && <Odometer items={items} heading="Летопис, година по година" />}
+      {popisi && <Census popisi={popisi.popisi} istaknuto={popisi.istaknuto} />}
+      <FromBooks krstic={krstic} jevtic={jevtic} />
+    </>
   );
 }

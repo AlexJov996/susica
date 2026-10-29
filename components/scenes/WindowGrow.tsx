@@ -15,10 +15,10 @@ export function WindowGrow({ photo, lineA, lineB, lead, cta }: { photo: PhotoInf
   useScene(ref, {
     hold: 2,
     build(tl, { q, phone }) {
-      tl.fromTo(q(".grow-pic"), { clipPath: phone ? "inset(30% 18% 30% 18%)" : "inset(26% 38% 26% 38%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power2.inOut" }, 0)
+      tl.fromTo(q(".grow-pic"), { clipPath: phone ? "inset(20% 8% 20% 8%)" : "inset(12% 18% 12% 18%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power2.inOut" }, 0)
         .fromTo(q(".grow-pic img"), { scale: 1.35 }, { scale: 1, duration: 0.6, ease: "power2.inOut" }, 0)
-        .fromTo(q(".split-a"), { x: () => innerWidth * 0.18 }, { x: 0, duration: 0.55, ease: "power2.inOut" }, 0.05)
-        .fromTo(q(".split-b"), { x: () => -innerWidth * 0.18 }, { x: 0, duration: 0.55, ease: "power2.inOut" }, 0.05)
+        .fromTo(q(".split-a"), { x: () => (phone ? 0 : innerWidth * 0.18) }, { x: 0, duration: 0.55, ease: "power2.inOut" }, 0.05)
+        .fromTo(q(".split-b"), { x: () => (phone ? 0 : -innerWidth * 0.18) }, { x: 0, duration: 0.55, ease: "power2.inOut" }, 0.05)
         .fromTo(q(".grow-copy > *"), { y: 40 }, { y: 0, stagger: 0.06, duration: 0.2, ease: "power3.out" }, 0.66)
         .to(q(".grow-copy > *"), { opacity: 1, stagger: 0.06, duration: 0.2 }, 0.66);
     },

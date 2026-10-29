@@ -13,6 +13,8 @@ export interface Entity {
   aliases: string[];
   familySlug?: string;
   year?: number | string;
+  /** False while the entity's page does not exist yet: mentions resolve but render as plain text. */
+  linkable?: boolean;
 }
 
 export interface RegistryInput {
@@ -73,7 +75,7 @@ export class Registry {
   }
 }
 
-export function buildRegistry(input: RegistryInput): Registry {
+export function buildRegistry(input: RegistryInput, { linkPeople = true }: { linkPeople?: boolean } = {}): Registry {
   const entities: Entity[] = [];
 
   for (const f of input.families) {
@@ -83,6 +85,7 @@ export function buildRegistry(input: RegistryInput): Registry {
       title: f.surname,
       href: `/loze/${f.slug}`,
       aliases: [f.surname, ...(f.branch ? [f.branch] : [])],
+      linkable: linkPeople,
     });
   }
 
@@ -96,6 +99,7 @@ export function buildRegistry(input: RegistryInput): Registry {
       href: `/loze/${p.familySlug}/${p.slug}`,
       aliases: [p.name, ...(full ? [full] : []), ...(p.birthYear ? [`${p.name} ${p.birthYear}`] : [])],
       familySlug: p.familySlug,
+      linkable: linkPeople,
     });
   }
 

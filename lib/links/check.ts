@@ -21,3 +21,20 @@ export function checkSite(site: Site, { photosDir }: { photosDir: string }): Che
   }
   return { errors, warnings };
 }
+
+/** Literal internal hrefs in source code (template literals are built from data and checked through pages). */
+export function sourceHrefs(src: string): string[] {
+  return [...src.matchAll(/href(?:=|:\s*)"(\/[^"]*)"/g)].map((m) => m[1]);
+}
+
+/** Links written by hand in components must point at an existing page or an enabled route; static files are fine. */
+export function checkHrefs(hrefs: { file: string; href: string }[], site: Site, routes: string[]): string[] {
+  const pages = new Set([...site.pages.values()].map((p) => `/${p.collection}/${p.slug}`));
+  const errors: string[] = [];
+  for (const { file, href } of hrefs) {
+    const path = href.split(/[?#]/)[0];
+    if (/\.[a-z0-9]+$/i.test(path) || routes.includes(path) || pages.has(path)) continue;
+    errors.push(`${file}: link ${path} does not lead to a page`);
+  }
+  return errors;
+}

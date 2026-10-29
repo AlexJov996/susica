@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { loadCollection, renderMarkdown } from "@/lib/content/load";
+import { isEnabled, linkableCollections } from "@/lib/content/routes";
 import type { BasePage, Collection } from "@/lib/content/types";
 import { loadPeopleIndex } from "@/lib/data/people";
 import { autolink, resolveTarget, translateWikilinks } from "./autolink";
@@ -17,8 +18,8 @@ export interface Site {
 export const COLLECTIONS: Collection[] = ["letopis", "atar", "crkva", "zivot", "ljudi", "spomen", "dokumenti", "brojevi"];
 
 /** Registry, rendered pages and backlinks from people + wiki pages. Pure, so it is testable without a database. */
-export function assembleSite(people: Omit<RegistryInput, "pages">, pages: BasePage[]): Site {
-  const registry = buildRegistry({ ...people, pages });
+export function assembleSite(people: Omit<RegistryInput, "pages">, pages: BasePage[], { linkPeople = isEnabled("/loze") }: { linkPeople?: boolean } = {}): Site {
+  const registry = buildRegistry({ ...people, pages }, { linkPeople });
   const rendered = pages.map((p): RenderedPage => {
     const key = `${p.collection}:${p.slug}`;
     const wiki = translateWikilinks(p.bodyMd, registry);
@@ -34,7 +35,7 @@ export function assembleSite(people: Omit<RegistryInput, "pages">, pages: BasePa
 
 /** The whole site, read once per build/request. */
 export const getSite = cache(async (): Promise<Site> => {
-  const [people, ...collections] = await Promise.all([loadPeopleIndex(), ...COLLECTIONS.map((c) => loadCollection(c))]);
+  const [people, ...collections] = await Promise.all([loadPeopleIndex(), ...linkableCollections().map((c) => loadCollection(c))]);
   return assembleSite(people, collections.flat());
 });
 

@@ -8,7 +8,7 @@ const pages = [
   tacka("1690-seoba", "Велика сеоба", "1690–1737", 5, { bodyMd: "После 1455. године.", hero: "jevtic/1-14.webp" }),
   input.pages.find((p) => p.collection === "atar")!,
 ];
-const site = assembleSite({ families: input.families, people: input.people }, pages);
+const site = assembleSite({ families: input.families, people: input.people }, pages, { linkPeople: true });
 
 test("backlinks list every page linking to entity", () => {
   const refs = site.backlinks.get("letopis:1455-defter") ?? [];
@@ -35,4 +35,13 @@ test("kudaDalje returns at most 3 and prefers next in collection", () => {
 test("last page in a collection offers the previous one", () => {
   const out = kudaDalje(site.pages.get("letopis:1690-seoba")!, site);
   expect(out[0]).toMatchObject({ href: "/letopis/1455-defter", why: "prethodna" });
+});
+
+test("while family pages are off, person wikilinks stay plain text without an error", () => {
+  const off = assembleSite({ families: input.families, people: input.people }, [tacka("1455-defter", "Дефтер", 1455, 3, { bodyMd: "Домаћин [[krstic/jordan|Јордан]] и Јордан Крстић, пре 1690." }), tacka("1690-seoba", "Сеоба", 1690, 5, { bodyMd: "После 1455." })], { linkPeople: false });
+  const page = off.pages.get("letopis:1455-defter")!;
+  expect(page.html).not.toContain("/loze/");
+  expect(page.html).toContain("Домаћин Јордан");
+  expect(page.unresolved).toEqual([]);
+  expect(page.links).toContain("letopis:1690-seoba");
 });

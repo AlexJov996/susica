@@ -16,7 +16,7 @@ export function Footer() {
   const links = [...NAV_ITEMS, ...MORE].filter((i) => isEnabled(i.href));
   const email = process.env.SITE_CONTACT_EMAIL;
   return (
-    <footer className="mt-32 grid min-h-[80svh] grid-rows-[auto_1fr_auto_auto] bg-film-surface px-[var(--margin)] pb-5 pt-12">
+    <footer className="mt-32 grid grid-rows-[auto_auto_auto] gap-y-24 bg-film-surface px-[var(--margin)] pb-5 pt-12">
       <div className="grid grid-cols-2 gap-8 text-base md:grid-cols-4">
         <p className="text-film-muted">
           <b className="block font-medium text-film-ink">Сушица</b>
@@ -55,12 +55,12 @@ export function Footer() {
       </div>
       <p
         aria-hidden="true"
-        className="row-start-3 overflow-hidden whitespace-nowrap font-display text-[23vw] font-medium leading-[0.78] tracking-[-0.05em] text-film-gold"
+        className="overflow-hidden whitespace-nowrap font-display text-[23vw] font-medium leading-[0.78] tracking-[-0.05em] text-film-gold"
         data-mark
       >
         Сушица
       </p>
-      <p className="row-start-4 mt-5 text-[0.8125rem] text-film-muted">
+      <p className="-mt-20 text-[0.8125rem] text-film-muted">
         Текст и фотографије из књига „Сушица код Грачанице“ (Крстић, 1998) и „Сушица код Грачанице – седам векова опстанка“ (Јевтић, 2020).
       </p>
     </footer>
