@@ -42,7 +42,7 @@ prisma/*.db-journal
 *.swp
 
 # Source PDF (too large for GitHub, derived data is in wiki/)
-Susica.pdf
+knjige/Susica.pdf
 
 # PDF reprint pipeline working data (multi-GB: source PDF, rasters, OCR text, figures)
 # The scripts that produce it are committed; the output is not.
