@@ -50,6 +50,13 @@ export function frontmatterLinks(page: BasePage, registry: Registry): string[] {
   });
 }
 
+/** Markdown outside the collections (the glossary, the books page) through the same wikilink and autolink pipeline. */
+export function renderInSite(md: string, site: Site, selfKey?: string): { html: string; links: string[]; unresolved: { text: string }[] } {
+  const wiki = translateWikilinks(md, site.registry);
+  const linked = autolink(renderMarkdown(wiki.md), { registry: site.registry, selfKey });
+  return { html: linked.html, links: linked.links, unresolved: wiki.unresolved };
+}
+
 /** The whole site, read once per build/request. */
 export const getSite = cache(async (): Promise<Site> => {
   const [people, ...collections] = await Promise.all([loadPeopleIndex(), ...linkableCollections().map((c) => loadCollection(c))]);

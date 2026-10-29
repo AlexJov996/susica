@@ -112,3 +112,54 @@ export interface SpomenGrupa extends BasePage {
   years: string;
   names: SpomenIme[];
 }
+
+export interface TabelaKolona {
+  key: string;
+  label: string;
+  num?: boolean;
+}
+
+/** One table of numbers (`wiki/brojevi/`): no page of its own, a section of `/brojevi`. */
+export interface Tabela extends BasePage {
+  type: "tabela";
+  order: number;
+  columns: TabelaKolona[];
+  rows: Record<string, string | number | null>[];
+  /** The book's own sum row, printed as given and never computed. */
+  total?: Record<string, string | number | null>;
+  chart?: { kind: "line" | "bar" | "pyramid"; x: string; y: string[] };
+  notes?: string[];
+}
+
+/** A document the books print (`wiki/dokumenti/`); `transcript` says whether the body is the book's text of it. */
+export interface Dokument extends BasePage {
+  type: "dokument";
+  order: number;
+  year: string;
+  image?: string;
+  images?: string[];
+  transcript: boolean;
+}
+
+export interface RecnikRec {
+  word: string;
+  meaning: string;
+  /** A wikilink target that tells the thing, e.g. `zivot:svadbe`. */
+  vidi?: string;
+}
+
+/** `wiki/recnik.md`: Krstić's list of lesser-known words. */
+export interface Recnik {
+  summary: string;
+  sources: string[];
+  words: RecnikRec[];
+  bodyMd: string;
+}
+
+/** `wiki/o-knjigama.md`: the two books. */
+export interface OKnjigama {
+  title: string;
+  summary: string;
+  sources: string[];
+  bodyMd: string;
+}

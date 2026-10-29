@@ -1,5 +1,5 @@
 import { Atar, homePlaces } from "@/components/home/Atar";
-import { Census, type Popis } from "@/components/home/Census";
+import { Census, censusRows } from "@/components/home/Census";
 import { Crkva } from "@/components/home/Crkva";
 import { FromBooks } from "@/components/home/FromBooks";
 import { Loze } from "@/components/home/Loze";
@@ -10,10 +10,10 @@ import { mapPlaces } from "@/lib/atar/places";
 import { loadAtarIntro, loadCollection, loadCrkvaIntro } from "@/lib/content/load";
 import { getSite } from "@/lib/links/site";
 import { getPhoto } from "@/lib/content/photos";
-import type { BasePage, Tacka } from "@/lib/content/types";
+import type { Tabela, Tacka } from "@/lib/content/types";
 
 export default async function HomePage() {
-  const [tacke, brojevi] = await Promise.all([loadCollection<Tacka>("letopis"), loadCollection<BasePage & { popisi: Popis[]; istaknuto: number[] }>("brojevi")]);
+  const [tacke, brojevi] = await Promise.all([loadCollection<Tacka>("letopis"), loadCollection<Tabela & { istaknuto: number[] }>("brojevi")]);
   const onHome = tacke.filter((t) => t.onHome);
   const items: OdometerItem[] = await Promise.all(
     onHome.map(async (t) => ({ year: t.slug.slice(0, 4), yearLabel: t.yearLabel, title: t.title, summary: t.summary, href: `/letopis/${t.slug}`, photo: await getPhoto(t.hero) })),
@@ -39,7 +39,7 @@ export default async function HomePage() {
       <Loze />
       <Atar places={places} summary={atar.summary} />
       <Crkva photos={crkvaPhotos} summary={crkva.summary} />
-      {popisi && <Census popisi={popisi.popisi} istaknuto={popisi.istaknuto} />}
+      {popisi && <Census popisi={censusRows(popisi)} istaknuto={popisi.istaknuto} />}
       <FromBooks krstic={krstic} jevtic={jevtic} />
     </>
   );
