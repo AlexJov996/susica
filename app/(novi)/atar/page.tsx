@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/page/Breadcrumbs";
 import { Sources } from "@/components/page/Sources";
 import { loadAtarIntro } from "@/lib/content/load";
 import { getSite } from "@/lib/links/site";
-import { mapPlaces } from "./places";
+import { mapPlaces } from "@/lib/atar/places";
 
 export const metadata: Metadata = {
   title: "Атар",

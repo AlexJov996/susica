@@ -71,3 +71,11 @@ test("an act page shows its years and leads to the acts on either side", async (
   expect(html).toMatch(/href="\/crkva\/4-c"/);
   expect(html).toMatch(/href="\/crkva"[^>]*>Црква</);
 });
+
+test("the floor plan's word labels are hidden from screen readers: the linked parts already carry the names", async () => {
+  const html = await render(CrkvaPage());
+  const plan = html.slice(html.indexOf('class="floor-plan'), html.indexOf("</svg>", html.indexOf('class="floor-plan')));
+  const texts = plan.match(/<text[^>]*>/g) ?? [];
+  expect(texts.length).toBeGreaterThan(0);
+  for (const t of texts) expect(t).toContain('aria-hidden="true"');
+});

@@ -6,7 +6,7 @@ import { Article } from "@/components/page/Article";
 import { loadCollection } from "@/lib/content/load";
 import type { Mesto } from "@/lib/content/types";
 import { getSite, kudaDalje, neighbours } from "@/lib/links/site";
-import { asMesto, mapPlaces } from "../places";
+import { asMesto, mapPlaces } from "@/lib/atar/places";
 
 type Props = { params: Promise<{ mesto: string }> };
 
