@@ -1,5 +1,6 @@
 import { Census, type Popis } from "@/components/home/Census";
 import { FromBooks } from "@/components/home/FromBooks";
+import { Loze } from "@/components/home/Loze";
 import { WhatIs } from "@/components/home/WhatIs";
 import { Odometer, type OdometerItem } from "@/components/scenes/Odometer";
 import { WindowGrow } from "@/components/scenes/WindowGrow";
@@ -27,6 +28,7 @@ export default async function HomePage() {
       />
       <WhatIs />
       {items.length > 0 && <Odometer items={items} heading="Летопис, година по година" />}
+      <Loze />
       {popisi && <Census popisi={popisi.popisi} istaknuto={popisi.istaknuto} />}
       <FromBooks krstic={krstic} jevtic={jevtic} />
     </>

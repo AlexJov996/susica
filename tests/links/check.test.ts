@@ -71,3 +71,17 @@ test("sourceHrefs finds JSX and object hrefs", () => {
   const src = `<Link href="/letopis/1321-povelja">x</Link> const a = { href: "/letopis", label: "Л" }; <a href={\`/letopis/\${t.slug}\`}>`;
   expect(sourceHrefs(src)).toEqual(["/letopis/1321-povelja", "/letopis"]);
 });
+
+test("hand-written links to houses and people count when the registry has them", () => {
+  const site = assembleSite(people, [], { linkPeople: true });
+  const errors = checkHrefs(
+    [
+      { file: "components/home/Loze.tsx", href: "/loze/krstic" },
+      { file: "components/home/Loze.tsx", href: "/loze/krstic/jordan" },
+      { file: "components/home/Loze.tsx", href: "/loze/nepostoji" },
+    ],
+    site,
+    ["/", "/letopis", "/loze"],
+  );
+  expect(errors).toEqual(["components/home/Loze.tsx: link /loze/nepostoji does not lead to a page"]);
+});

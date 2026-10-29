@@ -5,7 +5,7 @@ import { checkHrefs, checkSite, sourceHrefs } from "../lib/links/check";
 import { getSite } from "../lib/links/site";
 
 const ROOT = process.cwd();
-const SOURCE_DIRS = ["app/(novi)", "components/home", "components/layout", "components/page", "components/scenes"];
+const SOURCE_DIRS = ["app/(novi)", "components/home", "components/layout", "components/page", "components/scenes", "components/tree"];
 
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {

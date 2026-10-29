@@ -29,7 +29,8 @@ export function sourceHrefs(src: string): string[] {
 
 /** Links written by hand in components must point at an existing page or an enabled route; static files are fine. */
 export function checkHrefs(hrefs: { file: string; href: string }[], site: Site, routes: string[]): string[] {
-  const pages = new Set([...site.pages.values()].map((p) => `/${p.collection}/${p.slug}`));
+  // wiki pages, plus houses and people once their routes are live
+  const pages = new Set([...[...site.pages.values()].map((p) => `/${p.collection}/${p.slug}`), ...site.registry.entities.filter((e) => e.linkable !== false).map((e) => e.href)]);
   const errors: string[] = [];
   for (const { file, href } of hrefs) {
     const path = href.split(/[?#]/)[0];
