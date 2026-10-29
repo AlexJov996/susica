@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { prisma } from "@/lib/db";
+import { loadFamilyRows } from "./source";
 import { assignPersonSlugs } from "@/lib/parser/personSlug";
 
 export interface FamilyRef {
@@ -24,16 +24,7 @@ export interface PersonRef {
  * seeded rows (spec §4.4) instead of being stored, because the only database is shared with the live site.
  */
 export const loadPeopleIndex = cache(async (): Promise<{ families: FamilyRef[]; people: PersonRef[] }> => {
-  const families = await prisma.family.findMany({
-    orderBy: { orderIndex: "asc" },
-    select: {
-      id: true, slug: true, surname: true, branch: true, clan: true,
-      people: {
-        orderBy: [{ generation: "asc" }, { siblingOrder: "asc" }, { name: "asc" }],
-        select: { id: true, name: true, birthYear: true, deathYear: true, parentId: true },
-      },
-    },
-  });
+  const families = await loadFamilyRows();
 
   const people: PersonRef[] = [];
   for (const f of families) {
