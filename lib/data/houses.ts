@@ -15,7 +15,7 @@ export const loadHouses = cache(async (): Promise<House[]> => {
           orderBy: [{ generation: "asc" }, { siblingOrder: "asc" }, { name: "asc" }],
           select: {
             id: true, name: true, nickname: true, spouseName: true, spouseBirth: true, spouseDeath: true, birthYear: true, deathYear: true, parentId: true,
-            generation: true, siblingOrder: true, isCasualty: true, casualtyNote: true,
+            generation: true, siblingOrder: true, isCasualty: true, casualtyNote: true, notes: true,
           },
         },
       },

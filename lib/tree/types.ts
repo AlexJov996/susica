@@ -26,6 +26,8 @@ export interface HousePerson {
   siblingOrder: number;
   isCasualty: boolean;
   casualtyNote: string | null;
+  /** what the book says besides the dates: profession, where married or moved */
+  notes: string | null;
 }
 
 export interface House {

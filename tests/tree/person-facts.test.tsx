@@ -36,3 +36,10 @@ test("Страдање with the note only when the person is a casualty", () => 
   expect(html).toContain("Страдање");
   expect(html).toContain("погинуо 1943.");
 });
+
+test("the book's note on a person is shown as Белешка, and only when there is one", () => {
+  const withNote = renderToString(<PersonFacts view={view({ person: person({ id: "j", name: "Јован", notes: "рудар, исељен у Београд" }) })} />);
+  expect(withNote).toContain("Белешка");
+  expect(withNote).toContain("рудар, исељен у Београд");
+  expect(renderToString(<PersonFacts view={view()} />)).not.toContain("Белешка");
+});
