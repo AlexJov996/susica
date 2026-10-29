@@ -360,3 +360,32 @@ body:has([data-theme="film"]) { background: #0c0a08; }
   @media (min-width: 768px) { .spomen-names { columns: 2; } }
   @media (min-width: 1024px) { .spomen-names { columns: 3; } }
 }
+
+/* Бројеви: charts and tables (components/brojevi). Series colours validated for the dark ground (dataviz validator). */
+@layer components {
+  .chart { width: 100%; height: auto; overflow: visible; }
+  .chart-s1 { --series: #a67e34; }
+  .chart-s2 { --series: #3a86bd; }
+  .chart-line { stroke: var(--series); stroke-width: 2; stroke-linejoin: round; }
+  .chart-dot { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+  .chart-bar, .bar-left, .bar-right { fill: var(--series, #a67e34); }
+  .bar-left { --series: #a67e34; }
+  .bar-right { --series: #3a86bd; }
+  .chart-axis { stroke: #3a3128; stroke-width: 1; }
+  .chart-value { fill: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .chart-tick { fill: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .chart-legend { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; gap: 1.5rem; font-size: 1rem; }
+  .chart-legend li { display: flex; align-items: center; gap: .5rem; }
+  .chart-legend .swatch { width: 12px; height: 12px; border-radius: 3px; background: var(--series); }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; }
+  .data-table th { text-align: left; font-weight: 500; color: var(--muted); border-bottom: 1px solid #3a3128; padding: .5rem .75rem .5rem 0; }
+  .data-table td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid #221d18; vertical-align: top; }
+  .data-table .num { text-align: right; }
+  .data-table tfoot td { font-weight: 600; border-top: 1px solid #3a3128; border-bottom: 0; }
+  @media (max-width: 639px) {
+    .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .data-table tr { display: block; padding: .75rem 0; border-bottom: 1px solid #221d18; }
+    .data-table td { display: flex; justify-content: space-between; gap: 1rem; border: 0; padding: .15rem 0; text-align: right; }
+    .data-table td::before { content: attr(data-label); color: var(--muted); text-align: left; }
+  }
+}
