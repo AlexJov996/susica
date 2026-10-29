@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/content/meta";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/page/Article";
 import { loadCollection } from "@/lib/content/load";
@@ -13,7 +14,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tema } = await params;
   const page = (await getSite()).pages.get(`zivot:${tema}`);
-  return page ? { title: `${page.title} · Живот`, description: page.summary } : {};
+  return page ? pageMetadata(page, "Живот") : {};
 }
 
 export default async function TemaPage({ params }: Props) {

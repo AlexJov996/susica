@@ -5,11 +5,16 @@ import type { PhotoMeta } from "./photos";
 import type { Dokument } from "./types";
 
 /** The parts of the books the photos come from, in reading order (titles as the books give them). */
-const GROUPS: { key: string; title: string; match: RegExp }[] = [
+const APPENDIX = 31;
+const num = (file: string) => Number(/-(\d+)\.webp$/.exec(file)?.[1] ?? 0);
+
+const GROUPS: { key: string; title: string; match: RegExp; files?: (file: string) => boolean }[] = [
   { key: "1", title: "Географске, историјске и етничке карактеристике", match: /Јевтић 2020, део 1/ },
   { key: "2", title: "Између прошлости и садашњости", match: /Јевтић 2020, део 2/ },
   { key: "3", title: "Векови сјаја и таме сушичке цркве", match: /Јевтић 2020, део 3/ },
-  { key: "4", title: "Нови сјај новостаре цркве", match: /Јевтић 2020, део 4/ },
+  { key: "4", title: "Нови сјај новостаре цркве", match: /Јевтић 2020, део 4/, files: (f) => num(f) < APPENDIX },
+  // the appendix „Прилози и документа“ closes part 4; its pictures are numbered from 4-31 on (scripts/extract-books.ts keeps book order)
+  { key: "4p", title: "Прилози и документа", match: /Јевтић 2020, део 4/, files: (f) => num(f) >= APPENDIX },
   { key: "5", title: "Фото-прилог", match: /фото-прилог/ },
   { key: "krstic", title: "Из књиге Крсте Г. Крстића", match: /Крстић 1998/ },
 ];
@@ -37,6 +42,6 @@ export function galleryGroups(site: Site, photos: Map<string, PhotoMeta>, extra:
   return GROUPS.map((g) => ({
     key: g.key,
     title: g.title,
-    photos: shown.filter((m) => g.match.test(m.source)).map((m) => ({ ...m, usedIn: usedIn.get(m.file) ?? [] })),
+    photos: shown.filter((m) => g.match.test(m.source) && (g.files?.(m.file) ?? true)).map((m) => ({ ...m, usedIn: usedIn.get(m.file) ?? [] })),
   })).filter((g) => g.photos.length > 0);
 }

@@ -29,7 +29,7 @@ vi.mock("@/lib/content/load", async (orig) => ({
       { word: "уздило", meaning: "позив на славу" },
     ],
   }),
-  loadOKnjigama: async () => ({ title: "О књигама", summary: "Две књиге.", sources: ["Крстић 1998"], bodyMd: "## Крстић\n\nВиди [[letopis:1455-defter|дефтер]]." }),
+  loadOKnjigama: async () => ({ title: "О књигама", summary: "Две књиге.", sources: ["Крстић 1998"], bodyMd: "## Крстић\n\n![[jevtic/1-05.webp]]\n\nВиди [[letopis:1455-defter|дефтер]]." }),
 }));
 const meta = (file: string, caption: string, source: string, skip = false): PhotoMeta => ({ file, caption, source, author: "", skip });
 const registry = new Map(
@@ -91,7 +91,7 @@ test("/dokumenti leads to both documents; a document without a transcript says s
 
 test("the gallery groups by part of the book, drops skipped photos, names a captionless one and lists where each is used", async () => {
   const groups = galleryGroups(await getSite(), registry, [{ file: "jevtic/3-27.webp", href: "/crkva", title: "Црква" }]);
-  expect(groups.map((g) => g.key)).toEqual(["1", "2", "3", "4", "5"]);
+  expect(groups.map((g) => g.key)).toEqual(["1", "2", "3", "4p", "5"]);
   // a photo without a caption keeps its own source; it is not sent to the photo appendix
   expect(groups.flatMap((g) => g.photos).find((p) => p.file === "jevtic/3-09.webp")!.caption).toBe("");
   // facsimiles shown on document pages, and pictures of the church page, count as uses
@@ -114,8 +114,11 @@ test("/recnik keeps the book's order and links a word to the theme that tells it
   expect(html).toMatch(/види:[^]*href="\/zivot\/kuca"/);
 });
 
-test("/o-knjigama renders its body through the site's links", async () => {
-  expect(await render(OKnjigamaPage())).toContain('href="/letopis/1455-defter"');
+test("/o-knjigama renders its body through the site's links, with its pictures", async () => {
+  const html = await render(OKnjigamaPage());
+  expect(html).toContain('href="/letopis/1455-defter"');
+  expect(html).not.toContain("![[");
+  expect(html).toMatch(/<img[^>]*jevtic(\/|%2F)1-05\.webp/);
 });
 
 test("a letopis point shows its documents", async () => {

@@ -36,18 +36,17 @@ export function LineChart({ table }: { table: Tabela }) {
   }
   const lo = valued.reduce((a, b) => (b.v < a.v ? b : a));
   const hi = valued.reduce((a, b) => (b.v > a.v ? b : a));
-  // label a point only when it clears the last labelled one; the last point is always labelled (it wins over its neighbour)
-  const labelled = new Set<number>();
-  let lastX = -Infinity;
+  // label a point only when it clears the last labelled one; on a collision the last point and the highlighted
+  // years (istaknuto) win over their neighbour, whose value stays in the hover title and the table
+  const prefer = new Set(table.istaknuto ?? []);
+  const shown: { x: number; px: number }[] = [];
   valued.forEach((p, i) => {
     const px = sx(p.x);
-    const isLast = i === valued.length - 1;
-    if (isLast && px - lastX < MIN_GAP && labelled.size > 0) labelled.delete([...labelled].pop()!);
-    if (px - lastX >= MIN_GAP || isLast) {
-      labelled.add(p.x);
-      lastX = px;
-    }
+    const prev = shown[shown.length - 1];
+    if (!prev || px - prev.px >= MIN_GAP) shown.push({ x: p.x, px });
+    else if (i === valued.length - 1 || (prefer.has(p.x) && !prefer.has(prev.x))) shown[shown.length - 1] = { x: p.x, px };
   });
+  const labelled = new Set(shown.map((s) => s.x));
   const aria = `${table.title}: ${label(table, key).toLowerCase()} од ${lo.v} (${lo.x}) до ${hi.v} (${hi.x})`;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={aria} className="chart">

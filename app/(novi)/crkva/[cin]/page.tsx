@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/content/meta";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/page/Article";
 import { Where } from "@/components/page/Where";
@@ -15,7 +16,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { cin } = await params;
   const page = (await getSite()).pages.get(`crkva:${cin}`);
-  return page ? { title: `${page.title} · Црква`, description: page.summary } : {};
+  return page ? pageMetadata(page, "Црква") : {};
 }
 
 export default async function CinPage({ params }: Props) {

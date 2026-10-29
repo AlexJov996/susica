@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/content/meta";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/page/Article";
 import { Documents } from "@/components/page/Documents";
@@ -16,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = (await getSite()).pages.get(`letopis:${slug}`) as (Tacka & { title: string }) | undefined;
-  return page ? { title: `${page.yearLabel} · ${page.title}`, description: page.summary } : {};
+  return page ? pageMetadata({ ...page, title: `${page.yearLabel} · ${page.title}` }) : {};
 }
 
 export default async function TackaPage({ params }: Props) {
