@@ -5,7 +5,7 @@
 //   pnpm tree:crops all
 // The book is printed sideways in most scans; 270° puts it upright. Uses pdftoppm and sharp.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readdirSync, renameSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { TREES, UPSIDE_DOWN, treeByNumber, type TreeRow } from "./trees-table";
@@ -23,14 +23,13 @@ export async function cropTree(t: TreeRow): Promise<string[]> {
   const files: string[] = [];
   for (const p of t.pages) {
     const pp = String(p).padStart(3, "0");
-    execFileSync("pdftoppm", ["-r", String(DPI), "-png", "-f", String(p), "-l", String(p), PDF, join(dir, "raw")]);
-    const raw = readdirSync(dir).find((f) => f.startsWith("raw") && f.endsWith(".png"))!;
+    execFileSync("pdftoppm", ["-r", String(DPI), "-png", "-singlefile", "-f", String(p), "-l", String(p), PDF, join(dir, "raw")]);
     const page = join(dir, `page-${pp}.png`);
-    renameSync(join(dir, raw), join(dir, "raw.png"));
     // most scans are portrait with the book sideways (270° puts it upright); a few are already landscape
     const rawMeta = await sharp(join(dir, "raw.png")).metadata();
     const deg = (rawMeta.height ?? 0) > (rawMeta.width ?? 0) ? 270 : UPSIDE_DOWN.has(p) ? 180 : 0;
     await sharp(join(dir, "raw.png")).rotate(deg).toFile(page);
+    rmSync(join(dir, "raw.png"));
     const { width: W = 0, height: H = 0 } = await sharp(page).metadata();
     files.push(page);
     // the scan holds two book pages side by side
@@ -59,7 +58,6 @@ export async function cropTree(t: TreeRow): Promise<string[]> {
       }
     }
   }
-  execFileSync("rm", ["-f", join(dir, "raw.png")]);
   return files;
 }
 

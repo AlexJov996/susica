@@ -64,7 +64,7 @@ export function plural(n: number, one: string, few: string, many: string): strin
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-/** Plain-text paragraphs as HTML, ready for autolinking. */
+/** Plain-text paragraphs as HTML, ready for autolinking; a "### " line is a subheading (the book's sub-houses). */
 export function paragraphsHtml(paragraphs: string[]): string {
-  return paragraphs.map((p) => `<p>${esc(p)}</p>`).join("\n");
+  return paragraphs.map((p) => (p.startsWith("### ") ? `<h3>${esc(p.slice(4).trim())}</h3>` : `<p>${esc(p)}</p>`)).join("\n");
 }

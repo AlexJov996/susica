@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const house = await loadHouse(kuca);
   const v = house && personView(house, osoba);
   if (!house || !v) return {};
-  const surname = personSurname(house);
+  const surname = personSurname(house, v.person);
   return { title: `${v.name}${surname ? ` ${surname}` : ""}${v.years ? ` (${v.years})` : ""}`, description: `${v.name} из куће ${houseTitle(house)} у Сушици, ${v.generation}. колено${v.parent ? `, од ${v.parent.name}` : ""}.` };
 }
 
@@ -42,7 +42,7 @@ export default async function PersonPage({ params }: Props) {
     <article className="px-[var(--margin)] pt-32 md:pt-40">
       <Breadcrumbs items={[{ href: "/", label: "Сушица" }, { href: "/loze", label: "Лозе" }, { href: `/loze/${house.slug}`, label: title }, { label: view.name }]} />
       <h1 className="text-[clamp(3rem,7vw,6rem)]">
-        {view.name}{personSurname(house) && <span className="text-film-muted"> {personSurname(house)}</span>}
+        {view.name}{personSurname(house, view.person) && <span className="text-film-muted"> {personSurname(house, view.person)}</span>}
       </h1>
       {view.years && <p className="nums mt-3 font-display text-[clamp(1.75rem,3vw,2.5rem)] text-film-gold">{view.years}</p>}
       <div className="mt-14">

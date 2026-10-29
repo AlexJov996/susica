@@ -43,3 +43,9 @@ test("the book's note on a person is shown as Белешка, and only when ther
   expect(withNote).toContain("рудар, исељен у Београд");
   expect(renderToString(<PersonFacts view={view()} />)).not.toContain("Белешка");
 });
+
+test("a casualty's note is not printed twice", () => {
+  const html = renderToString(<PersonFacts view={view({ person: person({ id: "j", name: "Јорга", isCasualty: true, casualtyNote: "погинуо у интернацији", notes: "погинуо у интернацији" }) })} />);
+  expect(html.match(/погинуо у интернацији/g)).toHaveLength(1);
+  expect(html).not.toContain("Белешка");
+});

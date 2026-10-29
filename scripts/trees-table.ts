@@ -55,8 +55,8 @@ export const TREES: TreeRow[] = [
   row(35, "Краснићи-Алимчевићи", [105]),
 ];
 
-/** Trees that have no wiki file yet. */
-export const NEW_FILES = new Set(["Јосифовић", "Стојиљковић"]);
+/** Trees that have no wiki file yet (none now; Јосифовић and Стојиљковић were written 2026-10-29). */
+export const NEW_FILES = new Set<string>();
 
 /**
  * Files in wiki/families/ that are not a tree of the book and leave before the seed:

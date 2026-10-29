@@ -1,3 +1,4 @@
+import { personSurname } from "@/lib/tree/clans";
 import type { BasePage, Collection, Tacka } from "@/lib/content/types";
 import { hrefFor } from "@/lib/content/load";
 
@@ -94,7 +95,8 @@ export function buildRegistry(input: RegistryInput, { linkPeople = true }: { lin
     });
   }
 
-  const surname = new Map(input.families.map((f) => [f.slug, f.surname]));
+  // a person's full name only where the house has one surname (lib/tree/clans personSurname)
+  const surname = new Map(input.families.map((f) => [f.slug, personSurname({ surname: f.surname, branch: f.branch ?? null })]));
   for (const p of input.people) {
     const full = surname.get(p.familySlug) ? `${p.name} ${surname.get(p.familySlug)}` : null;
     entities.push({

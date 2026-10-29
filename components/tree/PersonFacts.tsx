@@ -39,7 +39,8 @@ export function PersonFacts({ view }: { view: PersonView }) {
       </span>,
     ]);
   if (view.person.isCasualty) rows.push(["Страдање", view.person.casualtyNote || "забележено у књизи"]);
-  if (view.person.notes) rows.push(["Белешка", view.person.notes]);
+  // the parser copies a casualty's note into casualtyNote; do not print it twice
+  if (view.person.notes && !(view.person.isCasualty && view.person.notes === view.person.casualtyNote)) rows.push(["Белешка", view.person.notes]);
   return (
     <dl className="grid max-w-[64ch] grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-[10rem_minmax(0,1fr)]">
       {rows.map(([label, value]) => (

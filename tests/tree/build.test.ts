@@ -63,3 +63,8 @@ test("the spouse carries the years the book gives", () => {
   const t = buildHouseTree(h, [person({ id: "a", name: "Стојан", spouseName: "Добрила", spouseBirth: 1925, spouseDeath: null })])!;
   expect(t.spouse).toBe("Добрила (1925–)");
 });
+
+test("a ### line in the description becomes a heading", async () => {
+  const { paragraphsHtml } = await import("@/lib/tree/build");
+  expect(paragraphsHtml(["Први пасус.", "### Породице Столић", "Стола је…"])).toBe("<p>Први пасус.</p>\n<h3>Породице Столић</h3>\n<p>Стола је…</p>");
+});

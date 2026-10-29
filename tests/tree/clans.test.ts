@@ -35,3 +35,13 @@ test("a person's surname is shown only when the house is one surname", async () 
   expect(personSurname({ surname: "Јовановић и Столић", branch: null })).toBeNull();
   expect(personSurname({ surname: "Петковић, Петровић и Јовановић", branch: null })).toBeNull();
 });
+
+test("no surname when the branch names other surnames, or for tree 12's overview rows", async () => {
+  const { personSurname } = await import("@/lib/tree/clans");
+  expect(personSurname({ surname: "Максимовић", branch: "Аксић и Максимовић Стеве" })).toBeNull();
+  expect(personSurname({ surname: "Трајковић", branch: "Ивић - Трајковић" })).toBeNull();
+  expect(personSurname({ surname: "Краснићи", branch: "Краснићи - Алимчевићи" })).toBeNull();
+  expect(personSurname({ surname: "Јовановић", branch: "Глигорија" })).toBe("Јовановић");
+  expect(personSurname({ surname: "Мицић", branch: null, treeNumber: 12 }, { generation: 1 })).toBeNull();
+  expect(personSurname({ surname: "Мицић", branch: null, treeNumber: 12 }, { generation: 5 })).toBe("Мицић");
+});

@@ -42,3 +42,9 @@ test("a house whose branch repeats the surname is found once, not twice", () => 
   const r = buildRegistry({ families: [{ slug: "jevtic-jevtic", surname: "Јевтић", branch: "Јевтић" }], people: [], pages: [] });
   expect(r.lookupAlias("Јевтић").map((e) => e.key)).toEqual(["family:jevtic-jevtic"]);
 });
+
+test("no full-name alias for a house that joins several surnames", () => {
+  const r = buildRegistry({ families: [{ slug: "m", surname: "Максимовић", branch: "Аксић и Максимовић Стеве" }], people: [{ slug: "kota", name: "Кота", familySlug: "m" }], pages: [] });
+  expect(r.lookupAlias("Кота Максимовић")).toEqual([]);
+  expect(r.lookupAlias("Кота").length).toBe(1);
+});

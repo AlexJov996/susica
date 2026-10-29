@@ -31,7 +31,14 @@ export function houseTitle(h: Pick<House, "surname" | "branch">): string {
 
 export const generations = (h: House) => (h.people.length ? Math.max(...h.people.map((p) => p.generation)) + 1 : 0);
 
-/** The surname to print after a person's name; a house that joins several surnames gives none. */
-export function personSurname(h: Pick<House, "surname" | "branch">): string | null {
-  return /,| и /.test(h.surname) ? null : h.surname;
+/**
+ * The surname to print after a person's name. None when the house joins several surnames (in the surname or in
+ * the branch: „Аксић и Максимовић Стеве“, „Ивић - Трајковић“), and none for the overview rows of tree 12
+ * (Мицић), where the book draws the founders of the other Марковчани houses.
+ */
+export function personSurname(h: Pick<House, "surname" | "branch"> & { treeNumber?: number | null }, person?: { generation: number }): string | null {
+  const surnames = new Set(`${h.surname} ${h.branch ?? ""}`.split(/[\s,]+/).filter((w) => /ићи?$/u.test(w)));
+  if (surnames.size > 1) return null;
+  if (h.treeNumber === 12 && person && person.generation <= 2) return null;
+  return h.surname;
 }
