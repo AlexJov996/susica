@@ -7,6 +7,8 @@ const config: Config = {
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        text: ["var(--font-text)", "system-ui", "sans-serif"],
       },
       colors: {
         bark: {
@@ -24,6 +26,7 @@ const config: Config = {
           dark: "#c9b896",
         },
         ember: "#c75a3a",
+        film: { bg: "#0c0a08", surface: "#181512", ink: "#f2ede6", muted: "#aaa39b", gold: "#c9a45a" },
       },
       backgroundImage: {
         "sepia-gradient": "linear-gradient(180deg, #f0e6d2 0%, #c9b896 100%)",

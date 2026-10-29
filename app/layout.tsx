@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, Inter, Onest, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { SiteHeader } from "@/components/ui/SiteHeader";
-import { SiteFooter } from "@/components/ui/SiteFooter";
 
+// Old site (app/(staro)) fonts.
 const serif = Cormorant_Garamond({
   subsets: ["cyrillic", "cyrillic-ext", "latin"],
   weight: ["400", "500", "600", "700"],
@@ -17,33 +16,43 @@ const sans = Inter({
   display: "swap",
 });
 
+// New site (app/(novi)) fonts. Both carry the basic Cyrillic subset.
+const display = Playfair_Display({
+  subsets: ["cyrillic", "latin"],
+  weight: ["500", "600"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const text = Onest({
+  subsets: ["cyrillic", "latin"],
+  weight: ["400", "500"],
+  variable: "--font-text",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Сушица — Хроника села код Грачанице",
+    default: "Сушица — седам векова једног села",
     template: "%s · Сушица",
   },
   description:
-    "Дигитална хроника села Сушица код Грачанице — историја, демографија и породичне лозе по монографији Крсте Г. Крстића (Београд, 1998).",
+    "Сушица код Грачанице: летопис од 1321. до данас, породичне лозе, атар и црква Светог Димитрија, по књигама Крсте Г. Крстића (1998) и Ђорђа и Небојше Јевтића (2020).",
   openGraph: {
-    title: "Сушица — Хроника села",
-    description: "Историја, породице и наслеђе села Сушица код Грачанице.",
+    title: "Сушица — седам векова једног села",
+    description: "Летопис, лозе и атар села Сушица код Грачанице.",
     locale: "sr_RS",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="sr-Cyrl" className={`${serif.variable} ${sans.variable}`}>
-      <body className="min-h-screen flex flex-col">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-      </body>
+    <html
+      lang="sr-Cyrl"
+      className={`${serif.variable} ${sans.variable} ${display.variable} ${text.variable}`}
+    >
+      <body className="min-h-screen">{children}</body>
     </html>
   );
 }

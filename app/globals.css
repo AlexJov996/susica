@@ -75,3 +75,58 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- New site: "Film" theme (app/(novi)) ---------- */
+@layer base {
+  [data-theme="film"] {
+    --bg: #0c0a08;
+    --surface: #181512;
+    --ink: #f2ede6;
+    --muted: #aaa39b;
+    --accent: #c9a45a;
+    --accent-ink: #0c0a08;
+    --margin: clamp(1.25rem, 3vw, 2.5rem);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-text), system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  @media (min-width: 64em) {
+    [data-theme="film"] { font-size: 1.1875rem; }
+  }
+  [data-theme="film"] h1,
+  [data-theme="film"] h2,
+  [data-theme="film"] h3 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  [data-theme="film"] a { color: inherit; }
+  [data-theme="film"] ::selection { background: var(--accent); color: var(--accent-ink); }
+  [data-theme="film"] :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+@layer components {
+  /* Long reading text from the books: 62–68 characters, full ink, generous leading. */
+  .prose-film { max-width: 64ch; color: var(--ink); }
+  .prose-film p + p { margin-top: 1em; }
+  .prose-film h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin: 2.2em 0 0.6em; }
+  .prose-film h3 { font-size: 1.375rem; margin: 1.8em 0 0.5em; }
+  .prose-film a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 0.18em; text-decoration-thickness: 0.07em; transition: color 180ms ease, text-decoration-color 180ms ease; }
+  .prose-film a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .prose-film blockquote { margin: 1.6em 0; padding-left: 1.2em; border-left: 3px solid var(--accent); font-family: var(--font-display), Georgia, serif; font-size: 1.25em; line-height: 1.4; }
+  .prose-film blockquote cite, .prose-film blockquote p:last-child em { display: block; margin-top: 0.6em; font-family: var(--font-text), sans-serif; font-size: 0.75em; font-style: normal; color: var(--muted); }
+  .prose-film ul, .prose-film ol { margin: 1em 0; padding-left: 1.3em; }
+  .prose-film ul { list-style: disc; } .prose-film ol { list-style: decimal; }
+  .prose-film li + li { margin-top: 0.35em; }
+  .prose-film table { width: 100%; margin: 1.5em 0; font-size: 0.9em; font-variant-numeric: tabular-nums; border-collapse: collapse; }
+  .prose-film th, .prose-film td { text-align: left; padding: 0.45em 0.6em; border-bottom: 1px solid #2a241e; }
+  .prose-film th { color: var(--muted); font-weight: 500; }
+  .meta { color: var(--muted); font-size: 0.875rem; }
+  .nums { font-variant-numeric: tabular-nums lining-nums; }
+}

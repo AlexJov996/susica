@@ -8,6 +8,11 @@ export const config = {
 };
 
 export function middleware(req: NextRequest) {
+  // Local checks (taste inspector, curl) cannot send the cookie; never honoured in production.
+  if (process.env.NODE_ENV !== "production" && process.env.SITE_ACCESS_DISABLED === "1") {
+    return NextResponse.next();
+  }
+
   const cookie = req.cookies.get(COOKIE_NAME)?.value;
   const expected = process.env.SITE_ACCESS_TOKEN ?? "";
 
