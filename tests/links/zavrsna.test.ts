@@ -62,3 +62,8 @@ test("a tree person claimed by a personality is still named by the pages that na
   expect(hrefs).toContain("/ljudi/krsta-krstic");
   expect(hrefs).toContain("/zivot/skola");
 });
+
+test("a hand-written link to an /api/ route is not a page and is not reported", () => {
+  const site = assembleSite({ families: [], people: [] }, [point, group], { linkPeople: false });
+  expect(checkHrefs([{ file: "components/layout/DraftStrip.tsx", href: "/api/admin/pregled?izlaz=1" }], site, ["/"])).toEqual([]);
+});

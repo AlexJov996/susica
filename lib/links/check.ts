@@ -74,7 +74,8 @@ export function checkHrefs(hrefs: { file: string; href: string }[], site: Site, 
   const errors: string[] = [];
   for (const { file, href } of hrefs) {
     const path = href.split(/[?#]/)[0];
-    if (/\.[a-z0-9]+$/i.test(path) || routes.includes(path) || pages.has(path)) continue;
+    // files, live routes, pages; /api/ handlers (the draft preview's way out) are routes, not pages
+    if (/\.[a-z0-9]+$/i.test(path) || path.startsWith("/api/") || routes.includes(path) || pages.has(path)) continue;
     errors.push(`${file}: link ${path} does not lead to a page`);
   }
   return errors;

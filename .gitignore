@@ -64,3 +64,5 @@ data/extracted/
 
 # taste skill working files (inspector screenshots, direction sheets)
 .taste-skill/
+.superpowers/
+.env.dev
