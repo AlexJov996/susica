@@ -38,7 +38,7 @@ pnpm check:families      # count gate over wiki/families (also in pnpm test)
 pnpm db:studio           # Prisma Studio
 
 pnpm exec tsc --noEmit   # type-check
-pnpm exec vercel deploy --prod --yes   # ship a production deploy
+git push origin main                   # ship a production deploy (Vercel builds from GitHub)
 pnpm exec vercel env pull .env --yes   # refresh local env from Vercel
 ```
 
@@ -113,7 +113,7 @@ Old routes (`/porodice`, `/istorija`, `/o-selu` → `/atar`, `/monografija` → 
 
 - `.vercelignore` excludes `Susica.pdf`, `.obsidian/`, `.idea/`, `_templates/` from upload; `wiki/` is uploaded because the site reads it at build time.
 - `vercel-build` runs `prisma db push --skip-generate` only when `VERCEL_ENV=production`: preview builds use the same Neon database as the live site and must not change it. Without `--accept-data-loss` a destructive schema change fails the build instead of dropping data. Re-seeding production data is a separate manual step (`pnpm db:seed` locally with `DATABASE_URL` pointing at prod).
-- GitHub auto-deploy isn't wired — pushes to `main` don't trigger Vercel until a Login Connection is added at vercel.com/account/login-connections. Until then, manual `vercel deploy --prod`.
+- GitHub is connected to Vercel (since 2026-10-30): a push to `main` on `github.com/AlexJov996/susica` deploys production; other branches get preview deploys. `vercel deploy --prod` is no longer needed.
 
 ## Working Conventions
 
