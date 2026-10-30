@@ -50,3 +50,10 @@ export function lockedFor(actor: Actor, open?: { authorId: string; authorName: s
 export function canPreview(actor: Actor, draft: { authorId: string; status: string }): boolean {
   return OPEN.includes(draft.status as Status) && (draft.authorId === actor.id || actor.role === "OWNER");
 }
+
+/** Adding and removing admins is the owner's, and the owner's own account stays. */
+export function canManageAdmins(actor: Actor, action: "add" | "deactivate", target?: { role: string }): true | string {
+  if (actor.role !== "OWNER") return "Само уредник додаје и уклања админе.";
+  if (action === "deactivate" && target?.role === "OWNER") return "Уредник се не може уклонити.";
+  return true;
+}

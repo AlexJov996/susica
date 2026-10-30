@@ -55,3 +55,16 @@ test("the owner may discard anyone's open draft, so a departed admin's draft doe
   expect(can(owner, "discard", draft("WAITING"))).toBe(true);
   expect(can(owner, "discard", draft("PUBLISHED"))).not.toBe(true);
 });
+
+test("only the owner adds or deactivates admins", async () => {
+  const { canManageAdmins } = await import("@/lib/admin/rules");
+  expect(canManageAdmins(owner, "add")).toBe(true);
+  expect(canManageAdmins(djordje, "add")).toMatch(/уредник/);
+  expect(canManageAdmins(djordje, "deactivate", { role: "EDITOR" })).toMatch(/уредник/);
+  expect(canManageAdmins(owner, "deactivate", { role: "EDITOR" })).toBe(true);
+});
+
+test("the owner cannot be deactivated", async () => {
+  const { canManageAdmins } = await import("@/lib/admin/rules");
+  expect(canManageAdmins(owner, "deactivate", { role: "OWNER" })).toMatch(/не може/);
+});

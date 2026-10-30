@@ -118,3 +118,14 @@ test("the gate lets a signed-in admin through without the site cookie, and keeps
   expect((await middleware(req("/api/admin/veza?t=x"))).headers.get("location")).toBeNull();
   expect((await middleware(req("/api/admin/pregled?d=1"))).status).toBe(401);
 });
+
+test("a deactivated admin is signed out at the next request", async () => {
+  const session = await signSession({ userId: "d", role: "EDITOR", exp: Date.now() + 60_000 }, SECRET);
+  vi.doMock("next/headers", () => ({ cookies: async () => ({ get: () => ({ value: session }) }) }));
+  vi.resetModules();
+  const { currentActor } = await import("@/lib/admin/auth");
+  expect((await currentActor())?.id).toBe("d");
+  db.users[0].active = false;
+  expect(await currentActor()).toBeNull();
+  vi.doUnmock("next/headers");
+});

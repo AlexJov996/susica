@@ -11,7 +11,7 @@ import { blobSha, EDITABLE, splitFile, type Fields } from "@/lib/admin/file";
 import { github } from "@/lib/admin/github";
 import { sendMail } from "@/lib/admin/mail";
 import { publish, returnDraft, validateDraft, type PublishDeps } from "@/lib/admin/publish";
-import { getDraft, openDraftFor, Refused, saveDraft, setStatus, users } from "@/lib/admin/store";
+import { addUser, deactivateUser, getDraft, openDraftFor, Refused, saveDraft, setStatus, users } from "@/lib/admin/store";
 
 export type Result = { ok: boolean; message: string; id?: string };
 
@@ -114,5 +114,33 @@ export async function returnAction(id: string, comment: string): Promise<Result>
     const r = await returnDraft(id, actor, comment, publishDeps(await origin()));
     revalidatePath("/admin", "layout");
     return r;
+  });
+}
+
+/** The owner adds an admin (or brings a removed one back) and mails them where to sign in. */
+export async function addAdminAction(name: string, email: string): Promise<Result> {
+  return guarded(async () => {
+    const actor = await currentActor();
+    if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
+    if (!name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return { ok: false, message: "Упишите име и исправну адресу е-поште." };
+    const user = await addUser(actor, name.trim(), email);
+    await sendMail({
+      to: user.email,
+      subject: "Админ сајта Сушица",
+      text: `Добар дан, ${user.name}.\n\n${actor.name} вас је додао као админа сајта Сушица. Можете да мењате текстове страна; измене објављује уредник.\n\nЗа пријаву упишите своју адресу овде, па ћете добити везу:\n${await origin()}/admin/prijava`,
+    });
+    revalidatePath("/admin/admini");
+    return { ok: true, message: `${user.name} је додат и добио је мејл са упутством.` };
+  });
+}
+
+/** The owner removes an admin: their session ends at the next request; their open drafts stay for the owner to settle. */
+export async function deactivateAdminAction(id: string): Promise<Result> {
+  return guarded(async () => {
+    const actor = await currentActor();
+    if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
+    const user = await deactivateUser(actor, id);
+    revalidatePath("/admin/admini");
+    return { ok: true, message: `${user.name} више није админ.` };
   });
 }

@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/db";
-import { can, lockedFor, next, OPEN, type Action, type Actor, type Role, type Status } from "./rules";
+import { can, canManageAdmins, lockedFor, next, OPEN, type Action, type Actor, type Role, type Status } from "./rules";
 
 export class Refused extends Error {}
 
@@ -73,7 +73,8 @@ export async function listDrafts(filter: { authorId?: string; status?: Status[] 
 }
 
 export async function users() {
-  return prisma.adminUser.findMany({ orderBy: [{ role: "asc" }, { name: "asc" }] });
+  // the owner first ("OWNER" sorts after "EDITOR")
+  return prisma.adminUser.findMany({ orderBy: [{ role: "desc" }, { name: "asc" }] });
 }
 
 export async function userByEmail(email: string) {
@@ -85,14 +86,15 @@ export async function userById(id: string) {
 }
 
 export async function addUser(actor: Actor, name: string, email: string, role: Role = "EDITOR") {
-  if (actor.role !== "OWNER") throw new Refused("Само уредник додаје админе.");
+  const ok = canManageAdmins(actor, "add");
+  if (ok !== true) throw new Refused(ok);
   return prisma.adminUser.upsert({ where: { email: email.trim().toLowerCase() }, update: { name, active: true }, create: { name, email: email.trim().toLowerCase(), role } });
 }
 
 export async function deactivateUser(actor: Actor, id: string) {
-  if (actor.role !== "OWNER") throw new Refused("Само уредник уклања админе.");
   const user = await prisma.adminUser.findUnique({ where: { id } });
   if (!user) throw new Refused("Тај админ не постоји.");
-  if (user.role === "OWNER") throw new Refused("Уредник се не може уклонити.");
+  const ok = canManageAdmins(actor, "deactivate", user);
+  if (ok !== true) throw new Refused(ok);
   return prisma.adminUser.update({ where: { id }, data: { active: false } });
 }
