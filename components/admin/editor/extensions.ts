@@ -1,4 +1,4 @@
-import { Extension, Mark, Node, mergeAttributes } from "@tiptap/core";
+import { Extension, Mark, Node, mergeAttributes, type Editor } from "@tiptap/core";
 import { TableKit } from "@tiptap/extension-table";
 import StarterKit from "@tiptap/starter-kit";
 
@@ -59,13 +59,15 @@ export const WebLink = Mark.create({
 });
 
 /** A photo of the register on its own line: `![[jevtic/1-08.webp]]`. Shown with its caption, moved or removed whole. */
-export const Photo = Node.create<{ captions: Record<string, string> }>({
+export const Photo = Node.create<{ caption: (file: string) => string | undefined; src: (file: string) => string | undefined }>({
   name: "photo",
   group: "block",
   atom: true,
   draggable: true,
   addOptions() {
-    return { captions: {} };
+    // functions, not maps: Tiptap copies its options, and a picture uploaded later must still find its address;
+    // a draft's own picture is not under /photos yet, so `src` gives its private address
+    return { caption: () => undefined, src: () => undefined };
   },
   addAttributes() {
     return { file: { default: "" } };
@@ -75,18 +77,25 @@ export const Photo = Node.create<{ captions: Record<string, string> }>({
   },
   renderHTML({ node }) {
     const file = String(node.attrs.file);
-    const caption = this.options.captions[file] || file;
-    return ["figure", { "data-photo": file, class: "ed-photo" }, ["img", { src: `/photos/${file}`, alt: caption, loading: "lazy" }], ["figcaption", {}, caption]];
+    const caption = this.options.caption(file) || file;
+    return ["figure", { "data-photo": file, class: "ed-photo" }, ["img", { src: this.options.src(file) ?? `/photos/${file}`, alt: caption, loading: "lazy" }], ["figcaption", {}, caption]];
   },
 });
 
-export function wikiExtensions({ captions = {} }: { captions?: Record<string, string> } = {}) {
+/** A picture on its own line after the block the cursor is in (`![[file]]`). */
+export function insertPhoto(editor: Editor, file: string) {
+  const { $from } = editor.state.selection;
+  const at = $from.depth ? $from.after(1) : editor.state.doc.content.size;
+  editor.chain().focus().insertContentAt(at, { type: "photo", attrs: { file } }).run();
+}
+
+export function wikiExtensions({ captions = {}, srcs = {} }: { captions?: Record<string, string>; srcs?: Record<string, string> } = {}) {
   return [
     StarterKit.configure({ codeBlock: false, strike: false, horizontalRule: false, underline: false, link: false, trailingNode: false, heading: { levels: [1, 2, 3, 4] } }),
     TableKit.configure({ table: { resizable: false } }),
     WikiAttributes,
     Wikilink,
     WebLink,
-    Photo.configure({ captions }),
+    Photo.configure({ caption: (f) => captions[f], src: (f) => srcs[f] }),
   ];
 }

@@ -18,10 +18,10 @@ function walk(dir: string): string[] {
  * Everything `pnpm check:links` checks, as data: dead wikilinks, missing photos, hand-written hrefs that lead nowhere,
  * the church intro, the glossary and the books page. `wikiRoot` is the wiki directory; the repo is its parent.
  */
-export async function checkAll(site: Site, wikiRoot: string = join(process.cwd(), "wiki"), { sources = true }: { sources?: boolean } = {}): Promise<{ errors: string[]; warnings: string[] }> {
+export async function checkAll(site: Site, wikiRoot: string = join(process.cwd(), "wiki"), { sources = true, extraPhotos = new Set<string>() }: { sources?: boolean; extraPhotos?: Set<string> } = {}): Promise<{ errors: string[]; warnings: string[] }> {
   const repo = dirname(wikiRoot);
   const photosDir = join(repo, "public/photos");
-  const { errors, warnings } = checkSite(site, { photosDir });
+  const { errors, warnings } = checkSite(site, { photosDir, extraPhotos });
   // hand-written hrefs live in the code, which a draft never changes (and a deployed function does not carry)
   const code = process.cwd();
   const hrefs = !sources ? [] : SOURCE_DIRS.flatMap((d) => walk(join(code, d))).flatMap((f) => sourceHrefs(readFileSync(f, "utf-8")).map((href) => ({ file: relative(code, f), href })));

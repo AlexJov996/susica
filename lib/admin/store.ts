@@ -67,6 +67,8 @@ export async function setStatus(id: string, actor: Actor, action: Exclude<Action
     },
   });
   if (!count) throw new Refused("Нацрт је у међувремену промењен; освежите страну.");
+  // a thrown-away draft takes its uploaded pictures with it
+  if (action === "discard") await prisma.draftImage.deleteMany({ where: { draftId: id } });
   return (await prisma.draft.findUnique({ where: { id } }))!;
 }
 
@@ -103,4 +105,28 @@ export async function deactivateUser(actor: Actor, id: string) {
   const ok = canManageAdmins(actor, "deactivate", user);
   if (ok !== true) throw new Refused(ok);
   return prisma.adminUser.update({ where: { id }, data: { active: false } });
+}
+
+/** A draft picture with what decides who may see it. */
+export async function getDraftImage(id: string) {
+  return prisma.draftImage.findUnique({ where: { id }, include: { draft: { select: { authorId: true, status: true } } } });
+}
+
+/** The pictures of a draft, without their bytes. */
+export async function draftImages(draftId: string) {
+  return prisma.draftImage.findMany({ where: { draftId }, select: { id: true, file: true, width: true, height: true, caption: true, source: true, author: true }, orderBy: { createdAt: "asc" } });
+}
+
+/** The pictures of a draft with their bytes, for the commit. */
+export async function draftImageBytes(draftId: string) {
+  return prisma.draftImage.findMany({ where: { draftId }, orderBy: { createdAt: "asc" } });
+}
+
+export async function addDraftImage(draftId: string, img: { file: string; data: Buffer; width: number; height: number; caption: string; source: string; author: string }) {
+  // the same picture uploaded twice into one draft is one picture; another draft keeps its own row
+  return prisma.draftImage.upsert({ where: { draftId_file: { draftId, file: img.file } }, update: { caption: img.caption, source: img.source, author: img.author }, create: { draftId, ...img, data: Uint8Array.from(img.data) } });
+}
+
+export async function deleteDraftImages(draftId: string) {
+  await prisma.draftImage.deleteMany({ where: { draftId } });
 }

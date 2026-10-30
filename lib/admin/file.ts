@@ -7,21 +7,23 @@ export interface Fields {
   title?: string;
   summary?: string;
   sources?: string[];
+  /** The page's main picture; null removes it. */
+  hero?: string | null;
 }
 
-const KEYS = ["title", "summary", "sources"] as const;
+const KEYS = ["title", "summary", "sources", "hero"] as const;
 
 /** Wiki files the admin may edit in phase 6a: narrative pages, the atar and crkva intros, the books page. */
 export function EDITABLE(path: string): boolean {
   const p = posix.normalize(path);
   if (p !== path) return false;
-  if (["wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md"].includes(p)) return true;
+  if (["wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/photos.md"].includes(p)) return true;
   return /^wiki\/(letopis|atar|crkva|zivot|ljudi|dokumenti)\/[^/_][^/]*\.md$/.test(p);
 }
 
 /** Git's blob id of a text (what `git hash-object` prints): the sha GitHub reports for a file. */
-export function blobSha(text: string): string {
-  const bytes = Buffer.from(text, "utf-8");
+export function blobSha(text: string | Buffer): string {
+  const bytes = typeof text === "string" ? Buffer.from(text, "utf-8") : text;
   return createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
 }
 
@@ -49,6 +51,7 @@ export function splitFile(raw: string): { fields: Fields; body: string } {
   if (typeof data.title === "string") fields.title = data.title;
   if (typeof data.summary === "string") fields.summary = data.summary;
   if (Array.isArray(data.sources)) fields.sources = data.sources.map(String);
+  if (typeof data.hero === "string") fields.hero = data.hero;
   return { fields, body };
 }
 
@@ -62,6 +65,10 @@ function range(front: string[], key: string): [number, number] | null {
 }
 
 function put(front: string[], key: string, value: unknown): string[] {
+  if (value === null) {
+    const r = range(front, key);
+    return r ? [...front.slice(0, r[0]), ...front.slice(r[1])] : front;
+  }
   const lines = stringify({ [key]: value }, { lineWidth: 0 }).trimEnd().split("\n");
   const r = range(front, key);
   if (!r) return [...front, ...lines];
@@ -78,7 +85,7 @@ export function joinFile(raw: string, edit: { fields: Fields; body: string }, to
   let front = p.front;
   for (const k of KEYS) {
     const v = edit.fields[k];
-    if (v === undefined || JSON.stringify(v) === JSON.stringify(before[k])) continue;
+    if (v === undefined || JSON.stringify(v) === JSON.stringify(before[k] ?? null)) continue;
     front = put(front, k, v);
   }
   if (today && range(front, "updated")) front = put(front, "updated", today);

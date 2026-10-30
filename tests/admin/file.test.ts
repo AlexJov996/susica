@@ -60,8 +60,8 @@ test("a changed body keeps the file's blank lines around it", () => {
 });
 
 test("the narrative files, the two intros and the books page are editable; families, tables and the rest are not", () => {
-  for (const p of ["wiki/zivot/skola.md", "wiki/letopis/1455-defter.md", "wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/dokumenti/nusic.md"]) expect(EDITABLE(p)).toBe(true);
-  for (const p of ["wiki/families/x.md", "wiki/brojevi/popisi.md", "wiki/spomen/a.md", "wiki/recnik.md", "wiki/photos.md", "wiki/zivot/../families/x.md", "wiki/zivot/_x.md"]) expect(EDITABLE(p)).toBe(false);
+  for (const p of ["wiki/zivot/skola.md", "wiki/letopis/1455-defter.md", "wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/dokumenti/nusic.md", "wiki/photos.md"]) expect(EDITABLE(p)).toBe(true);
+  for (const p of ["wiki/families/x.md", "wiki/brojevi/popisi.md", "wiki/spomen/a.md", "wiki/recnik.md", "wiki/zivot/../families/x.md", "wiki/zivot/_x.md"]) expect(EDITABLE(p)).toBe(false);
 });
 
 test("blobSha matches git hash-object", () => {
@@ -69,4 +69,16 @@ test("blobSha matches git hash-object", () => {
   const text = real("wiki/zivot/dom-kulture.md");
   writeFileSync(join(dir, "f"), text);
   expect(blobSha(text)).toBe(execFileSync("git", ["hash-object", join(dir, "f")]).toString().trim());
+});
+
+test("changing the main picture rewrites only the hero line; removing it drops the line", () => {
+  const raw = real("wiki/zivot/dom-kulture.md");
+  const { fields, body } = splitFile(raw);
+  expect(fields.hero).toBe("jevtic/2-32.webp");
+  const changed = joinFile(raw, { fields: { ...fields, hero: "admin/dom-abc123.webp" }, body });
+  expect(raw.split("\n").filter((l, i) => l !== changed.split("\n")[i])).toEqual(["hero: jevtic/2-32.webp"]);
+  const removed = joinFile(raw, { fields: { ...fields, hero: null }, body });
+  expect(removed).toBe(raw.replace("hero: jevtic/2-32.webp\n", ""));
+  const added = joinFile(removed, { fields: { ...splitFile(removed).fields, hero: "jevtic/1-01.webp" }, body });
+  expect(matter(added).data.hero).toBe("jevtic/1-01.webp");
 });

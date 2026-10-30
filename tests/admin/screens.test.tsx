@@ -72,9 +72,9 @@ test("preview of someone else's draft is refused for an editor and allowed for t
 test("without the draft cookie the overlay is empty even in draft mode", async () => {
   const draft = { id: "1", path: "wiki/zivot/skola.md", content: "x", authorId: "d", status: "DRAFT" };
   const deps = { getDraft: async (id: string) => (id === "1" ? draft : null) };
-  expect(await overlayFor({ enabled: true, cookie: undefined, actor: djordje }, deps)).toEqual(new Map());
-  expect(await overlayFor({ enabled: false, cookie: "1", actor: djordje }, deps)).toEqual(new Map());
-  expect(await overlayFor({ enabled: true, cookie: "1", actor: null }, deps)).toEqual(new Map());
-  expect(await overlayFor({ enabled: true, cookie: "1", actor: nebojsa }, deps)).toEqual(new Map());
-  expect(await overlayFor({ enabled: true, cookie: "1", actor: djordje }, deps)).toEqual(new Map([["wiki/zivot/skola.md", "x"]]));
+  expect((await overlayFor({ enabled: true, cookie: undefined, actor: djordje }, deps)).files).toEqual(new Map());
+  expect((await overlayFor({ enabled: false, cookie: "1", actor: djordje }, deps)).files).toEqual(new Map());
+  expect((await overlayFor({ enabled: true, cookie: "1", actor: null }, deps)).files).toEqual(new Map());
+  expect((await overlayFor({ enabled: true, cookie: "1", actor: nebojsa }, deps)).files).toEqual(new Map());
+  expect((await overlayFor({ enabled: true, cookie: "1", actor: djordje }, deps)).files).toEqual(new Map([["wiki/zivot/skola.md", "x"]]));
 });

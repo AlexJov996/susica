@@ -8,7 +8,8 @@ import { changedFields, linkChanges, plainText, wordDiff, type Part } from "@/li
 import { blobSha, splitFile } from "@/lib/admin/file";
 import { requireActor, when } from "@/lib/admin/guard";
 import { validateDraft } from "@/lib/admin/publish";
-import { getDraft } from "@/lib/admin/store";
+import { changedRows } from "@/lib/admin/register";
+import { draftImages, getDraft } from "@/lib/admin/store";
 
 export const metadata: Metadata = { title: "Захтев" };
 export const dynamic = "force-dynamic";
@@ -36,7 +37,9 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
   // same words, different markup: bold, headings, quotes or link addresses (listed under „Везе“)
   const markupOnly = !wordsChanged && before.body !== after.body;
   const waiting = draft.status === "WAITING";
-  const errors = waiting ? await validateDraft(draft) : [];
+  const pictures = await draftImages(draft.id);
+  const errors = waiting ? await validateDraft({ ...draft, images: pictures.map((p) => p.file) }) : [];
+  const register = draft.path === "wiki/photos.md" ? changedRows(published, draft.content) : null;
   const moved = blobSha(published) !== draft.baseSha;
 
   return (
@@ -56,6 +59,42 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
         <a className="adm-btn" href={`/api/admin/pregled?d=${draft.id}`} target="_blank" rel="noopener">👁 Погледај на сајту</a>
       </div>
 
+      {pictures.length > 0 && (
+        <section>
+          <h2>Нове слике</h2>
+          <ul className="pp-grid">
+            {pictures.map((p) => (
+              <li key={p.id}>
+                <a href={`/api/admin/slika/${p.id}`} target="_blank" rel="noopener" className="rev-pic">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/api/admin/slika/${p.id}`} alt="" />
+                  <span><b>{p.caption}</b><br />{[p.author, p.source].filter(Boolean).join(" · ")}<br /><small>{p.width}×{p.height}</small></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {register && (
+        <section>
+          <h2>Измењене слике у регистру ({register.length})</h2>
+          {register.map((r) => (
+            <div key={r.file} className="adm-row" style={{ alignItems: "flex-start" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/photos/${r.file}`} alt="" style={{ width: 140, borderRadius: 8 }} />
+              <div style={{ flex: 1 }}>
+                <p className="reg-file">{r.file}</p>
+                {(["caption", "source", "author", "skip"] as const).filter((k) => !r.before || r.before[k] !== r.after[k]).map((k) => (
+                  <p key={k} style={{ margin: "4px 0" }}>
+                    <b>{{ caption: "Натпис", source: "Извор", author: "Аутор", skip: "Скривена" }[k]}:</b>{" "}
+                    <del className="rev-del">{r.before ? String(r.before[k] === true ? "да" : r.before[k] || "—") : "—"}</del> → <ins className="rev-ins">{String(r.after[k] === true ? "да" : r.after[k] || "—")}</ins>
+                  </p>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
       {fields.map((f) => (
         <section key={f.label}>
           <h2>{f.label}</h2>
@@ -74,7 +113,7 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
           </div>
         </section>
       )}
-      <section>
+      {!register && <section>
         <h2>Текст</h2>
         {markupOnly && <p className="adm-note info">Речи су исте; промењено је обликовање (подебљано, наслови, цитати) или адресе веза. Погледајте страну на сајту.</p>}
         {wordsChanged ? (
@@ -85,7 +124,7 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
         ) : (
           !markupOnly && <p className="adm-sub">Текст није мењан.</p>
         )}
-      </section>
+      </section>}
       {waiting && <Review id={draft.id} blocked={errors.length > 0 || moved} />}
     </main>
   );

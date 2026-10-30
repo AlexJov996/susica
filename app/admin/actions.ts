@@ -1,5 +1,6 @@
 "use server";
 
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { revalidatePath } from "next/cache";
@@ -8,12 +9,14 @@ import { currentActor } from "@/lib/admin/auth";
 import type { DocNode } from "@/lib/admin/doc";
 import { contentFor } from "@/lib/admin/edit";
 import { blobSha, EDITABLE, splitFile, type Fields } from "@/lib/admin/file";
+import { processUpload } from "@/lib/admin/images";
 import { rebase } from "@/lib/admin/rebase";
+import { setRows } from "@/lib/admin/register";
 import { unsafeMarkup } from "@/lib/admin/safety";
 import { github } from "@/lib/admin/github";
 import { sendMail } from "@/lib/admin/mail";
 import { publish, returnDraft, validateDraft, type PublishDeps } from "@/lib/admin/publish";
-import { addUser, deactivateUser, getDraft, openDraftFor, Refused, saveDraft, setStatus, users } from "@/lib/admin/store";
+import { addDraftImage, addUser, deactivateUser, deleteDraftImages, draftImageBytes, getDraft, openDraftFor, Refused, saveDraft, setStatus, users } from "@/lib/admin/store";
 
 export type Result = { ok: boolean; message: string; id?: string };
 
@@ -37,7 +40,7 @@ async function guarded(fn: () => Promise<Result>): Promise<Result> {
 
 /** Save the form as the actor's draft of a page. Nothing on the site changes. */
 // the editor's document arrives as JSON text: Tiptap's objects are not plain enough for a server action argument
-export async function saveDraftAction(path: string, edit: { fields: Fields; doc: string }): Promise<Result> {
+export async function saveDraftAction(path: string, edit: { fields: Fields; doc: string }, { keep = false }: { keep?: boolean } = {}): Promise<Result> {
   return guarded(async () => {
     const actor = await currentActor();
     if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
@@ -48,7 +51,8 @@ export async function saveDraftAction(path: string, edit: { fields: Fields; doc:
     const edited = contentFor(own?.content ?? disk, disk, edit.fields, JSON.parse(edit.doc) as DocNode) ?? disk;
     const unsafe = unsafeMarkup(splitFile(edited).body);
     if (unsafe.length) return { ok: false, message: unsafe.join(" ") };
-    if (edited === disk && !own) return { ok: true, message: "Нема измена у односу на објављену страну." };
+    // `keep`: a picture is about to be uploaded into this draft, so it must exist even with the text unchanged
+    if (edited === disk && !own && !keep) return { ok: true, message: "Нема измена у односу на објављену страну." };
     // the page changed since the draft began: carry the author's change onto the new version
     const stale = own && own.baseSha !== blobSha(disk);
     const content = stale ? (own.base ? rebase(own.base, edited, disk) : null) : edited;
@@ -93,11 +97,13 @@ function publishDeps(origin: string): PublishDeps {
     getDraft,
     setStatus,
     // resolved on use, so a return (which commits nothing) works without GitHub configured
-    github: { getFile: (p) => github().getFile(p), putFile: (...a) => github().putFile(...a) },
+    github: { getFile: (p) => github().getFile(p), commit: (...a) => github().commit(...a) },
     sendMail,
     validate: validateDraft,
     today: () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Belgrade" }),
     origin,
+    images: (draftId) => draftImageBytes(draftId),
+    dropImages: (draftId) => deleteDraftImages(draftId),
   };
 }
 
@@ -151,5 +157,57 @@ export async function deactivateAdminAction(id: string): Promise<Result> {
     const user = await deactivateUser(actor, id);
     revalidatePath("/admin/admini");
     return { ok: true, message: `${user.name} више није админ.` };
+  });
+}
+
+/**
+ * A picture uploaded into the actor's draft of a page. The page must have a saved draft of theirs first (the
+ * form saves one before uploading). The picture stays private to the author and the owner until approval.
+ */
+export async function uploadImageAction(path: string, form: FormData): Promise<Result & { file?: string; caption?: string; src?: string }> {
+  return guarded(async () => {
+    const actor = await currentActor();
+    if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
+    const open = await openDraftFor(path);
+    if (!open || open.authorId !== actor.id || !["DRAFT", "RETURNED"].includes(open.status)) return { ok: false, message: "Прво сачувајте нацрт ове стране, па додајте слику." };
+    const upload = form.get("slika");
+    const caption = String(form.get("caption") ?? "").trim();
+    const source = String(form.get("source") ?? "").trim();
+    const author = String(form.get("author") ?? "").trim();
+    if (!(upload instanceof File) || !upload.size) return { ok: false, message: "Изаберите слику." };
+    if (!caption || !source) return { ok: false, message: "Упишите натпис и извор слике." };
+    const r = await processUpload(Buffer.from(await upload.arrayBuffer()), upload.name, { caption });
+    if ("error" in r) return { ok: false, message: r.error };
+    // the very same picture is already on the site: use it, with the register's caption
+    if (existsSync(join(process.cwd(), "public/photos", r.file))) return { ok: true, file: r.file, caption, src: `/photos/${r.file}`, message: "Ова слика је већ на сајту; користи се постојећа." };
+    const img = await addDraftImage(open.id, { ...r, caption, source, author });
+    revalidatePath("/admin", "layout");
+    return { ok: true, id: img.id, file: img.file, caption, message: "Слика је додата у нацрт." };
+  });
+}
+
+/**
+ * Save corrections of the photo register (caption, source, author, hidden) as the actor's draft of wiki/photos.md.
+ * Only the edited rows' lines change; a draft based on an older register is carried onto the new one.
+ */
+export async function saveRegisterAction(edits: [string, { caption?: string; source?: string; author?: string; skip?: boolean }][]): Promise<Result> {
+  return guarded(async () => {
+    const actor = await currentActor();
+    if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
+    const path = "wiki/photos.md";
+    const disk = await published(path);
+    const open = await openDraftFor(path);
+    const own = open && open.authorId === actor.id ? open : null;
+    const clean = new Map(edits.map(([file, e]) => [file, { ...e, ...(e.caption !== undefined ? { caption: e.caption.trim() } : {}) }]));
+    const edited = setRows(own?.content ?? disk, clean);
+    const unsafe = unsafeMarkup(edited);
+    if (unsafe.length) return { ok: false, message: unsafe.join(" ") };
+    if (edited === disk && !own) return { ok: true, message: "Нема измена у односу на објављени регистар." };
+    const stale = own && own.baseSha !== blobSha(disk);
+    const content = stale ? (own.base ? rebase(own.base, edited, disk) : null) : edited;
+    if (content === null) return { ok: false, message: "Регистар се у међувремену променио баш у редовима које сте мењали. Одбаците нацрт и унесите измене поново." };
+    const draft = await saveDraft(actor, path, stale ? blobSha(disk) : (own?.baseSha ?? blobSha(disk)), content, stale ? disk : (own?.base ?? disk));
+    revalidatePath("/admin", "layout");
+    return { ok: true, id: draft.id, message: "Измене регистра су сачуване као нацрт. Сајт још није промењен." };
   });
 }

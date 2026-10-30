@@ -129,7 +129,26 @@ model Draft {
   updatedAt   DateTime   @updatedAt
   submittedAt DateTime?
   decidedAt   DateTime?
+  images      DraftImage[]
 
   @@index([path, status])
   @@index([authorId, status])
+}
+
+// A picture uploaded into a draft: kept here (not under public/) until the owner approves the draft, then committed.
+model DraftImage {
+  id        String   @id @default(cuid())
+  draftId   String
+  draft     Draft    @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  file      String   // admin/<slug>-<hash>.webp, the path under public/photos (one per draft; two drafts may hold the same picture)
+  data      Bytes
+  width     Int
+  height    Int
+  caption   String
+  source    String
+  author    String   @default("")
+  createdAt DateTime @default(now())
+
+  @@unique([draftId, file])
+  @@index([draftId])
 }

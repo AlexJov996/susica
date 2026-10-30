@@ -12,14 +12,16 @@ export interface CheckResult {
 }
 
 /** The build gate for "nothing leads nowhere" (spec §6.5). */
-export function checkSite(site: Site, { photosDir }: { photosDir: string }): CheckResult {
+export function checkSite(site: Site, { photosDir, extraPhotos = new Set() }: { photosDir: string; extraPhotos?: Set<string> }): CheckResult {
+  // a draft's own pictures are not on disk until approval commits them
+  const exists = (file: string) => extraPhotos.has(file) || existsSync(join(photosDir, file));
   const errors: string[] = [];
   const warnings: string[] = [];
   for (const page of site.pages.values()) {
     for (const u of page.unresolved) errors.push(`${page.file}: [[${u.text}]] does not lead anywhere`);
     if (page.links.length === 0) errors.push(`${page.file}: no outgoing links in the text`);
-    if (page.hero && !existsSync(join(photosDir, page.hero))) errors.push(`${page.file}: hero photo ${page.hero} not found in ${photosDir}`);
-    for (const file of photoEmbeds(page.bodyMd)) if (!existsSync(join(photosDir, file))) errors.push(`${page.file}: embedded photo ${file} not found in ${photosDir}`);
+    if (page.hero && !exists(page.hero)) errors.push(`${page.file}: hero photo ${page.hero} not found in ${photosDir}`);
+    for (const file of photoEmbeds(page.bodyMd)) if (!exists(file)) errors.push(`${page.file}: embedded photo ${file} not found in ${photosDir}`);
     // people named by hand must exist; a memorial name that leads nowhere is allowed but reported (spec §6.5)
     const refs = page.collection === "ljudi" ? [(page as unknown as Licnost).person] : page.collection === "spomen" ? (page as unknown as SpomenGrupa).names.map((n) => n.ref) : [];
     for (const ref of refs) if (ref && !site.registry.byKey(`person:${ref}`)) errors.push(`${page.file}: ${ref} is not a person in the trees`);

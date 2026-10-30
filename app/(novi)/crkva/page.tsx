@@ -78,7 +78,7 @@ export default async function CrkvaPage() {
               {tokens.map((t) => (
                 <li key={t.title}>
                   <Link href={t.to?.href ?? "/crkva"} className="group block no-underline">
-                    {t.pic && <Image src={t.pic.src} width={t.pic.width} height={t.pic.height} alt={t.pic.caption} sizes="(min-width: 1024px) 22rem, 100vw" className="h-auto w-full" style={{ filter: "sepia(.25) saturate(.85)" }} />}
+                    {t.pic && <Image src={t.pic.src} unoptimized={t.pic.unoptimized} width={t.pic.width} height={t.pic.height} alt={t.pic.caption} sizes="(min-width: 1024px) 22rem, 100vw" className="h-auto w-full" style={{ filter: "sepia(.25) saturate(.85)" }} />}
                     <span className="mt-4 block font-display text-2xl transition-colors group-hover:text-film-gold">{t.title}</span>
                   </Link>
                   <p className="mt-2 text-base leading-relaxed">{t.text}</p>

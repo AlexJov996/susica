@@ -19,7 +19,7 @@ export async function KudaDalje({ items }: { items: KudaDaljeItem[] }) {
               <Link href={i.href} className="group block no-underline">
                 {photo && (
                   <span className="mb-4 block overflow-hidden">
-                    <Image src={photo.src} width={photo.width} height={photo.height} alt="" sizes="(min-width: 768px) 30vw, 100vw" className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ filter: "sepia(.25) saturate(.85)" }} />
+                    <Image src={photo.src} unoptimized={photo.unoptimized} width={photo.width} height={photo.height} alt="" sizes="(min-width: 768px) 30vw, 100vw" className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ filter: "sepia(.25) saturate(.85)" }} />
                   </span>
                 )}
                 <span className="meta block">{i.label ?? WHY[i.why]}</span>

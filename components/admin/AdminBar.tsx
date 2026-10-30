@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/admin/strane", label: "Стране" },
+  { href: "/admin/slike", label: "Слике" },
   { href: "/admin/moje", label: "Моје измене" },
 ];
 const OWNER_LINKS = [

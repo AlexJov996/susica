@@ -7,24 +7,41 @@ import { basename, dirname, isAbsolute, join } from "node:path";
  * A relative key is relative to the repo root (`wiki/zivot/skola.md`); an absolute key is used as is.
  */
 export type Overlay = Map<string, string | null>;
+/** Pictures of the draft, by register name (`admin/…webp`): where to fetch them and their size. */
+export type ImageOverlay = Map<string, { src: string; width: number; height: number }>;
+/** What a preview puts over the deployed site: files, and pictures not yet under public/. */
+export type PreviewOverlay = { files: Overlay; images: ImageOverlay };
 
-let provider: () => Promise<Overlay> = async () => new Map();
+const none = (): PreviewOverlay => ({ files: new Map(), images: new Map() });
+// a bare map is files only (the 6a shape, still used by tests and scripts)
+const normal = (o: Overlay | PreviewOverlay): PreviewOverlay => (o instanceof Map ? { files: o, images: new Map() } : o);
+
+let provider: () => Promise<Overlay | PreviewOverlay> = async () => none();
 
 /** Set by the admin (draft mode) for a request; scripts and the build never set it, so they read the disk. */
-export function setOverlayProvider(p: () => Promise<Overlay>): void {
+export function setOverlayProvider(p: () => Promise<Overlay | PreviewOverlay>): void {
   provider = p;
 }
 
-const scoped = new AsyncLocalStorage<Overlay>();
+const scoped = new AsyncLocalStorage<PreviewOverlay>();
 
 /** Run `fn` with this overlay, whatever the request's own (approval checks a draft without touching other requests). */
-export function withOverlay<T>(o: Overlay, fn: () => Promise<T>): Promise<T> {
-  return scoped.run(o, fn);
+export function withOverlay<T>(o: Overlay | PreviewOverlay, fn: () => Promise<T>): Promise<T> {
+  return scoped.run(normal(o), fn);
+}
+
+async function current(): Promise<PreviewOverlay> {
+  return scoped.getStore() ?? normal(await provider());
 }
 
 async function overlay(): Promise<Map<string, string | null>> {
-  const o = scoped.getStore() ?? (await provider());
+  const o = (await current()).files;
   return new Map([...o].map(([k, v]) => [isAbsolute(k) ? k : join(process.cwd(), k), v]));
+}
+
+/** A previewed draft's picture by its register name, or undefined. */
+export async function overlayImage(file: string) {
+  return (await current()).images.get(file);
 }
 
 /** A wiki file's text: the draft's when one overlays it, else the disk's. */
