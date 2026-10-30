@@ -11,7 +11,6 @@
     "postinstall": "prisma generate || true",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
-    "db:seed": "pnpm check:families && tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "test": "vitest run",
     "check:links": "tsx scripts/check-links.ts",
@@ -20,9 +19,6 @@
     "tree:preview": "tsx scripts/tree-preview.ts",
     "check:families": "tsx scripts/check-families.ts",
     "db:export": "tsx scripts/export-families.ts"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.2",

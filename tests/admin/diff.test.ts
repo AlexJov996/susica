@@ -100,7 +100,7 @@ test("a renamed person's old address is gone", async () => {
 });
 
 test("an unchanged file has no tree changes", () => {
-  expect(treeChanges(KR, kr, kr)).toEqual({ added: [], removed: [], changed: [], gone: [] });
+  expect(treeChanges(KR, kr, kr)).toEqual({ added: [], removed: [], changed: [], moved: [], gone: [] });
 });
 
 test("renaming a parent shows the children as changed, not removed and added", () => {
@@ -111,4 +111,15 @@ test("renaming a parent shows the children as changed, not removed and added", (
   expect(c.added).toEqual([]);
   expect(c.removed).toEqual([]);
   expect(c.changed.some((x) => x.after.includes("родитељ: Преименован"))).toBe(true);
+});
+
+test("a person moved among siblings is listed as moved, not added and removed", async () => {
+  const { moveDown } = await import("@/lib/admin/treeOps");
+  const h = readHouse(kr);
+  const i = h.people.findIndex((p, j) => j > 0 && h.people.some((q, k) => k > j && q.depth === p.depth) && h.people[j + 1]?.depth === p.depth);
+  const c = treeChanges(KR, kr, writeHouse(kr, { ...h, people: moveDown(h.people, i) }));
+  expect(c.added).toEqual([]);
+  expect(c.removed).toEqual([]);
+  expect(c.moved).toHaveLength(1);
+  expect(c.moved[0]).toContain(h.people[i].name);
 });

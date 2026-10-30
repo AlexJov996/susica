@@ -14,6 +14,9 @@ const OWNER_LINKS = [
   { href: "/admin/admini", label: "Админи" },
 ];
 
+/** The menu item a path belongs to: a house's editor sits under /admin/strane but belongs to „Стабла“. */
+const current = (path: string) => (path.startsWith("/admin/strane/families/") ? "/admin/stabla" : [...LINKS, ...OWNER_LINKS].find((l) => path.startsWith(l.href))?.href);
+
 export function AdminBar({ name, owner, waiting }: { name: string; owner: boolean; waiting: number }) {
   const path = usePathname();
   const links = owner ? [...LINKS, ...OWNER_LINKS] : LINKS;
@@ -21,7 +24,7 @@ export function AdminBar({ name, owner, waiting }: { name: string; owner: boolea
     <nav className="adm-bar" aria-label="Админ">
       <Link className="logo" href="/admin/strane">Сушица</Link>
       {links.map((l) => (
-        <Link key={l.href} href={l.href} aria-current={path.startsWith(l.href) ? "page" : undefined}>
+        <Link key={l.href} href={l.href} aria-current={current(path) === l.href ? "page" : undefined}>
           {l.label}
           {l.href === "/admin/zahtevi" && waiting > 0 && <span className="adm-count"> {waiting}</span>}
         </Link>

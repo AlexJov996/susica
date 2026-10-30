@@ -133,12 +133,13 @@ function addresses(path: string, text: string): string[] {
 
 /**
  * What a tree draft changes, for the owner: people added and removed, people whose data changed (a removed and an
- * added person at the same place count as one change), and the person addresses that will no longer exist.
+ * added person at the same place count as one change), people moved among their siblings, and the person addresses
+ * that will no longer exist.
  */
-export function treeChanges(path: string, before: string, after: string): { added: string[]; removed: string[]; changed: { before: string; after: string }[]; gone: string[] } {
+export function treeChanges(path: string, before: string, after: string): { added: string[]; removed: string[]; changed: { before: string; after: string }[]; moved: string[]; gone: string[] } {
   const a = described(before);
   const b = described(after);
-  const out = { added: [] as string[], removed: [] as string[], changed: [] as { before: string; after: string }[], gone: [] as string[] };
+  const out = { added: [] as string[], removed: [] as string[], changed: [] as { before: string; after: string }[], moved: [] as string[], gone: [] as string[] };
   const parts = diffArrays(a, b, { comparator: (x, y) => x.key === y.key });
   let ai = 0;
   let bi = 0;
@@ -169,6 +170,14 @@ export function treeChanges(path: string, before: string, after: string): { adde
       out.added.push(...b.slice(bi, bi + n).map((x) => x.text));
       bi += n;
     }
+  }
+  // the same person, same parent, taken out in one place and put back in another: moved among the siblings
+  for (const r of [...out.removed]) {
+    const j = out.added.indexOf(r);
+    if (j < 0) continue;
+    out.added.splice(j, 1);
+    out.removed.splice(out.removed.indexOf(r), 1);
+    out.moved.push(r);
   }
   const now = new Set(addresses(path, after));
   out.gone = addresses(path, before).filter((x) => !now.has(x));

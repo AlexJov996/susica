@@ -137,7 +137,7 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
       {tree && (
         <section>
           <h2>Стабло</h2>
-          {!tree.added.length && !tree.removed.length && !tree.changed.length && <p className="adm-sub">Стабло није мењано.</p>}
+          {!tree.added.length && !tree.removed.length && !tree.changed.length && !tree.moved.length && <p className="adm-sub">Стабло није мењано.</p>}
           {tree.changed.length > 0 && (
             <>
               <p className="label">Промењено ({tree.changed.length})</p>
@@ -159,6 +159,12 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
             <>
               <p className="label">Уклоњено ({tree.removed.length})</p>
               <div className="adm-diff-text">{tree.removed.map((r) => <div key={r}><del>{r}</del></div>)}</div>
+            </>
+          )}
+          {tree.moved.length > 0 && (
+            <>
+              <p className="label">Премештено међу браћом и сестрама ({tree.moved.length})</p>
+              <div className="adm-diff-text">{tree.moved.map((m) => <div key={m}>{m}</div>)}</div>
             </>
           )}
           {tree.gone.length > 0 && (
