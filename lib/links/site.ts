@@ -68,11 +68,14 @@ export function renderInSite(md: string, site: Site, selfKey?: string): { html: 
   return { html: linked.html, links: linked.links, unresolved: wiki.unresolved };
 }
 
-/** The whole site, read once per build/request. */
-export const getSite = cache(async (): Promise<Site> => {
+/** The whole site, read now (no memo): what an approval checks with a draft in place. */
+export async function buildSite(): Promise<Site> {
   const [people, ...collections] = await Promise.all([loadPeopleIndex(), ...linkableCollections().map((c) => loadCollection(c))]);
   return assembleSite(people, collections.flat());
-});
+}
+
+/** The whole site, read once per build/request. */
+export const getSite = cache(buildSite);
 
 /** A collection in reading order: by `order`, except places, which go by the Serbian alphabet (spec §6.2). */
 export function collectionPages(site: Site, collection: Collection): RenderedPage[] {

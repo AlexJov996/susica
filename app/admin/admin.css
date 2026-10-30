@@ -117,3 +117,11 @@ textarea.adm-field { min-height: 7em; resize: vertical; line-height: 1.5; }
 .adm-count { display: inline-block; min-width: 1.5em; padding: 0 6px; border-radius: 999px; background: #c9a45a; color: var(--dark); font-size: 14px; font-weight: 700; text-align: center; }
 .adm-search { width: 100%; font: inherit; font-size: 19px; padding: 14px 18px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 28px; }
 .wl-sample { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── before / after ──────────────────────────────────────────── */
+.adm-diff { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.adm-diff .label { margin: 0 0 6px; color: var(--muted); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+.adm-diff-text { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; white-space: pre-wrap; line-height: 1.7; font-size: 17px; max-height: 70vh; overflow: auto; }
+.adm-diff-text del { background: var(--red-soft); color: var(--red); text-decoration: line-through; text-decoration-thickness: 2px; }
+.adm-diff-text ins { background: var(--green-soft); color: var(--green); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 860px) { .adm-diff { grid-template-columns: 1fr; } }

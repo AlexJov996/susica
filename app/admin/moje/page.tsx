@@ -27,7 +27,7 @@ export default async function MojePage({ searchParams }: { searchParams: Promise
         return (
           <div key={d.id} className="adm-row">
             <Link className="t" href={`/admin/strane/${d.path.replace(/^wiki\//, "")}`}>{title}</Link>
-            <span className="when">{when(d.decidedAt ?? d.updatedAt)}</span>
+            <span className="when">{when(d.status === "WAITING" ? d.submittedAt : d.status === "DRAFT" ? d.updatedAt : (d.decidedAt ?? d.updatedAt))}</span>
             <span className={`adm-pill ${pill}`}>{label}</span>
             {d.status === "RETURNED" && d.comment && <p className="adm-note ret" style={{ flexBasis: "100%", margin: 0 }}>Уредник: {d.comment}</p>}
           </div>

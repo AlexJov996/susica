@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { readdir, readFile } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join } from "node:path";
 
@@ -14,8 +15,15 @@ export function setOverlayProvider(p: () => Promise<Overlay>): void {
   provider = p;
 }
 
+const scoped = new AsyncLocalStorage<Overlay>();
+
+/** Run `fn` with this overlay, whatever the request's own (approval checks a draft without touching other requests). */
+export function withOverlay<T>(o: Overlay, fn: () => Promise<T>): Promise<T> {
+  return scoped.run(o, fn);
+}
+
 async function overlay(): Promise<Map<string, string | null>> {
-  const o = await provider();
+  const o = scoped.getStore() ?? (await provider());
   return new Map([...o].map(([k, v]) => [isAbsolute(k) ? k : join(process.cwd(), k), v]));
 }
 

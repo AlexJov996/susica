@@ -44,7 +44,7 @@ export async function saveDraft(actor: Actor, path: string, baseSha: string, con
 }
 
 /** Move a draft by an action the rules allow; approval's commit sha and a return's comment ride along. */
-export async function setStatus(id: string, actor: Actor, action: Exclude<Action, "save">, extra: { comment?: string; commitSha?: string } = {}) {
+export async function setStatus(id: string, actor: Actor, action: Exclude<Action, "save">, extra: { comment?: string; commitSha?: string; content?: string } = {}) {
   const draft = await prisma.draft.findUnique({ where: { id } });
   if (!draft) throw new Refused("Нацрт не постоји.");
   const ok = can(actor, action, draft);
@@ -59,6 +59,7 @@ export async function setStatus(id: string, actor: Actor, action: Exclude<Action
       ...(decided ? { decidedAt: now, reviewerId: actor.id } : {}),
       ...(extra.comment !== undefined ? { comment: extra.comment } : {}),
       ...(extra.commitSha ? { commitSha: extra.commitSha } : {}),
+      ...(extra.content !== undefined ? { content: extra.content } : {}),
     },
   });
 }

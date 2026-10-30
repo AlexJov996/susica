@@ -8,7 +8,9 @@ import { currentActor } from "@/lib/admin/auth";
 import type { DocNode } from "@/lib/admin/doc";
 import { contentFor } from "@/lib/admin/edit";
 import { blobSha, EDITABLE, splitFile, type Fields } from "@/lib/admin/file";
+import { github } from "@/lib/admin/github";
 import { sendMail } from "@/lib/admin/mail";
+import { publish, returnDraft, validateDraft, type PublishDeps } from "@/lib/admin/publish";
 import { getDraft, openDraftFor, Refused, saveDraft, setStatus, users } from "@/lib/admin/store";
 
 export type Result = { ok: boolean; message: string; id?: string };
@@ -74,5 +76,43 @@ export async function discardDraftAction(id: string): Promise<Result> {
     await setStatus(id, actor, "discard");
     revalidatePath("/admin", "layout");
     return { ok: true, message: "Нацрт је одбачен." };
+  });
+}
+
+function publishDeps(origin: string): PublishDeps {
+  return {
+    getDraft,
+    setStatus,
+    // resolved on use, so a return (which commits nothing) works without GitHub configured
+    github: { getFile: (p) => github().getFile(p), putFile: (...a) => github().putFile(...a) },
+    sendMail,
+    validate: validateDraft,
+    today: () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Belgrade" }),
+    origin,
+  };
+}
+
+/** The owner approves a waiting draft: it is checked, committed to GitHub and the author is told. */
+export async function approveAction(id: string): Promise<Result & { errors?: string[] }> {
+  try {
+    const actor = await currentActor();
+    if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
+    const r = await publish(id, actor, publishDeps(await origin()));
+    revalidatePath("/admin", "layout");
+    return r;
+  } catch (e) {
+    console.error(e);
+    return { ok: false, message: "Објављивање није успело (GitHub или мејл). Ништа није промењено на сајту; покушајте поново." };
+  }
+}
+
+/** The owner returns a waiting draft to its author with a comment. */
+export async function returnAction(id: string, comment: string): Promise<Result> {
+  return guarded(async () => {
+    const actor = await currentActor();
+    if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
+    const r = await returnDraft(id, actor, comment, publishDeps(await origin()));
+    revalidatePath("/admin", "layout");
+    return r;
   });
 }
