@@ -30,7 +30,7 @@ export default async function LjudiPage() {
                 <span className="meta mt-1 block">{l.role}</span>
                 <span className="mt-3 block max-w-[52ch] text-[1.0625rem] leading-relaxed text-film-ink/90">{l.summary}</span>
               </div>
-              {photo && <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.caption} sizes="(min-width: 768px) 12rem, 100vw" className="h-auto w-full" style={{ filter: "sepia(.25) saturate(.85)" }} />}
+              {photo && <Image src={photo.src} unoptimized={photo.unoptimized} width={photo.width} height={photo.height} alt={photo.caption} sizes="(min-width: 768px) 12rem, 100vw" className="h-auto w-full" style={{ filter: "sepia(.25) saturate(.85)" }} />}
             </Link>
           </li>
         ))}

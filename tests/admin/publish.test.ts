@@ -102,6 +102,8 @@ function picturesDeps(state: { register: string; dropped: string[] }, draftId = 
   const base = deps();
   return {
     ...base,
+    // the page shows the picture, so it is published with it
+    getDraft: async () => ({ ...(await base.getDraft("1"))!, content: edited.replace("Дом је обновљен 1985.", `Дом је обновљен 1985.\n\n![[${file}]]\n`) }),
     github: {
       getFile: async (path: string) => (path === REG ? { sha: blobSha(state.register), text: state.register } : { sha: blobSha(disk), text: disk }),
       commit: async (files: { path: string; content: string | Buffer; baseSha?: string | null }[], o: { message: string; author: { name: string; email: string } }) => {

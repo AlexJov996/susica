@@ -28,7 +28,7 @@ export default async function DokumentiPage() {
                 <span className="mt-1 block font-display text-3xl leading-tight transition-colors group-hover:text-film-gold">{d.title}</span>
                 <span className="mt-3 block max-w-[52ch] text-[1.0625rem] leading-relaxed text-film-ink/90">{d.summary}</span>
               </div>
-              {photo && <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.caption} sizes="(min-width: 768px) 12rem, 100vw" className="h-auto w-full" />}
+              {photo && <Image src={photo.src} unoptimized={photo.unoptimized} width={photo.width} height={photo.height} alt={photo.caption} sizes="(min-width: 768px) 12rem, 100vw" className="h-auto w-full" />}
             </Link>
           </li>
         ))}

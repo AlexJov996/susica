@@ -12,7 +12,7 @@ export function FromBooks({ krstic, jevtic }: { krstic: PhotoInfo | null; jevtic
           { photo: jevtic, title: "Седам векова опстанка", meta: "Ђорђе и Небојша Јевтић · „Сушица код Грачанице – седам векова опстанка“ · Дом културе Грачаница, 2020", text: "Повод за књигу била је обнова цркве Светог Димитрија; истраживање је прерасло у хронику села од Грачаничке повеље до данас." },
         ].map((b) => (
           <article key={b.title} data-in-item className="grid grid-cols-[7rem_1fr] gap-6 sm:grid-cols-[9rem_1fr]">
-            {b.photo ? <Image src={b.photo.src} width={b.photo.width} height={b.photo.height} alt={b.photo.caption} sizes="9rem" className="h-auto w-full" /> : <span />}
+            {b.photo ? <Image src={b.photo.src} unoptimized={b.photo.unoptimized} width={b.photo.width} height={b.photo.height} alt={b.photo.caption} sizes="9rem" className="h-auto w-full" /> : <span />}
             <div>
               <h3 className="font-display text-xl leading-tight sm:text-2xl">{b.title}</h3>
               <p className="meta mt-2">{b.meta}</p>

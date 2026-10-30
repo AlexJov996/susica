@@ -3,6 +3,7 @@ import { loadAtarIntro } from "@/lib/content/load";
 import { withOverlay } from "@/lib/content/wikiFs";
 import { checkAll } from "@/lib/links/checkAll";
 import { buildSite } from "@/lib/links/site";
+import { photoEmbeds } from "@/lib/content/embeds";
 import { joinFile, splitFile } from "./file";
 import { appendRows } from "./register";
 import { ConflictError, type CommitFile, type GitHub } from "./github";
@@ -56,7 +57,9 @@ export async function publish(id: string, owner: Person, deps: PublishDeps): Pro
   if (!draft) return { ok: false, message: "Нацрт не постоји." };
   const allowed = can(owner, "approve", draft);
   if (allowed !== true) return { ok: false, message: allowed };
-  const pictures = (await deps.images?.(id)) ?? [];
+  // only pictures the page still shows (main picture or in the text): one uploaded and then removed is not published
+  const used = new Set([splitFile(draft.content).fields.hero, ...photoEmbeds(splitFile(draft.content).body)].filter(Boolean));
+  const pictures = ((await deps.images?.(id)) ?? []).filter((p) => used.has(p.file) || draft.path === REGISTER);
   const errors = [...unsafeMarkup(splitFile(draft.content).body), ...(await deps.validate({ ...draft, images: pictures.map((p) => p.file) }))];
   if (errors.length) return { ok: false, message: "Измена би покварила сајт, па није објављена.", errors };
   const remote = await deps.github.getFile(draft.path);
@@ -71,7 +74,7 @@ export async function publish(id: string, owner: Person, deps: PublishDeps): Pro
       // new pictures go in as new files, and their rows join the register as main has it now (guarded, so a
       // register changed in between stops the commit instead of being overwritten)
       const reg = await deps.github.getFile(REGISTER);
-      for (const p of pictures) files.push({ path: `public/photos/${p.file}`, content: Buffer.from(p.data), baseSha: null });
+      for (const p of pictures) files.push({ path: `public/photos/${p.file}`, content: Buffer.from(p.data), baseSha: null, same: true });
       files.push({ path: REGISTER, content: appendRows(reg.text, pictures.map((p) => ({ file: p.file, caption: p.caption, source: p.source, author: p.author, skip: false }))), baseSha: reg.sha });
     }
     ({ commitSha } = await deps.github.commit(files, { message: `Садржај: ${title} — ${draft.author.name}, одобрио ${owner.name}`, author: { name: draft.author.name, email: draft.author.email } }));
@@ -82,7 +85,7 @@ export async function publish(id: string, owner: Person, deps: PublishDeps): Pro
   // the commit is made: from here on the owner hears that it is published, and what else went wrong
   const short = commitSha.slice(0, 7);
   // the pictures now live in git; their bytes leave the database
-  if (pictures.length) await deps.dropImages?.(id).catch(() => undefined);
+  await deps.dropImages?.(id).catch(() => undefined);
   try {
     await deps.setStatus(id, owner, "approve", { commitSha, content: text });
   } catch (e) {

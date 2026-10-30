@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { uploadImageAction } from "@/app/admin/actions";
 import type { PhotoChoice } from "@/app/api/admin/slike/route";
-import { shrinkImage } from "./shrink";
+import { MAX_UPLOAD, shrinkImage } from "./shrink";
 
 type Props = {
   path: string;
@@ -46,13 +46,17 @@ export function PhotoPicker({ path, title, ensureDraft, onPick, onClose }: Props
       if (!(await ensureDraft())) return setError("Нацрт није сачуван; погледајте поруку испод форме.");
       const form = new FormData();
       const small = await shrinkImage(file);
+      // the server would refuse a body this large before it could answer in Serbian
+      if (small.size > MAX_UPLOAD) return setError("Слика је превелика и не може да се смањи у овом прегледачу. Сачувајте је као JPEG (на iPhone-у: Подешавања → Камера → Формати → „Најкомпатибилније“) па покушајте поново.");
       form.set("slika", new File([small], file.name, { type: small.type || file.type }));
       form.set("caption", caption);
       form.set("source", source);
       form.set("author", author);
       const r = await uploadImageAction(path, form);
       if (!r.ok || !r.file || !r.id) return setError(r.message);
-      onPick({ file: r.file, caption, src: `/api/admin/slika/${r.id}` });
+      onPick({ file: r.file, caption, src: r.src ?? `/api/admin/slika/${r.id}` });
+    } catch {
+      setError("Слање слике није успело. Проверите везу са интернетом и покушајте поново; ако се понови, сачувајте слику као JPEG.");
     } finally {
       setBusy(false);
     }

@@ -1,5 +1,6 @@
 "use server";
 
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { revalidatePath } from "next/cache";
@@ -163,7 +164,7 @@ export async function deactivateAdminAction(id: string): Promise<Result> {
  * A picture uploaded into the actor's draft of a page. The page must have a saved draft of theirs first (the
  * form saves one before uploading). The picture stays private to the author and the owner until approval.
  */
-export async function uploadImageAction(path: string, form: FormData): Promise<Result & { file?: string; caption?: string }> {
+export async function uploadImageAction(path: string, form: FormData): Promise<Result & { file?: string; caption?: string; src?: string }> {
   return guarded(async () => {
     const actor = await currentActor();
     if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
@@ -177,6 +178,8 @@ export async function uploadImageAction(path: string, form: FormData): Promise<R
     if (!caption || !source) return { ok: false, message: "Упишите натпис и извор слике." };
     const r = await processUpload(Buffer.from(await upload.arrayBuffer()), upload.name, { caption });
     if ("error" in r) return { ok: false, message: r.error };
+    // the very same picture is already on the site: use it, with the register's caption
+    if (existsSync(join(process.cwd(), "public/photos", r.file))) return { ok: true, file: r.file, caption, src: `/photos/${r.file}`, message: "Ова слика је већ на сајту; користи се постојећа." };
     const img = await addDraftImage(open.id, { ...r, caption, source, author });
     revalidatePath("/admin", "layout");
     return { ok: true, id: img.id, file: img.file, caption, message: "Слика је додата у нацрт." };

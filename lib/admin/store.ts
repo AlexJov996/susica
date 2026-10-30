@@ -123,8 +123,8 @@ export async function draftImageBytes(draftId: string) {
 }
 
 export async function addDraftImage(draftId: string, img: { file: string; data: Buffer; width: number; height: number; caption: string; source: string; author: string }) {
-  // the same picture uploaded twice into one draft is one picture
-  return prisma.draftImage.upsert({ where: { file: img.file }, update: { caption: img.caption, source: img.source, author: img.author }, create: { draftId, ...img, data: Uint8Array.from(img.data) } });
+  // the same picture uploaded twice into one draft is one picture; another draft keeps its own row
+  return prisma.draftImage.upsert({ where: { draftId_file: { draftId, file: img.file } }, update: { caption: img.caption, source: img.source, author: img.author }, create: { draftId, ...img, data: Uint8Array.from(img.data) } });
 }
 
 export async function deleteDraftImages(draftId: string) {

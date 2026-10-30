@@ -12,7 +12,7 @@ export function Crkva({ photos, summary }: { photos: PhotoInfo[]; summary: strin
         {photos.map((p) => (
           <li key={p.src}>
             <Link href="/crkva" className="block no-underline">
-              <Image src={p.src} width={p.width} height={p.height} alt={p.caption} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[4/5] h-auto w-full object-cover" style={{ filter: "sepia(.25) saturate(.85)" }} />
+              <Image src={p.src} unoptimized={p.unoptimized} width={p.width} height={p.height} alt={p.caption} sizes="(min-width: 640px) 33vw, 100vw" className="aspect-[4/5] h-auto w-full object-cover" style={{ filter: "sepia(.25) saturate(.85)" }} />
             </Link>
           </li>
         ))}

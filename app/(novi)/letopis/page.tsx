@@ -48,7 +48,7 @@ export default async function LetopisPage() {
                     <span className="mt-3 block text-base leading-relaxed text-film-ink/90">{t.summary}</span>
                   </div>
                   {photo && (
-                    <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.caption} sizes="11rem" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" style={{ filter: "sepia(.25) saturate(.85)" }} />
+                    <Image src={photo.src} unoptimized={photo.unoptimized} width={photo.width} height={photo.height} alt={photo.caption} sizes="11rem" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" style={{ filter: "sepia(.25) saturate(.85)" }} />
                   )}
                 </Link>
               </li>

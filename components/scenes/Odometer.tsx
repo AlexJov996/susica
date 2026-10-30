@@ -75,7 +75,7 @@ export function Odometer({ items, heading }: { items: OdometerItem[]; heading: s
           <div className="odo-pics" aria-hidden="true">
             {items.map((i) => (
               <figure key={i.href} className="odo-pic">
-                {i.photo && <Image src={i.photo.src} width={i.photo.width} height={i.photo.height} alt="" sizes="(min-width: 768px) 45vw, 100vw" />}
+                {i.photo && <Image src={i.photo.src} unoptimized={i.photo.unoptimized} width={i.photo.width} height={i.photo.height} alt="" sizes="(min-width: 768px) 45vw, 100vw" />}
               </figure>
             ))}
           </div>

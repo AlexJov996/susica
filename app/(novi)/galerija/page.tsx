@@ -40,7 +40,7 @@ export default async function GalerijaPage() {
             {g.photos.map(({ p, img }) => (
               <li key={p.file}>
                 <figure className="m-0">
-                  <Image src={img!.src} width={img!.width} height={img!.height} alt={p.caption || `Фотографија из књиге (${p.source})`} loading="lazy" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="h-auto w-full" style={{ filter: "sepia(.25) saturate(.85)" }} />
+                  <Image src={img!.src} unoptimized={img!.unoptimized} width={img!.width} height={img!.height} alt={p.caption || `Фотографија из књиге (${p.source})`} loading="lazy" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="h-auto w-full" style={{ filter: "sepia(.25) saturate(.85)" }} />
                   <figcaption className="mt-3 text-base leading-snug">
                     {p.caption}
                     <span className={`meta block${p.caption ? " mt-1" : ""}`}>

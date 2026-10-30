@@ -55,7 +55,7 @@ test("a page that embeds its own draft picture passes the check; one that embeds
 });
 
 test("Figure does not send a draft picture through the image optimizer", () => {
-  const html = renderToString(Figure({ photo: { file: row.file, caption: "к", source: "и", author: "", skip: false, src: "/api/admin/slika/i1", width: 1200, height: 800 } }));
+  const html = renderToString(Figure({ photo: { file: row.file, caption: "к", source: "и", author: "", skip: false, src: "/api/admin/slika/i1", width: 1200, height: 800, unoptimized: true } }));
   expect(html).toContain('src="/api/admin/slika/i1"');
   expect(html).not.toContain("/_next/image");
 });

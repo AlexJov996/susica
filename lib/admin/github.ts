@@ -8,7 +8,7 @@ export class ConflictError extends Error {}
  * One file of a commit. `baseSha` a string: the file must still have that blob on main; `null`: it must not exist
  * yet; `undefined`: written as is (the register, merged just before the commit).
  */
-export type CommitFile = { path: string; content: string | Buffer; baseSha?: string | null };
+export type CommitFile = { path: string; content: string | Buffer; baseSha?: string | null; /** with baseSha null: the same bytes already there are fine (the file is left out) */ same?: boolean };
 export type Author = { name: string; email: string };
 
 export interface GitHub {
@@ -42,6 +42,7 @@ export function githubContents(repo: string, token: string, branch = "main"): Gi
       };
       const head = ((await json(await call(`/git/ref/heads/${branch}`), "reading main")) as { object: { sha: string } }).object.sha;
       const tree = ((await json(await call(`/git/commits/${head}`), "reading the head commit")) as { tree: { sha: string } }).tree.sha;
+      const skip = new Set<string>();
       for (const f of files) {
         if (f.baseSha === undefined) continue;
         const res = await call(`/contents/${encode(f.path)}?ref=${head}`);
@@ -50,11 +51,18 @@ export function githubContents(repo: string, token: string, branch = "main"): Gi
           throw new ConflictError(`${f.path} no longer exists on ${branch}`);
         }
         const current = ((await json(res, `reading ${f.path}`)) as { sha: string }).sha;
-        if (f.baseSha === null) throw new ConflictError(`${f.path} already exists on ${branch}`);
+        if (f.baseSha === null) {
+          // a picture published before with exactly these bytes (same name = same hash): nothing to write
+          if (f.same && current === blobSha(typeof f.content === "string" ? Buffer.from(f.content, "utf-8") : f.content)) {
+            skip.add(f.path);
+            continue;
+          }
+          throw new ConflictError(`${f.path} already exists on ${branch}`);
+        }
         if (current !== f.baseSha) throw new ConflictError(`${f.path} changed on ${branch}`);
       }
       const entries = [];
-      for (const f of files) {
+      for (const f of files.filter((x) => !skip.has(x.path))) {
         const content = (typeof f.content === "string" ? Buffer.from(f.content, "utf-8") : f.content).toString("base64");
         const blob = (await json(await call("/git/blobs", { method: "POST", body: { content, encoding: "base64" } }), `uploading ${f.path}`)) as { sha: string };
         entries.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });

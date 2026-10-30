@@ -22,8 +22,8 @@ export function EDITABLE(path: string): boolean {
 }
 
 /** Git's blob id of a text (what `git hash-object` prints): the sha GitHub reports for a file. */
-export function blobSha(text: string): string {
-  const bytes = Buffer.from(text, "utf-8");
+export function blobSha(text: string | Buffer): string {
+  const bytes = typeof text === "string" ? Buffer.from(text, "utf-8") : text;
   return createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
 }
 

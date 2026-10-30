@@ -27,7 +27,7 @@ export function WindowGrow({ photo, lineA, lineB, lead, cta }: { photo: PhotoInf
     <section ref={ref} className="scene grow-hero" aria-label={`${lineA} ${lineB}`}>
       <div className="scene-stage grow-stage">
         <div className="grow-pic">
-          {photo && <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.caption} priority sizes="100vw" />}
+          {photo && <Image src={photo.src} unoptimized={photo.unoptimized} width={photo.width} height={photo.height} alt={photo.caption} priority sizes="100vw" />}
         </div>
         <h1 className="grow-title">
           <span className="split-a">{lineA}</span> <span className="split-b">{lineB}</span>

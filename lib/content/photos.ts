@@ -45,6 +45,8 @@ export interface PhotoInfo extends PhotoMeta {
   src: string;
   width: number;
   height: number;
+  /** A draft's picture, served privately: next/image must not send it through the optimizer (it has no cookie). */
+  unoptimized?: boolean;
 }
 
 /** A published photo with its size, or null when the file is missing or marked skip. Server only. */
@@ -54,7 +56,7 @@ export async function getPhoto(file: string | undefined): Promise<PhotoInfo | nu
   const draft = await overlayImage(file);
   if (draft) {
     const meta = (await loadPhotos()).get(file) ?? { file, caption: "", source: "", author: "", skip: false };
-    return meta.skip ? null : { ...meta, ...draft };
+    return meta.skip ? null : { ...meta, ...draft, unoptimized: true };
   }
   const { existsSync } = await import("node:fs");
   const path = join(process.cwd(), "public", "photos", file);
