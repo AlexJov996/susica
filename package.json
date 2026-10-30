@@ -27,6 +27,11 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.2",
     "@prisma/client": "^6.16.2",
+    "@tiptap/core": "3.32.1",
+    "@tiptap/extension-table": "3.32.1",
+    "@tiptap/pm": "3.32.1",
+    "@tiptap/react": "3.32.1",
+    "@tiptap/starter-kit": "3.32.1",
     "diff": "^9.0.0",
     "gray-matter": "^4.0.3",
     "gsap": "^3.13.0",
