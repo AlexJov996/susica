@@ -1,7 +1,5 @@
-import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { cache } from "react";
-import { prisma } from "@/lib/db";
+import { listWikiDir, perOverlay, readWikiFile } from "@/lib/content/wikiFs";
 import { parseClanIndex, resolveClan } from "@/lib/parser/parseClanIndex";
 import { parseFamilyMarkdown } from "@/lib/parser/parseFamily";
 
@@ -26,16 +24,14 @@ export interface FamilyRow {
 const byTree = (a: FamilyRow["people"][number], b: FamilyRow["people"][number]) =>
   a.generation - b.generation || a.siblingOrder - b.siblingOrder || a.name.localeCompare(b.name, "sr");
 
-/**
- * The houses as `prisma/seed.ts` would write them, read straight from wiki/families (same files, same order, same
- * parser). Used when SITE_DATA=wiki: local checks while the shared database is unavailable.
- */
-export function familiesFromWiki(root = join(process.cwd(), "wiki")): FamilyRow[] {
+/** The houses read from wiki/families (sorted by file name, one parser), through the draft overlay when there is one. */
+export async function familiesFromWiki(root = join(process.cwd(), "wiki")): Promise<FamilyRow[]> {
   const dir = join(root, "families");
-  const clanIndex = parseClanIndex(readFileSync(join(dir, "_index.md"), "utf-8"));
-  const files = readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "_index.md").sort();
-  return files.flatMap((file) => {
-    const p = parseFamilyMarkdown(file, readFileSync(join(dir, file), "utf-8"));
+  const clanIndex = parseClanIndex(await readWikiFile(join(dir, "_index.md")));
+  const files = (await listWikiDir(dir)).filter((f) => f.endsWith(".md") && f !== "_index.md").sort();
+  const texts = await Promise.all(files.map((f) => readWikiFile(join(dir, f))));
+  return files.flatMap((file, i) => {
+    const p = parseFamilyMarkdown(file, texts[i]);
     if (!p.people.length) return [];
     const id = (t: number) => `${p.slug}#${t}`;
     return [{
@@ -53,20 +49,5 @@ export function familiesFromWiki(root = join(process.cwd(), "wiki")): FamilyRow[
   });
 }
 
-/** Every house with its people: from the database, or from the wiki when SITE_DATA=wiki. */
-export const loadFamilyRows = cache(async (): Promise<FamilyRow[]> => {
-  if (process.env.SITE_DATA === "wiki") return familiesFromWiki();
-  return prisma.family.findMany({
-    orderBy: { orderIndex: "asc" },
-    select: {
-      id: true, slug: true, surname: true, branch: true, clan: true, founderName: true, description: true, treeNumber: true, pdfPages: true,
-      people: {
-        orderBy: [{ generation: "asc" }, { siblingOrder: "asc" }, { name: "asc" }],
-        select: {
-          id: true, name: true, nickname: true, spouseName: true, spouseBirth: true, spouseDeath: true, birthYear: true, deathYear: true, parentId: true,
-          generation: true, siblingOrder: true, isCasualty: true, casualtyNote: true, notes: true,
-        },
-      },
-    },
-  });
-});
+/** Every house with its people: the wiki is the source (the Family/Person tables are no longer read). */
+export const loadFamilyRows = perOverlay(() => familiesFromWiki());
