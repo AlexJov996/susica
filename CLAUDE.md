@@ -23,7 +23,7 @@ Family trees (`wiki/families/`) reach the site through `prisma/seed.ts`, so edit
 | Styling | Tailwind CSS, Film tokens in `app/globals.css` |
 | Package manager | pnpm |
 
-Hosting: Vercel project `aleksandarjovanovic251-1338s-projects/susica`, live at https://susica.vercel.app.
+Hosting: Vercel project `aleksandarjovanovic251-1338s-projects/susica`, live at https://susica.rs (also https://susica.vercel.app); `lib/content/meta.ts` `SITE_URL` is the address shared links, the site map and robots use.
 
 ## Commands
 

@@ -26,7 +26,7 @@ test("a page naming a place that has no page is a link-check error", () => {
 });
 
 test("the home page shows eight places: those the letopis names first, then waters and hills", () => {
-  const places = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"].map((s, i) => ({ slug: s, title: s.toUpperCase(), kind: (["potez", "voda", "brdo", "objekat", "potez"] as const)[i % 5], coords: [1, 1] as [number, number], approx: true, href: `/atar/${s}` }));
+  const places = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"].map((s, i) => ({ slug: s, title: s.toUpperCase(), kind: (["potez", "voda", "brdo", "objekat", "potez"] as const)[i % 5], coords: [5 + i * 9, 10 + (i % 3) * 30] as [number, number], approx: true, href: `/atar/${s}` }));
   const chosen = homePlaces(places, [["e"], ["a", "e"]]);
   expect(chosen).toHaveLength(8);
   expect(chosen.slice(0, 2).map((p) => p.slug)).toEqual(["e", "a"]);

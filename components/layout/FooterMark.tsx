@@ -18,14 +18,16 @@ export function FooterMark({ text }: { text: string }) {
       const el = ref.current;
       if (!el) return;
       const ctx = gsap.context(() => {
-        gsap.fromTo(el.children, { yPercent: 105 }, { yPercent: 0, ease: "none", stagger: 0.06, scrollTrigger: { trigger: el.parentElement, start: "top 85%", end: "bottom bottom", scrub: 0.6 } });
+        gsap.fromTo(el.querySelectorAll('[aria-hidden="true"]'), { yPercent: 105 }, { yPercent: 0, ease: "none", stagger: 0.06, scrollTrigger: { trigger: el.parentElement, start: "top 85%", end: "bottom bottom", scrub: 0.6 } });
       });
       revert = () => ctx.revert();
     })();
     return () => revert?.();
   }, []);
   return (
-    <p ref={ref} aria-label={text} className="overflow-hidden whitespace-nowrap font-display text-[23vw] font-medium leading-[0.78] tracking-[-0.05em] text-film-gold">
+    <p ref={ref} className="overflow-hidden whitespace-nowrap font-display text-[23vw] font-medium leading-[0.78] tracking-[-0.05em] text-film-gold">
+      {/* read once as text; the letters that rise one by one are decoration */}
+      <span className="sr-only">{text}</span>
       {[...text].map((ch, i) => (
         <span key={i} aria-hidden="true" style={{ display: "inline-block" }}>{ch}</span>
       ))}

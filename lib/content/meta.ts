@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://susica.vercel.app";
+export const SITE_URL = "https://susica.rs";
 /** The picture a shared link shows when a page has none of its own: Sušica from Велетин (the cover of Јевтић 2020). */
 export const SITE_IMAGE = "/photos/jevtic/1-01.webp";
 

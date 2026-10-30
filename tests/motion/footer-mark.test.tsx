@@ -4,9 +4,10 @@ import { join } from "node:path";
 import { renderToString } from "react-dom/server";
 import { FooterMark } from "@/components/layout/FooterMark";
 
-test("the footer name is rendered as letters with one accessible label", () => {
+test("the footer name is rendered as letters, read once as text (no aria-label on a paragraph)", () => {
   const html = renderToString(<FooterMark text="Сушица" />);
-  expect(html).toContain('aria-label="Сушица"');
+  expect(html).not.toMatch(/<p[^>]*aria-label/);
+  expect(html).toContain('<span class="sr-only">Сушица</span>');
   expect((html.match(/<span aria-hidden="true"/g) ?? []).length).toBe(6);
 });
 

@@ -2,9 +2,14 @@ import Link from "next/link";
 import { AtarMap, type MapPlace } from "@/components/atar/AtarMap";
 
 /** Eight places for the home map: the ones the letopis names, in the order it names them, then waters and hills. */
+// on a phone the sketch is about 360px wide (and 0.74 of that high); two points closer than this overlap under a finger
+const MAP_PX = 360;
+const MIN_PX = 32;
+const apart = (a: MapPlace, b: MapPlace) => Math.hypot(((a.coords[0] - b.coords[0]) * MAP_PX) / 100, ((a.coords[1] - b.coords[1]) * MAP_PX * 0.74) / 100) >= MIN_PX;
+
 export function homePlaces(places: MapPlace[], named: string[][], n = 8): MapPlace[] {
   const out: MapPlace[] = [];
-  const add = (p?: MapPlace) => p && !out.includes(p) && out.length < n && out.push(p);
+  const add = (p?: MapPlace) => p && !out.includes(p) && out.length < n && out.every((o) => apart(o, p)) && out.push(p);
   for (const slugs of named) for (const s of slugs) add(places.find((p) => p.slug === s));
   for (const kind of ["voda", "brdo"] as const) for (const p of places.filter((x) => x.kind === kind)) add(p);
   for (const p of places) add(p);

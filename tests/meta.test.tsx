@@ -36,7 +36,7 @@ test("the site map lists the sections, every page with an address of its own, ho
 
 test("robots points to the site map", async () => {
   const { default: robots } = await import("@/app/robots");
-  expect(robots().sitemap).toBe("https://susica.vercel.app/sitemap.xml");
+  expect(robots().sitemap).toBe("https://susica.rs/sitemap.xml");
 });
 
 test("a page that does not exist answers in Serbian and leads back into the site", async () => {
