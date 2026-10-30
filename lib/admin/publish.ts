@@ -7,6 +7,7 @@ import { joinFile, splitFile } from "./file";
 import { ConflictError, type GitHub } from "./github";
 import type { Mail } from "./mail";
 import { can, type Action, type Actor } from "./rules";
+import { unsafeMarkup } from "./safety";
 
 type Person = Actor & { name: string; email: string };
 type DraftRow = { id: string; path: string; baseSha: string; content: string; authorId: string; status: string; author: { name: string; email: string } };
@@ -48,10 +49,10 @@ export async function publish(id: string, owner: Person, deps: PublishDeps): Pro
   if (!draft) return { ok: false, message: "Нацрт не постоји." };
   const allowed = can(owner, "approve", draft);
   if (allowed !== true) return { ok: false, message: allowed };
-  const errors = await deps.validate(draft);
+  const errors = [...unsafeMarkup(splitFile(draft.content).body), ...(await deps.validate(draft))];
   if (errors.length) return { ok: false, message: "Измена би покварила сајт, па није објављена.", errors };
   const remote = await deps.github.getFile(draft.path);
-  const stale = "Страна је у међувремену промењена. Аутор треба да отвори нацрт поново, па да пошаље измену изнова.";
+  const stale = "Страна је у међувремену промењена. Вратите измену аутору: када је поново сачува, пренеће се на нову верзију.";
   if (remote.sha !== draft.baseSha) return { ok: false, message: stale };
   const text = joinFile(draft.content, splitFile(draft.content), deps.today());
   const title = titleOf(draft);
@@ -62,8 +63,18 @@ export async function publish(id: string, owner: Person, deps: PublishDeps): Pro
     if (e instanceof ConflictError) return { ok: false, message: stale };
     throw e;
   }
-  await deps.setStatus(id, owner, "approve", { commitSha, content: text });
-  await deps.sendMail({ to: draft.author.email, subject: `Објављено: ${title}`, text: `Уредник је одобрио вашу измену стране „${title}“.\n\nНа сајту ће бити за 2–3 минута.` });
+  // the commit is made: from here on the owner hears that it is published, and what else went wrong
+  const short = commitSha.slice(0, 7);
+  try {
+    await deps.setStatus(id, owner, "approve", { commitSha, content: text });
+  } catch (e) {
+    return { ok: true, message: `Измена је објављена (commit ${short}), али захтев није обележен као објављен: ${(e as Error).message}` };
+  }
+  try {
+    await deps.sendMail({ to: draft.author.email, subject: `Објављено: ${title}`, text: `Уредник је одобрио вашу измену стране „${title}“.\n\nНа сајту ће бити за 2–3 минута.` });
+  } catch {
+    return { ok: true, message: `Одобрено и објављено (commit ${short}), али мејл аутору није послат.` };
+  }
   return { ok: true, message: "Одобрено. Сајт ће бити објављен за 2–3 минута." };
 }
 

@@ -1,5 +1,6 @@
 import type { Overlay } from "@/lib/content/wikiFs";
 import { canPreview, type Actor } from "./rules";
+import { unsafeMarkup } from "./safety";
 
 type DraftRow = { id: string; path: string; content: string; authorId: string; status: string };
 
@@ -14,5 +15,7 @@ export async function overlayFor(
   if (!req.enabled || !req.cookie || !req.actor) return new Map();
   const draft = await deps.getDraft(req.cookie);
   if (!draft || !canPreview(req.actor, draft)) return new Map();
+  // a draft that could run script is never put on a page, not even for its author or the owner
+  if (unsafeMarkup(draft.content).length) return new Map();
   return new Map([[draft.path, draft.content]]);
 }

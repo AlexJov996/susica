@@ -28,8 +28,11 @@ export async function getDraft(id: string) {
   return prisma.draft.findUnique({ where: { id }, include: { ...withAuthor, reviewer: { select: { name: true } } } });
 }
 
-/** Create the actor's draft of a page, or update the one they hold. Another author's open draft refuses it. */
-export async function saveDraft(actor: Actor, path: string, baseSha: string, content: string) {
+/**
+ * Create the actor's draft of a page, or update the one they hold (with a new base when the change was carried
+ * onto a newer version of the page). Another author's open draft refuses it.
+ */
+export async function saveDraft(actor: Actor, path: string, baseSha: string, content: string, base: string) {
   return prisma.$transaction(async (tx) => {
     const open = await tx.draft.findFirst({ where: { path, status: { in: OPEN } }, include: withAuthor });
     if (open) {
@@ -37,9 +40,9 @@ export async function saveDraft(actor: Actor, path: string, baseSha: string, con
       if (locked) throw new Refused(locked);
       const ok = can(actor, "save", open);
       if (ok !== true) throw new Refused(ok);
-      return tx.draft.update({ where: { id: open.id }, data: { content } });
+      return tx.draft.update({ where: { id: open.id }, data: { content, baseSha, base } });
     }
-    return tx.draft.create({ data: { path, baseSha, content, authorId: actor.id } });
+    return tx.draft.create({ data: { path, baseSha, base, content, authorId: actor.id } });
   }, { isolationLevel: "Serializable" });
 }
 
@@ -51,8 +54,9 @@ export async function setStatus(id: string, actor: Actor, action: Exclude<Action
   if (ok !== true) throw new Refused(ok);
   const now = new Date();
   const decided = action === "approve" || action === "return";
-  return prisma.draft.update({
-    where: { id },
+  // only from the state it was read in: two decisions at once cannot both win
+  const { count } = await prisma.draft.updateMany({
+    where: { id, status: draft.status },
     data: {
       status: next(draft.status as Status, action),
       ...(action === "submit" ? { submittedAt: now } : {}),
@@ -62,6 +66,8 @@ export async function setStatus(id: string, actor: Actor, action: Exclude<Action
       ...(extra.content !== undefined ? { content: extra.content } : {}),
     },
   });
+  if (!count) throw new Refused("Нацрт је у међувремену промењен; освежите страну.");
+  return (await prisma.draft.findUnique({ where: { id } }))!;
 }
 
 export async function listDrafts(filter: { authorId?: string; status?: Status[] } = {}) {

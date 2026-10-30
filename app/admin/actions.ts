@@ -8,6 +8,8 @@ import { currentActor } from "@/lib/admin/auth";
 import type { DocNode } from "@/lib/admin/doc";
 import { contentFor } from "@/lib/admin/edit";
 import { blobSha, EDITABLE, splitFile, type Fields } from "@/lib/admin/file";
+import { rebase } from "@/lib/admin/rebase";
+import { unsafeMarkup } from "@/lib/admin/safety";
 import { github } from "@/lib/admin/github";
 import { sendMail } from "@/lib/admin/mail";
 import { publish, returnDraft, validateDraft, type PublishDeps } from "@/lib/admin/publish";
@@ -43,11 +45,18 @@ export async function saveDraftAction(path: string, edit: { fields: Fields; doc:
     const disk = await published(path);
     const open = await openDraftFor(path);
     const own = open && open.authorId === actor.id ? open : null;
-    const content = contentFor(own?.content ?? disk, disk, edit.fields, JSON.parse(edit.doc) as DocNode);
-    if (content === null && !own) return { ok: true, message: "Нема измена у односу на објављену страну." };
-    const draft = await saveDraft(actor, path, own?.baseSha ?? blobSha(disk), content ?? disk);
+    const edited = contentFor(own?.content ?? disk, disk, edit.fields, JSON.parse(edit.doc) as DocNode) ?? disk;
+    const unsafe = unsafeMarkup(splitFile(edited).body);
+    if (unsafe.length) return { ok: false, message: unsafe.join(" ") };
+    if (edited === disk && !own) return { ok: true, message: "Нема измена у односу на објављену страну." };
+    // the page changed since the draft began: carry the author's change onto the new version
+    const stale = own && own.baseSha !== blobSha(disk);
+    const content = stale ? (own.base ? rebase(own.base, edited, disk) : null) : edited;
+    if (content === null) return { ok: false, message: "Објављена страна се у међувремену променила баш на месту које сте мењали. Одбаците нацрт и унесите измену поново на новој верзији." };
+    const draft = await saveDraft(actor, path, stale ? blobSha(disk) : (own?.baseSha ?? blobSha(disk)), content, stale ? disk : (own?.base ?? disk));
     revalidatePath("/admin", "layout");
-    return { ok: true, id: draft.id, message: content === null ? "Нацрт је сада исти као објављена страна." : "Нацрт је сачуван. Сајт још није промењен." };
+    if (stale) return { ok: true, id: draft.id, message: "Страна се у међувремену променила; ваша измена је пренета на нову верзију и сачувана. Погледајте је пре слања." };
+    return { ok: true, id: draft.id, message: content === disk ? "Нацрт је сада исти као објављена страна." : "Нацрт је сачуван. Сајт још није промењен." };
   });
 }
 

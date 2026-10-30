@@ -116,6 +116,7 @@ model Draft {
   id          String     @id @default(cuid())
   path        String     // repo-relative, e.g. wiki/zivot/skola.md
   baseSha     String     // git blob sha of the file the draft started from
+  base        String?    @db.Text // that file's text: an author's change is carried onto a newer version from it
   content     String     @db.Text
   authorId    String
   author      AdminUser  @relation("DraftAuthor", fields: [authorId], references: [id])

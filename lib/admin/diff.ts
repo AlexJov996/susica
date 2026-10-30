@@ -33,3 +33,27 @@ export function changedFields(before: Fields, after: Fields): { label: string; b
     .filter((k) => text(before[k]) !== text(after[k]))
     .map((k) => ({ label: LABEL[k], before: text(before[k]), after: text(after[k]) }));
 }
+
+/** Every link of a body as „label → target“: wikilinks and web links, so a changed address shows even when the words do not. */
+function links(md: string): string[] {
+  const out: string[] = [];
+  for (const m of md.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)) out.push(`${m[2] ?? m[1]} → ${m[1]}`);
+  for (const m of md.matchAll(/(?<!\])\[([^\]]+)\]\(([^)\s]+)\)/g)) out.push(`${m[1]} → ${m[2]}`);
+  return out;
+}
+
+/** Links an edit removed and added (a link kept as it was is in neither list). */
+export function linkChanges(before: string, after: string): { removed: string[]; added: string[] } {
+  const minus = (a: string[], b: string[]) => {
+    const left = [...b];
+    return a.filter((x) => {
+      const i = left.indexOf(x);
+      if (i < 0) return true;
+      left.splice(i, 1);
+      return false;
+    });
+  };
+  const a = links(before);
+  const b = links(after);
+  return { removed: minus(a, b), added: minus(b, a) };
+}

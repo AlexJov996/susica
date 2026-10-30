@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { DiscardButton } from "@/components/admin/DiscardButton";
 import { PageForm } from "@/components/admin/PageForm";
 import { toDoc } from "@/lib/admin/doc";
-import { EDITABLE, splitFile } from "@/lib/admin/file";
+import { blobSha, EDITABLE, splitFile } from "@/lib/admin/file";
 import { requireActor, when } from "@/lib/admin/guard";
 import { editableFiles } from "@/lib/admin/pages";
 import { canPreview, lockedFor } from "@/lib/admin/rules";
@@ -63,6 +63,9 @@ export default async function IzmenaPage({ params }: Props) {
     <main className="adm-main">
       {head}
       <p className="adm-sub">{own ? `Ваш нацрт · сачувано ${when(own.updatedAt)}` : "Објављена верзија · измене се чувају као нацрт"}</p>
+      {own && own.baseSha !== blobSha(disk) && (
+        <p className="adm-note info">Објављена страна се променила откад сте почели нацрт. Када сачувате, ваша измена ће бити пренета на нову верзију.</p>
+      )}
       {own?.status === "RETURNED" && (
         <div className="adm-note ret">
           <b>Уредник је вратио измену{own.comment ? ":" : "."}</b>

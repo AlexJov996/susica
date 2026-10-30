@@ -50,7 +50,8 @@ export const WebLink = Mark.create({
     return { href: { default: "" } };
   },
   parseHTML() {
-    return [{ tag: "a[href]:not([data-wiki])", getAttrs: (el) => ({ href: (el as HTMLElement).getAttribute("href") }) }];
+    // only web, site and mail addresses become links (a pasted javascript: link stays plain text)
+    return [{ tag: "a[href]:not([data-wiki])", getAttrs: (el) => (/^(https?:\/\/|\/(?!\/)|#|mailto:)/i.test((el as HTMLElement).getAttribute("href") ?? "") ? { href: (el as HTMLElement).getAttribute("href") } : false) }];
   },
   renderHTML({ HTMLAttributes }) {
     return ["a", mergeAttributes(HTMLAttributes, { class: "wl wl-web", rel: "noopener" }), 0];
@@ -81,7 +82,7 @@ export const Photo = Node.create<{ captions: Record<string, string> }>({
 
 export function wikiExtensions({ captions = {} }: { captions?: Record<string, string> } = {}) {
   return [
-    StarterKit.configure({ code: false, codeBlock: false, strike: false, horizontalRule: false, underline: false, link: false, trailingNode: false, heading: { levels: [1, 2, 3, 4] } }),
+    StarterKit.configure({ codeBlock: false, strike: false, horizontalRule: false, underline: false, link: false, trailingNode: false, heading: { levels: [1, 2, 3, 4] } }),
     TableKit.configure({ table: { resizable: false } }),
     WikiAttributes,
     Wikilink,

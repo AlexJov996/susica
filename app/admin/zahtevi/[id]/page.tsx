@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Review } from "@/components/admin/Review";
-import { changedFields, plainText, wordDiff, type Part } from "@/lib/admin/diff";
+import { changedFields, linkChanges, plainText, wordDiff, type Part } from "@/lib/admin/diff";
 import { blobSha, splitFile } from "@/lib/admin/file";
 import { requireActor, when } from "@/lib/admin/guard";
 import { validateDraft } from "@/lib/admin/publish";
@@ -31,7 +31,10 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
   const after = splitFile(draft.content);
   const fields = changedFields(before.fields, after.fields);
   const parts = wordDiff(plainText(before.body), plainText(after.body));
-  const bodyChanged = parts.some((p) => p.op !== "=");
+  const links = linkChanges(before.body, after.body);
+  const wordsChanged = parts.some((p) => p.op !== "=");
+  // same words, different markup: bold, headings, quotes or link addresses (listed under „Везе“)
+  const markupOnly = !wordsChanged && before.body !== after.body;
   const waiting = draft.status === "WAITING";
   const errors = waiting ? await validateDraft(draft) : [];
   const moved = blobSha(published) !== draft.baseSha;
@@ -42,7 +45,7 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
       <h1>{after.fields.title ?? draft.path}</h1>
       <p className="adm-sub">{draft.author.name} · послато {when(draft.submittedAt ?? draft.updatedAt)} · {draft.path}</p>
       {!waiting && <p className="adm-note info">Овај захтев је већ решен ({draft.status === "PUBLISHED" ? "објављен" : draft.status === "RETURNED" ? "враћен" : "одбачен"}).</p>}
-      {moved && <p className="adm-note err">Објављена страна се променила откад је аутор почео нацрт. Објава ће бити одбијена; вратите измену аутору.</p>}
+      {moved && <p className="adm-note err">Објављена страна се променила откад је аутор почео нацрт. Вратите измену аутору: када је поново сачува, пренеће се на нову верзију.</p>}
       {waiting && (errors.length ? (
         <div className="adm-note err"><b>Провера: измена би покварила сајт.</b><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></div>
       ) : (
@@ -62,15 +65,25 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
           </div>
         </section>
       ))}
+      {(links.removed.length > 0 || links.added.length > 0) && (
+        <section>
+          <h2>Везе</h2>
+          <div className="adm-diff">
+            <div><p className="label">Уклоњене</p><div className="adm-diff-text">{links.removed.length ? links.removed.map((l) => <div key={l}><del>{l}</del></div>) : "—"}</div></div>
+            <div><p className="label">Додате</p><div className="adm-diff-text">{links.added.length ? links.added.map((l) => <div key={l}><ins>{l}</ins></div>) : "—"}</div></div>
+          </div>
+        </section>
+      )}
       <section>
         <h2>Текст</h2>
-        {bodyChanged ? (
+        {markupOnly && <p className="adm-note info">Речи су исте; промењено је обликовање (подебљано, наслови, цитати) или адресе веза. Погледајте страну на сајту.</p>}
+        {wordsChanged ? (
           <div className="adm-diff">
             <div><p className="label">Пре</p><Side parts={parts} keep="-" /></div>
             <div><p className="label">После</p><Side parts={parts} keep="+" /></div>
           </div>
         ) : (
-          <p className="adm-sub">Текст није мењан.</p>
+          !markupOnly && <p className="adm-sub">Текст није мењан.</p>
         )}
       </section>
       {waiting && <Review id={draft.id} blocked={errors.length > 0 || moved} />}
