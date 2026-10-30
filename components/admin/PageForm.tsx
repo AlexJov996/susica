@@ -6,6 +6,8 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { discardDraftAction, saveDraftAction, submitDraftAction, type Result } from "@/app/admin/actions";
 import type { DocNode } from "@/lib/admin/doc";
 import type { Fields } from "@/lib/admin/file";
+import type { Spec } from "@/lib/admin/schema";
+import { DataForm } from "./DataForm";
 import { Editor } from "./Editor";
 import { insertPhoto } from "./editor/extensions";
 import { PhotoPicker } from "./PhotoPicker";
@@ -20,10 +22,15 @@ type Props = {
   srcs: Record<string, string>;
   /** Whether this page shows a main picture (letopis, atar, crkva, zivot, ljudi). */
   heroAllowed: boolean;
+  /** The page type's own data (6c): its schema and the values the form starts from. */
+  specs: Spec[];
+  values: Record<string, unknown>;
 };
 
 /** Title, short description, text and sources of one page, with the three steps of the draft flow. */
-export function PageForm({ path, fields: initial, doc: initialDoc, draftId: initialId, captions: initialCaptions, srcs: initialSrcs, heroAllowed }: Props) {
+export function PageForm({ path, fields: initial, doc: initialDoc, draftId: initialId, captions: initialCaptions, srcs: initialSrcs, heroAllowed, specs, values: initialValues }: Props) {
+  const [values, setValues] = useState(initialValues);
+  const [photoFor, setPhotoFor] = useState<((file: string) => void) | null>(null);
   const router = useRouter();
   const [fields, setFields] = useState(initial);
   const [doc, setDoc] = useState(initialDoc);
@@ -36,7 +43,7 @@ export function PageForm({ path, fields: initial, doc: initialDoc, draftId: init
   // the editor's photo nodes read these objects; an upload adds to them before the node is inserted
   const captions = useRef({ ...initialCaptions }).current;
   const srcs = useRef({ ...initialSrcs }).current;
-  const [picking, setPicking] = useState<"text" | "hero" | null>(null);
+  const [picking, setPicking] = useState<"text" | "hero" | "data" | null>(null);
   const heroSrc = (file: string) => srcs[file] ?? `/photos/${file}`;
 
   useEffect(() => {
@@ -49,7 +56,7 @@ export function PageForm({ path, fields: initial, doc: initialDoc, draftId: init
   const set = (patch: Partial<Fields>) => (setFields((f) => ({ ...f, ...patch })), setDirty(true));
 
   async function save(keep = false): Promise<Result> {
-    const r = await saveDraftAction(path, { fields, doc: JSON.stringify(doc) }, { keep });
+    const r = await saveDraftAction(path, { fields, doc: JSON.stringify(doc), ...(specs.length ? { values: JSON.stringify(values) } : {}) }, { keep });
     if (r.ok) {
       setDirty(false);
       if (r.id) (setDraftId(r.id), (draftIdRef.current = r.id));
@@ -104,6 +111,18 @@ export function PageForm({ path, fields: initial, doc: initialDoc, draftId: init
             <textarea id="summary" className="adm-field" rows={3} value={fields.summary} onChange={(e) => set({ summary: e.target.value })} />
           </>
         )}
+        {specs.length > 0 && (
+          <section className="df-section" aria-labelledby="podaci">
+            <h2 id="podaci">Подаци</h2>
+            <DataForm
+              specs={specs}
+              values={values}
+              onChange={(v) => (setValues(v), setDirty(true))}
+              photoSrc={(f) => srcs[f] ?? `/photos/${f}`}
+              onPhoto={(pick) => (setPhotoFor(() => pick), setPicking("data"))}
+            />
+          </section>
+        )}
         {heroAllowed && (
           <>
             <span className="label" id="hero">Главна слика <small>— на врху стране и када се страна дели</small></span>
@@ -122,13 +141,14 @@ export function PageForm({ path, fields: initial, doc: initialDoc, draftId: init
         {picking && (
           <PhotoPicker
             path={path}
-            title={picking === "hero" ? "Главна слика стране" : "Слика у тексту"}
+            title={picking === "hero" ? "Главна слика стране" : picking === "data" ? "Слика" : "Слика у тексту"}
             ensureDraft={ensureDraft}
             onClose={() => setPicking(null)}
             onPick={(p) => {
               captions[p.file] = p.caption;
               if (p.src.startsWith("/api/")) srcs[p.file] = p.src;
               if (picking === "hero") set({ hero: p.file });
+              else if (picking === "data") photoFor?.(p.file);
               else if (editorRef.current) insertPhoto(editorRef.current, p.file);
               setPicking(null);
             }}

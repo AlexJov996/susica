@@ -12,6 +12,8 @@ import { editableFiles } from "@/lib/admin/pages";
 import { canPreview, lockedFor } from "@/lib/admin/rules";
 import { draftImages, openDraftFor } from "@/lib/admin/store";
 import { loadPhotos } from "@/lib/content/photos";
+import { readValues, specsFor } from "@/lib/admin/schema";
+import { parse } from "yaml";
 
 type Props = { params: Promise<{ path: string[] }> };
 
@@ -62,6 +64,8 @@ export default async function IzmenaPage({ params }: Props) {
   const own_images = own ? await draftImages(own.id) : [];
   const captions = { ...Object.fromEntries([...(await loadPhotos())].map(([f, m]) => [f, m.caption])), ...Object.fromEntries(own_images.map((i) => [i.file, i.caption])) };
   const srcs = Object.fromEntries(own_images.map((i) => [i.file, `/api/admin/slika/${i.id}`]));
+  const front = (parse(/^---\n([\s\S]*?)\n---/.exec(own?.content ?? disk)?.[1] ?? "") ?? {}) as Record<string, unknown>;
+  const specs = specsFor(path, front);
   const heroAllowed = /^wiki\/(letopis|atar|crkva|zivot|ljudi)\/[^_/][^/]*\.md$/.test(path) || path === "wiki/crkva/_crkva.md";
   return (
     <main className="adm-main">
@@ -77,7 +81,7 @@ export default async function IzmenaPage({ params }: Props) {
           <p style={{ margin: "6px 0 0" }}>Поправите шта треба и пошаљите поново.</p>
         </div>
       )}
-      <PageForm path={path} fields={fields} doc={toDoc(body)} draftId={own?.id} captions={captions} srcs={srcs} heroAllowed={heroAllowed} />
+      <PageForm path={path} fields={fields} doc={toDoc(body)} draftId={own?.id} captions={captions} srcs={srcs} heroAllowed={heroAllowed} specs={specs} values={readValues(specs, front)} />
     </main>
   );
 }

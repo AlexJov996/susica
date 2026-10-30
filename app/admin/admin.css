@@ -161,3 +161,28 @@ textarea.adm-field { min-height: 7em; resize: vertical; line-height: 1.5; }
 .rev-pic span { display: block; padding: 8px 10px; font-size: 15px; }
 .rev-del { background: var(--red-soft); color: var(--red); }
 .rev-ins { background: var(--green-soft); color: var(--green); text-decoration: underline; }
+
+/* ── page data (6c) ──────────────────────────────────────────── */
+.df-section { border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px 18px; background: #fffdf9; margin-top: 22px; }
+.df-section h2 { margin: 16px 0 4px; }
+.df-row { margin-top: 6px; }
+.df-short { max-width: 220px; }
+.df-check { width: 22px; height: 22px; }
+.df-list { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.df-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 16px; }
+.df-chip > button { border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 6px; }
+.df-add { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.df-records { display: grid; gap: 10px; }
+.df-record { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.df-record-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 14px; }
+.df-field { margin: 0 !important; font-size: 15px !important; font-weight: 500 !important; }
+.df-field > span { display: block; color: var(--muted); margin-bottom: 4px; }
+.df-field .adm-field { font-size: 17px; padding: 8px 12px; }
+.df-record-tools { display: flex; flex-direction: column; gap: 6px; }
+.df-coords { display: flex; gap: 16px; flex-wrap: wrap; }
+.df-coords label { margin: 0 !important; font-weight: 500 !important; }
+.tg-chosen { display: inline-flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.tg-chosen small { color: var(--muted); margin-left: 6px; }
+.tg-pick { display: inline-block; min-width: 260px; position: relative; }
+.tg-pick .ed-hits { position: absolute; z-index: 5; left: 0; right: 0; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+@media (max-width: 860px) { .df-record { grid-template-columns: 1fr; } .df-record-tools { flex-direction: row; } .tg-pick { min-width: 0; width: 100%; } }
