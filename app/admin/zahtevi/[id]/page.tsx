@@ -6,6 +6,8 @@ import { notFound, redirect } from "next/navigation";
 import { Review } from "@/components/admin/Review";
 import { changedFields, changedValues, linkChanges, outsideTree, plainText, treeChanges, wordDiff, type Part } from "@/lib/admin/diff";
 import { readHouse } from "@/lib/admin/tree";
+import { CoordsDiff } from "@/components/admin/CoordsDiff";
+import { coordsChange } from "@/lib/admin/coords";
 import { specsFor } from "@/lib/admin/schema";
 import { parse } from "yaml";
 import { blobSha, splitFile } from "@/lib/admin/file";
@@ -37,6 +39,7 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
   const front = (t: string) => (parse(/^---\n([\s\S]*?)\n---/.exec(t)?.[1] ?? "") ?? {}) as Record<string, unknown>;
   const beforeData = front(published);
   const data = changedValues(specsFor(draft.path, beforeData), beforeData, front(draft.content));
+  const position = coordsChange(specsFor(draft.path, beforeData), beforeData, front(draft.content));
   const house = draft.path.startsWith("wiki/families/");
   const tree = house ? treeChanges(draft.path, published, draft.content) : null;
   const outside = house ? outsideTree(published, draft.content) : [];
@@ -104,6 +107,13 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
               </div>
             </div>
           ))}
+        </section>
+      )}
+      {position && (
+        <section>
+          <h2>Положај на скици</h2>
+          <p className="adm-sub">Испрекидана тачка је где је место сада, жута где ће бити.</p>
+          <CoordsDiff before={position.before} after={position.after} />
         </section>
       )}
       {data.length > 0 && (
