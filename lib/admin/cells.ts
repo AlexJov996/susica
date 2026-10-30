@@ -55,3 +55,36 @@ export function removeColumn(t: Table, key: string): Table {
   }
   return out;
 }
+
+/**
+ * The grid as a table even while some cells are wrong: a bad cell keeps the value it had, and its message is
+ * returned by position („row:column“) so the grid can mark it; every good edit still gets through.
+ */
+export function fromGridLenient(grid: string[][], t: Table): { table: Table; errors: Record<string, string> } {
+  const errors: Record<string, string> = {};
+  const rows = grid.map((cells, i) => {
+    const orig = t.rows[i] ?? {};
+    const row: Record<string, Cell> = {};
+    t.columns.forEach((c, k) => {
+      const text = cells[k] ?? "";
+      if (c.key in orig && cellText(orig[c.key]) === text) return void (row[c.key] = orig[c.key]);
+      if (!(c.key in orig) && !text) return;
+      try {
+        row[c.key] = parseCell(text, c.num);
+      } catch (e) {
+        errors[`${i}:${k}`] = (e as Error).message;
+        if (c.key in orig) row[c.key] = orig[c.key];
+      }
+    });
+    return row;
+  });
+  return { table: { ...t, rows }, errors };
+}
+
+/** A key no column has yet: kolona1, kolona2, … */
+export function nextColumnKey(columns: Column[]): string {
+  const taken = new Set(columns.map((c) => c.key));
+  let n = 1;
+  while (taken.has(`kolona${n}`)) n++;
+  return `kolona${n}`;
+}

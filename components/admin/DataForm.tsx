@@ -15,7 +15,7 @@ const str = (v: unknown) => (v === null || v === undefined ? "" : String(v));
 function Scalar({ spec, value, set, onPhoto, photoSrc, id }: { spec: ScalarSpec; value: unknown; set: (v: unknown) => void; id: string } & Pick<Props, "onPhoto" | "photoSrc">) {
   switch (spec.kind) {
     case "bool":
-      return <input id={id} type="checkbox" className="df-check" checked={value === true} onChange={(e) => set(e.target.checked)} />;
+      return <input id={id} type="checkbox" className="df-check" checked={value === true || (spec.defaultOn === true && value !== false)} onChange={(e) => set(e.target.checked)} />;
     case "longtext":
       return <textarea id={id} className="adm-field" rows={3} value={str(value)} onChange={(e) => set(e.target.value)} />;
     case "number":

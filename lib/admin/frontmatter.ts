@@ -15,7 +15,8 @@ const FRONT = /^---\n([\s\S]*?)\n---\n/;
 function flow(v: unknown): string {
   if (Array.isArray(v)) return `[${v.map(flow).join(", ")}]`;
   if (v && typeof v === "object") return `{ ${Object.entries(v).map(([k, x]) => `${k}: ${flow(x)}`).join(", ")} }`;
-  return stringify([v], { collectionStyle: "flow", lineWidth: 0 }).trim().replace(/^\[\s?/, "").replace(/\s?\]$/, "");
+  // YAML 1.1 quoting: the site reads with js-yaml, which takes 12:30, 2000-02-18, 1_000, yes as numbers, dates, booleans
+  return stringify([v], { collectionStyle: "flow", lineWidth: 0, version: "1.1" }).trim().replace(/^\[\s?/, "").replace(/\s?\]$/, "");
 }
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 const empty = (v: unknown) => v === null || v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
@@ -62,8 +63,10 @@ function recordLines(front: string[], key: string, old: unknown[], value: unknow
   return [`${key}:`, ...lines];
 }
 
-function writeKey(front: string[], spec: Pick<Spec, "key" | "label" | "required" | "kind">, key: string, old: unknown, value: unknown): string[] {
+function writeKey(front: string[], spec: Pick<Spec, "key" | "label" | "required" | "kind" | "defaultOn">, key: string, old: unknown, value: unknown): string[] {
   if (same(old, value) || (empty(old) && empty(value))) return front;
+  // a yes/no that is on by default stays absent while it is on
+  if (spec.defaultOn && old === undefined && value === true) return front;
   if (empty(value)) {
     if (spec.required) throw new Error(`„${spec.label}“ не може остати празно.`);
     return replace(front, key, null);

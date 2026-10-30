@@ -71,7 +71,8 @@ function put(front: string[], key: string, value: unknown): string[] {
     const r = range(front, key);
     return r ? [...front.slice(0, r[0]), ...front.slice(r[1])] : front;
   }
-  const lines = stringify({ [key]: value }, { lineWidth: 0 }).trimEnd().split("\n");
+  // YAML 1.1 quoting, as the site's reader (js-yaml) understands it
+  const lines = stringify({ [key]: value }, { lineWidth: 0, version: "1.1" }).trimEnd().split("\n");
   const r = range(front, key);
   if (!r) return [...front, ...lines];
   return [...front.slice(0, r[0]), ...lines, ...front.slice(r[1])];
@@ -92,7 +93,11 @@ export function joinFile(raw: string, edit: { fields: Fields; body: string; valu
     if (v === undefined || JSON.stringify(v) === JSON.stringify(before[k] ?? null)) continue;
     front = put(front, k, v);
   }
-  if (today && range(front, "updated")) front = put(front, "updated", today);
+  // a bare date, as every wiki file writes it (quoting it would turn the field into text)
+  if (today && range(front, "updated")) {
+    const r = range(front, "updated")!;
+    front = [...front.slice(0, r[0]), `updated: ${today}`, ...front.slice(r[1])];
+  }
   const head = front === p.front ? p.head : `---\n${front.join("\n")}\n---\n`;
   return head + p.lead + edit.body + p.trail;
 }

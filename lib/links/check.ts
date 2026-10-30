@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { photoEmbeds } from "@/lib/content/embeds";
 import { hrefFor } from "@/lib/content/load";
 import { resolveSpomenName } from "@/lib/content/spomen";
-import type { CrkvaIntro, Licnost, SpomenGrupa } from "@/lib/content/types";
+import type { CrkvaIntro, Licnost, SpomenGrupa, Dokument } from "@/lib/content/types";
 import type { Site } from "./site";
 
 export interface CheckResult {
@@ -21,6 +21,8 @@ export function checkSite(site: Site, { photosDir, extraPhotos = new Set() }: { 
     for (const u of page.unresolved) errors.push(`${page.file}: [[${u.text}]] does not lead anywhere`);
     if (page.links.length === 0) errors.push(`${page.file}: no outgoing links in the text`);
     if (page.hero && !exists(page.hero)) errors.push(`${page.file}: hero photo ${page.hero} not found in ${photosDir}`);
+    // a document's facsimiles must be there, or its page shows none
+    if (page.collection === "dokumenti") for (const file of [(page as unknown as Dokument).image, ...((page as unknown as Dokument).images ?? [])]) if (file && !exists(file)) errors.push(`${page.file}: facsimile ${file} not found in ${photosDir}`);
     for (const file of photoEmbeds(page.bodyMd)) if (!exists(file)) errors.push(`${page.file}: embedded photo ${file} not found in ${photosDir}`);
     // people named by hand must exist; a memorial name that leads nowhere is allowed but reported (spec §6.5)
     const refs = page.collection === "ljudi" ? [(page as unknown as Licnost).person] : page.collection === "spomen" ? (page as unknown as SpomenGrupa).names.map((n) => n.ref) : [];

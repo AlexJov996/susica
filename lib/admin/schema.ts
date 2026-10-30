@@ -3,7 +3,7 @@
  * The schema follows lib/content/types.ts; the loaders' `validate` stays the judge of what the site accepts.
  */
 
-type Base = { key: string; label: string; hint?: string; required?: boolean };
+type Base = { key: string; label: string; hint?: string; required?: boolean; /** a yes/no whose missing key means yes (autolink) */ defaultOn?: boolean };
 export type Target = "place" | "document" | "person" | "page";
 export type ScalarSpec = Base &
   (
@@ -25,7 +25,7 @@ const related = list("related", "Види и", target("", "Страна", "page"
 const aliases = list("aliases", "Друга имена", text("", "Име"), { hint: "Како се ово још зове у тексту; сајт и та имена повезује." });
 const places = list("places", "Места у атару", target("", "Место", "place"));
 const persons = list("persons", "Особе из стабала", target("", "Особа", "person"));
-const autolink = bool("autolink", "Повезуј самостално", "Искључите за наслове који су обичне речи (Кућа, Липе): тада води само веза коју неко ручно дода.");
+const autolink: Spec = { ...bool("autolink", "Повезуј самостално", "Искључите за наслове који су обичне речи (Кућа, Липе): тада води само веза коју неко ручно дода."), defaultOn: true };
 const cin = (key = "cin", label = "Чин"): ScalarSpec => ({ key, label, kind: "select", options: [1, 2, 3, 4, 5, 6].map((n) => [n, `${n}. чин`]), required: true });
 
 const BY_TYPE: Record<string, Spec[]> = {
@@ -100,7 +100,19 @@ export function readValues(specs: Spec[], data: Record<string, unknown>): Record
   for (const s of specs) {
     if (s.kind === "table") out.table = Object.fromEntries(TABLE_KEYS.filter((k) => data[k] !== undefined).map((k) => [k, data[k]]));
     else if (s.kind === "list" || s.kind === "records") out[s.key] = Array.isArray(data[s.key]) ? data[s.key] : [];
-    else out[s.key] = data[s.key] ?? null;
+    else out[s.key] = data[s.key] ?? (s.defaultOn ? true : null);
+  }
+  return out;
+}
+
+/** Every picture a file's data names (a document's facsimiles, a church token's photo): published with the page. */
+export function photoValues(specs: Spec[], data: Record<string, unknown>): string[] {
+  const out: string[] = [];
+  for (const s of specs) {
+    const v = data[s.key];
+    if (s.kind === "photo" && typeof v === "string") out.push(v);
+    if (s.kind === "list" && s.item.kind === "photo" && Array.isArray(v)) out.push(...v.filter((x): x is string => typeof x === "string"));
+    if (s.kind === "records" && Array.isArray(v)) for (const f of s.fields.filter((f) => f.kind === "photo")) for (const r of v) if (r && typeof r[f.key] === "string") out.push(r[f.key]);
   }
   return out;
 }

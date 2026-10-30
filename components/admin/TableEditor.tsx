@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cellText, fromGrid, parseCell, removeColumn, toGrid, type Cell, type Column, type Table } from "@/lib/admin/cells";
+import { cellText, fromGridLenient, nextColumnKey, parseCell, removeColumn, toGrid, type Cell, type Column, type Table } from "@/lib/admin/cells";
 import { moveItem, removeItem } from "@/lib/admin/records";
 
 type Props = { value: Record<string, unknown>; onChange: (v: Record<string, unknown>) => void };
@@ -14,25 +14,21 @@ export function TableEditor({ value, onChange }: Props) {
   const columns = t.columns ?? [];
   const emit = (next: Table) => onChange(next as unknown as Record<string, unknown>);
 
-  const setCell = (i: number, k: number, text: string) => {
-    const g = grid.map((r, ri) => (ri === i ? r.map((c, ci) => (ci === k ? text : c)) : r));
+  // every edit sends the whole grid; a wrong cell keeps its old value and is marked, the rest goes through
+  const apply = (g: string[][], base: Table) => {
+    const { table, errors } = fromGridLenient(g, base);
     setGrid(g);
-    try {
-      parseCell(text, columns[k].num);
-      const { [`${i}:${k}`]: _gone, ...rest } = bad;
-      setBad(rest);
-      emit(fromGrid(g, t));
-    } catch (e) {
-      setBad({ ...bad, [`${i}:${k}`]: (e as Error).message });
-    }
+    setBad(errors);
+    emit(table);
   };
-  const setRows = (g: string[][], rows: Table["rows"]) => (setGrid(g), emit({ ...t, rows }));
+  const setCell = (i: number, k: number, text: string) => apply(grid.map((r, ri) => (ri === i ? r.map((c, ci) => (ci === k ? text : c)) : r)), t);
+  const setRows = (g: string[][], rows: Table["rows"]) => apply(g, { ...t, rows });
   const addRow = () => setRows([...grid, columns.map(() => "")], [...t.rows, {}]);
   const moveRow = (i: number, d: -1 | 1) => setRows(moveItem(grid, i, d), moveItem(t.rows, i, d));
   const dropRow = (i: number) => setRows(removeItem(grid, i), removeItem(t.rows, i));
   const setColumn = (k: number, patch: Partial<Column>) => emit({ ...t, columns: columns.map((c, ci) => (ci === k ? { ...c, ...patch } : c)) });
   const addColumn = () => {
-    const key = `kolona${columns.length + 1}`;
+    const key = nextColumnKey(columns);
     setGrid(grid.map((r) => [...r, ""]));
     emit({ ...t, columns: [...columns, { key, label: "Нова колона" }] });
   };
@@ -51,6 +47,8 @@ export function TableEditor({ value, onChange }: Props) {
     }
   };
   const numeric = columns.filter((c) => c.num);
+  // notes are typed as free text; the list is cut from it only when sent (spaces and new lines stay while typing)
+  const [notes, setNotes] = useState(() => (t.notes ?? []).join("\n"));
 
   return (
     <div className="te">
@@ -108,7 +106,7 @@ export function TableEditor({ value, onChange }: Props) {
       </div>
 
       <label className="label">Белешке испод табеле</label>
-      <textarea className="adm-field" rows={3} value={(t.notes ?? []).join("\n")} onChange={(e) => emit({ ...t, notes: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean) })} />
+      <textarea className="adm-field" rows={3} value={notes} onChange={(e) => (setNotes(e.target.value), emit({ ...t, notes: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean) }))} />
 
       <label className="label">График</label>
       <div className="te-chart">
