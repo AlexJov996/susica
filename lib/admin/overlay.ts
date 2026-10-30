@@ -3,7 +3,9 @@ import { cache } from "react";
 import { setOverlayProvider } from "@/lib/content/wikiFs";
 import { currentActor } from "./auth";
 import { overlayFor } from "./overlay-core";
-import { getDraft } from "./store";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { draftImages, getDraft } from "./store";
 
 export const DRAFT_COOKIE = "susica-nacrt";
 
@@ -19,7 +21,7 @@ const currentOverlay = cache(async () => {
     return new Map(); // outside a request (build, scripts)
   }
   if (!enabled) return new Map();
-  return overlayFor({ enabled, cookie: (await cookies()).get(DRAFT_COOKIE)?.value, actor: await currentActor() }, { getDraft });
+  return overlayFor({ enabled, cookie: (await cookies()).get(DRAFT_COOKIE)?.value, actor: await currentActor() }, { getDraft, draftImages, register: () => readFile(join(process.cwd(), "wiki/photos.md"), "utf-8") });
 });
 
 setOverlayProvider(currentOverlay);

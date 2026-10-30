@@ -12,6 +12,8 @@ export function Figure({ photo, alt, priority = false, className = "" }: { photo
         height={photo.height}
         alt={alt ?? photo.caption}
         priority={priority}
+        // a draft's picture is served privately to the signed-in admin; the optimizer cannot send their cookie
+        unoptimized={photo.src.startsWith("/api/")}
         sizes="(min-width: 1024px) 64rem, 100vw"
         className="h-auto max-h-[80vh] w-auto max-w-full bg-film-surface"
         style={{ filter: "sepia(.25) saturate(.85) contrast(1.04)" }}

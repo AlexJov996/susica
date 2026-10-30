@@ -43,7 +43,7 @@ test("raw HTML other than <cite> and links that are not web or site links are un
 
 test("an unsafe draft is not shown in a preview", async () => {
   const draft = { id: "1", path: "wiki/zivot/skola.md", content: "---\ntitle: x\n---\n<script>alert(1)</script>", authorId: "d", status: "WAITING" };
-  expect(await overlayFor({ enabled: true, cookie: "1", actor: { id: "o", role: "OWNER" } }, { getDraft: async () => draft })).toEqual(new Map());
+  expect((await overlayFor({ enabled: true, cookie: "1", actor: { id: "o", role: "OWNER" } }, { getDraft: async () => draft })).files).toEqual(new Map());
 });
 
 // ── I-2: the owner sees changed links ──────────────────────────────────────
@@ -144,7 +144,7 @@ test("a preview looks the draft up once per request, however many files the site
   });
   vi.doMock("next/headers", () => ({ draftMode: async () => ({ isEnabled: true }), cookies: async () => ({ get: () => ({ value: "1" }) }) }));
   vi.doMock("@/lib/admin/auth", () => ({ currentActor: async () => ({ id: "d", role: "EDITOR" }) }));
-  vi.doMock("@/lib/admin/store", () => ({ getDraft: async () => (calls.draft++, { id: "1", path: "wiki/zivot/skola.md", content: "x", authorId: "d", status: "DRAFT" }) }));
+  vi.doMock("@/lib/admin/store", () => ({ getDraft: async () => (calls.draft++, { id: "1", path: "wiki/zivot/skola.md", content: "x", authorId: "d", status: "DRAFT" }), draftImages: async () => [] }));
   await import("@/lib/admin/overlay");
   const { readWikiFile } = await import("@/lib/content/wikiFs");
   await Promise.all(Array.from({ length: 40 }, () => readWikiFile(`${process.cwd()}/wiki/zivot/skola.md`)));

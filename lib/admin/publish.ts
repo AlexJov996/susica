@@ -17,7 +17,7 @@ export interface PublishDeps {
   setStatus(id: string, actor: Actor, action: Exclude<Action, "save">, extra?: { comment?: string; commitSha?: string; content?: string }): Promise<unknown>;
   github: GitHub;
   sendMail(m: Mail): Promise<void>;
-  validate(draft: { path: string; content: string }): Promise<string[]>;
+  validate(draft: { path: string; content: string; images?: string[] }): Promise<string[]>;
   today(): string;
   origin: string;
 }
@@ -30,12 +30,13 @@ const titleOf = (d: { path: string; content: string }) => splitFile(d.content).f
  * Everything the build would refuse, with the draft in place of its file: frontmatter rules, dead wikilinks,
  * missing photos, the intros' references. An empty list means the site builds with this draft.
  */
-export async function validateDraft(draft: { path: string; content: string }): Promise<string[]> {
+export async function validateDraft(draft: { path: string; content: string; images?: string[] }): Promise<string[]> {
+  const extraPhotos = new Set(draft.images ?? []);
   return withOverlay(new Map([[draft.path, draft.content]]), async () => {
     try {
       const site = await buildSite();
       await loadAtarIntro();
-      const { errors } = await checkAll(site, join(process.cwd(), "wiki"), { sources: false });
+      const { errors } = await checkAll(site, join(process.cwd(), "wiki"), { sources: false, extraPhotos });
       return errors;
     } catch (e) {
       return [(e as Error).message];
