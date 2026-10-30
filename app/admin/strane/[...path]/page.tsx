@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { DiscardButton } from "@/components/admin/DiscardButton";
 import { PageForm } from "@/components/admin/PageForm";
 import { toDoc } from "@/lib/admin/doc";
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function IzmenaPage({ params }: Props) {
   const actor = await requireActor();
   const path = await pathOf(params);
+  if (path === "wiki/photos.md") redirect("/admin/slike");
   if (!EDITABLE(path)) notFound();
   const file = (await editableFiles()).find((f) => f.path === path);
   if (!file) notFound();

@@ -142,3 +142,22 @@ textarea.adm-field { min-height: 7em; resize: vertical; line-height: 1.5; }
 .hero-pick { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .hero-pick img { width: 180px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #e9e1d4; }
 @media (max-width: 860px) { .pp { padding: 18px 16px; } .pp-grid { grid-template-columns: repeat(2, 1fr); } .hero-pick img { width: 140px; } }
+
+/* ── photo register ──────────────────────────────────────────── */
+.reg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.reg-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.reg-row.changed { border-color: var(--gold); box-shadow: 0 0 0 2px var(--amber-soft); }
+.reg-row img { width: 200px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #e9e1d4; }
+.reg-fields label { margin: 6px 0 0 !important; font-size: 15px !important; }
+.reg-fields .adm-field { font-size: 17px; padding: 8px 12px; margin-top: 4px; }
+.reg-file { margin: 0; color: var(--muted); font-size: 14px; }
+.reg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.reg-skip { display: flex !important; align-items: center; gap: 8px; font-weight: 500 !important; }
+.reg-skip input { width: 20px; height: 20px; }
+.reg-bar { position: sticky; bottom: 0; background: var(--paper); padding-bottom: 14px; }
+@media (max-width: 860px) { .reg-row { grid-template-columns: 1fr; } .reg-row img { width: 100%; } .reg-two { grid-template-columns: 1fr; } }
+.rev-pic { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none; }
+.rev-pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.rev-pic span { display: block; padding: 8px 10px; font-size: 15px; }
+.rev-del { background: var(--red-soft); color: var(--red); }
+.rev-ins { background: var(--green-soft); color: var(--green); text-decoration: underline; }

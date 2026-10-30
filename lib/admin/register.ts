@@ -36,3 +36,26 @@ export function searchRows(rows: Row[], q: string, limit = 30): Row[] {
   const needle = q.trim().toLocaleLowerCase("sr");
   return rows.filter((r) => !r.skip && (!needle || `${r.file} ${r.caption} ${r.source} ${r.author}`.toLocaleLowerCase("sr").includes(needle))).slice(0, limit);
 }
+
+/** The register with some rows edited: only those rows' lines are rewritten, and only when a value changed. */
+export function setRows(raw: string, edits: Map<string, Partial<Omit<Row, "file">>>): string {
+  return raw
+    .split("\n")
+    .map((l) => {
+      if (!isRow(l)) return l;
+      const [row] = readRows(l);
+      const edit = edits.get(row.file);
+      if (!edit) return l;
+      const next = { ...row, ...edit };
+      return JSON.stringify(next) === JSON.stringify(row) ? l : rowLine(next);
+    })
+    .join("\n");
+}
+
+/** Rows that differ between two registers (an edited row, or one added), for the owner's review. */
+export function changedRows(before: string, after: string): { file: string; before: Row | null; after: Row }[] {
+  const old = new Map(readRows(before).map((r) => [r.file, r]));
+  return readRows(after)
+    .filter((r) => JSON.stringify(old.get(r.file)) !== JSON.stringify(r))
+    .map((r) => ({ file: r.file, before: old.get(r.file) ?? null, after: r }));
+}

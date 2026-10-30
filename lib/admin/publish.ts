@@ -4,7 +4,10 @@ import { withOverlay } from "@/lib/content/wikiFs";
 import { checkAll } from "@/lib/links/checkAll";
 import { buildSite } from "@/lib/links/site";
 import { joinFile, splitFile } from "./file";
-import { ConflictError, type GitHub } from "./github";
+import { appendRows } from "./register";
+import { ConflictError, type CommitFile, type GitHub } from "./github";
+
+const REGISTER = "wiki/photos.md";
 import type { Mail } from "./mail";
 import { can, type Action, type Actor } from "./rules";
 import { unsafeMarkup } from "./safety";
@@ -20,6 +23,9 @@ export interface PublishDeps {
   validate(draft: { path: string; content: string; images?: string[] }): Promise<string[]>;
   today(): string;
   origin: string;
+  /** The draft's uploaded pictures with their bytes, and dropping them once committed (phase 6b). */
+  images?(draftId: string): Promise<{ file: string; data: Buffer | Uint8Array; caption: string; source: string; author: string }[]>;
+  dropImages?(draftId: string): Promise<void>;
 }
 
 export type PublishResult = { ok: boolean; message: string; errors?: string[] };
@@ -50,7 +56,8 @@ export async function publish(id: string, owner: Person, deps: PublishDeps): Pro
   if (!draft) return { ok: false, message: "Нацрт не постоји." };
   const allowed = can(owner, "approve", draft);
   if (allowed !== true) return { ok: false, message: allowed };
-  const errors = [...unsafeMarkup(splitFile(draft.content).body), ...(await deps.validate(draft))];
+  const pictures = (await deps.images?.(id)) ?? [];
+  const errors = [...unsafeMarkup(splitFile(draft.content).body), ...(await deps.validate({ ...draft, images: pictures.map((p) => p.file) }))];
   if (errors.length) return { ok: false, message: "Измена би покварила сајт, па није објављена.", errors };
   const remote = await deps.github.getFile(draft.path);
   const stale = "Страна је у међувремену промењена. Вратите измену аутору: када је поново сачува, пренеће се на нову верзију.";
@@ -59,13 +66,23 @@ export async function publish(id: string, owner: Person, deps: PublishDeps): Pro
   const title = titleOf(draft);
   let commitSha: string;
   try {
-    ({ commitSha } = await deps.github.commit([{ path: draft.path, content: text, baseSha: draft.baseSha }], { message: `Садржај: ${title} — ${draft.author.name}, одобрио ${owner.name}`, author: { name: draft.author.name, email: draft.author.email } }));
+    const files: CommitFile[] = [{ path: draft.path, content: text, baseSha: draft.baseSha }];
+    if (pictures.length) {
+      // new pictures go in as new files, and their rows join the register as main has it now (guarded, so a
+      // register changed in between stops the commit instead of being overwritten)
+      const reg = await deps.github.getFile(REGISTER);
+      for (const p of pictures) files.push({ path: `public/photos/${p.file}`, content: Buffer.from(p.data), baseSha: null });
+      files.push({ path: REGISTER, content: appendRows(reg.text, pictures.map((p) => ({ file: p.file, caption: p.caption, source: p.source, author: p.author, skip: false }))), baseSha: reg.sha });
+    }
+    ({ commitSha } = await deps.github.commit(files, { message: `Садржај: ${title} — ${draft.author.name}, одобрио ${owner.name}`, author: { name: draft.author.name, email: draft.author.email } }));
   } catch (e) {
     if (e instanceof ConflictError) return { ok: false, message: stale };
     throw e;
   }
   // the commit is made: from here on the owner hears that it is published, and what else went wrong
   const short = commitSha.slice(0, 7);
+  // the pictures now live in git; their bytes leave the database
+  if (pictures.length) await deps.dropImages?.(id).catch(() => undefined);
   try {
     await deps.setStatus(id, owner, "approve", { commitSha, content: text });
   } catch (e) {

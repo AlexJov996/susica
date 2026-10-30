@@ -10,11 +10,12 @@ import { contentFor } from "@/lib/admin/edit";
 import { blobSha, EDITABLE, splitFile, type Fields } from "@/lib/admin/file";
 import { processUpload } from "@/lib/admin/images";
 import { rebase } from "@/lib/admin/rebase";
+import { setRows } from "@/lib/admin/register";
 import { unsafeMarkup } from "@/lib/admin/safety";
 import { github } from "@/lib/admin/github";
 import { sendMail } from "@/lib/admin/mail";
 import { publish, returnDraft, validateDraft, type PublishDeps } from "@/lib/admin/publish";
-import { addDraftImage, addUser, deactivateUser, getDraft, openDraftFor, Refused, saveDraft, setStatus, users } from "@/lib/admin/store";
+import { addDraftImage, addUser, deactivateUser, deleteDraftImages, draftImageBytes, getDraft, openDraftFor, Refused, saveDraft, setStatus, users } from "@/lib/admin/store";
 
 export type Result = { ok: boolean; message: string; id?: string };
 
@@ -100,6 +101,8 @@ function publishDeps(origin: string): PublishDeps {
     validate: validateDraft,
     today: () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Belgrade" }),
     origin,
+    images: (draftId) => draftImageBytes(draftId),
+    dropImages: (draftId) => deleteDraftImages(draftId),
   };
 }
 
@@ -177,5 +180,31 @@ export async function uploadImageAction(path: string, form: FormData): Promise<R
     const img = await addDraftImage(open.id, { ...r, caption, source, author });
     revalidatePath("/admin", "layout");
     return { ok: true, id: img.id, file: img.file, caption, message: "Слика је додата у нацрт." };
+  });
+}
+
+/**
+ * Save corrections of the photo register (caption, source, author, hidden) as the actor's draft of wiki/photos.md.
+ * Only the edited rows' lines change; a draft based on an older register is carried onto the new one.
+ */
+export async function saveRegisterAction(edits: [string, { caption?: string; source?: string; author?: string; skip?: boolean }][]): Promise<Result> {
+  return guarded(async () => {
+    const actor = await currentActor();
+    if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
+    const path = "wiki/photos.md";
+    const disk = await published(path);
+    const open = await openDraftFor(path);
+    const own = open && open.authorId === actor.id ? open : null;
+    const clean = new Map(edits.map(([file, e]) => [file, { ...e, ...(e.caption !== undefined ? { caption: e.caption.trim() } : {}) }]));
+    const edited = setRows(own?.content ?? disk, clean);
+    const unsafe = unsafeMarkup(edited);
+    if (unsafe.length) return { ok: false, message: unsafe.join(" ") };
+    if (edited === disk && !own) return { ok: true, message: "Нема измена у односу на објављени регистар." };
+    const stale = own && own.baseSha !== blobSha(disk);
+    const content = stale ? (own.base ? rebase(own.base, edited, disk) : null) : edited;
+    if (content === null) return { ok: false, message: "Регистар се у међувремену променио баш у редовима које сте мењали. Одбаците нацрт и унесите измене поново." };
+    const draft = await saveDraft(actor, path, stale ? blobSha(disk) : (own?.baseSha ?? blobSha(disk)), content, stale ? disk : (own?.base ?? disk));
+    revalidatePath("/admin", "layout");
+    return { ok: true, id: draft.id, message: "Измене регистра су сачуване као нацрт. Сајт још није промењен." };
   });
 }

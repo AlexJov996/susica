@@ -53,6 +53,7 @@ export function listRows(files: EditableFile[], open: Map<string, OpenDraft>, pu
 /** Where a wiki file shows on the site: its page, or the section an intro opens. */
 export function hrefForPath(path: string, text: string): string {
   if (path === "wiki/o-knjigama.md") return "/o-knjigama";
+  if (path === "wiki/photos.md") return "/galerija";
   const m = /^wiki\/([a-z]+)\/(_?)/.exec(path);
   if (!m) return "/";
   if (m[2]) return `/${m[1]}`;

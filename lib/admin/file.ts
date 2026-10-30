@@ -17,7 +17,7 @@ const KEYS = ["title", "summary", "sources", "hero"] as const;
 export function EDITABLE(path: string): boolean {
   const p = posix.normalize(path);
   if (p !== path) return false;
-  if (["wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md"].includes(p)) return true;
+  if (["wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/photos.md"].includes(p)) return true;
   return /^wiki\/(letopis|atar|crkva|zivot|ljudi|dokumenti)\/[^/_][^/]*\.md$/.test(p);
 }
 

@@ -92,3 +92,55 @@ test("a return without a comment is refused; with one it reaches the author", as
   expect(mails[0]).toMatchObject({ to: "djordje@primer.rs", subject: "Враћено: Дом културе" });
   expect(mails[0].text).toContain("Провери годину.");
 });
+
+// ── pictures (phase 6b) ─────────────────────────────────────────────────────
+
+const REG = "wiki/photos.md";
+const register = readFileSync(REG, "utf-8");
+
+function picturesDeps(state: { register: string; dropped: string[] }, draftId = "1", file = "admin/kamenolom-abc123.webp") {
+  const base = deps();
+  return {
+    ...base,
+    github: {
+      getFile: async (path: string) => (path === REG ? { sha: blobSha(state.register), text: state.register } : { sha: blobSha(disk), text: disk }),
+      commit: async (files: { path: string; content: string | Buffer; baseSha?: string | null }[], o: { message: string; author: { name: string; email: string } }) => {
+        for (const f of files) commits.push({ path: f.path, text: String(f.content), baseSha: f.baseSha as string, ...o });
+        const reg = files.find((f) => f.path === REG);
+        if (reg) state.register = String(reg.content);
+        return { commitSha: "c0ffee" };
+      },
+    },
+    images: async () => [{ file, data: Buffer.from([7, 7, 7]), caption: `Слика ${draftId}`, source: "Јевтић 2020", author: "" }],
+    dropImages: async (id: string) => void state.dropped.push(id),
+  } satisfies PublishDeps;
+}
+
+test("approving a page with a new picture commits page, picture and register together and frees the bytes", async () => {
+  const state = { register, dropped: [] as string[] };
+  const r = await publish("1", owner, picturesDeps(state));
+  expect(r.ok).toBe(true);
+  expect(commits.map((c) => c.path)).toEqual([PATH, "public/photos/admin/kamenolom-abc123.webp", REG]);
+  expect(commits[1].baseSha).toBeNull();
+  expect(commits[2].baseSha).toBe(blobSha(register));
+  expect(commits[2].text).toContain("| admin/kamenolom-abc123.webp | Слика 1 | Јевтић 2020 |  |  |");
+  expect(state.dropped).toEqual(["1"]);
+});
+
+test("a second draft's rows land after the first draft's rows", async () => {
+  const state = { register, dropped: [] as string[] };
+  await publish("1", owner, picturesDeps(state, "1", "admin/prva-aaaaaa.webp"));
+  await publish("1", owner, picturesDeps(state, "2", "admin/druga-bbbbbb.webp"));
+  const rows = state.register.split("\n").filter((l) => l.startsWith("| admin/"));
+  expect(rows).toEqual(["| admin/prva-aaaaaa.webp | Слика 1 | Јевтић 2020 |  |  |", "| admin/druga-bbbbbb.webp | Слика 2 | Јевтић 2020 |  |  |"]);
+});
+
+test("a register draft whose rows changed on main is refused like a page", async () => {
+  const base = deps();
+  const r = await publish("1", owner, {
+    ...base,
+    getDraft: async () => ({ id: "1", path: REG, baseSha: blobSha(register), content: register.replace("| jevtic/1-02.webp |  |", "| jevtic/1-02.webp | Снег |"), authorId: "d", status: "WAITING", author: { name: "Ђорђе", email: "d@primer.rs" } }),
+    github: { getFile: async () => ({ sha: "moved", text: register + "\n" }), commit: async () => ({ commitSha: "x" }) },
+  });
+  expect(r).toMatchObject({ ok: false, message: expect.stringContaining("Страна је у међувремену промењена") });
+});
