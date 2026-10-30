@@ -199,3 +199,24 @@ textarea.adm-field { min-height: 7em; resize: vertical; line-height: 1.5; }
 .te-col-tools button, .te-row-tools button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; }
 .te-row-tools { white-space: nowrap; }
 .te-chart { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+/* 6d: the house description and the tree editor */
+.de-block { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; }
+.de-block .adm-field { flex: 1; }
+.de-h .adm-field { font-weight: 600; font-family: var(--font-display, inherit); }
+.de-tools, .tr-tools { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.de-tools > button, .tr-tools > button:not(.adm-btn) { border: 1px solid var(--line); background: #fff; border-radius: 8px; min-width: 36px; height: 36px; font-size: 18px; cursor: pointer; color: var(--ink); }
+.de-tools > button:disabled, .tr-tools > button:disabled { opacity: .35; cursor: default; }
+.tr-list { list-style: none; padding: 0; margin: 12px 0; }
+.tr-row { margin-left: calc(var(--d, 0) * 22px); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px; background: #fff; padding: 8px 12px; margin-bottom: 6px; }
+.tr-row.tr-hit { background: #fff6dc; }
+.tr-row.tr-open { box-shadow: 0 0 0 2px var(--gold); }
+.tr-line { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.tr-name { border: 0; background: none; font: 600 19px var(--font-text), sans-serif; color: var(--ink); cursor: pointer; padding: 4px 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.tr-sum { color: var(--muted); font-size: 16px; flex: 1 1 200px; }
+.tr-note { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.tr-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); align-items: end; }
+.tr-f { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--muted); }
+.tr-f.wide { grid-column: 1 / -1; }
+.tr-check { flex-direction: row; align-items: center; gap: 10px; color: var(--ink); font-size: 17px; }
+@media (max-width: 640px) { .tr-row { margin-left: calc(var(--d, 0) * 8px); } }

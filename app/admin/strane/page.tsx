@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function StranePage() {
   const actor = await requireActor();
   const [files, open, published] = await Promise.all([editableFiles(), openDrafts(), lastPublished()]);
-  const rows = listRows(files, open, published, actor, (p) => readFileSync(join(process.cwd(), p), "utf-8")).map((r) => ({
+  const rows = listRows(files.filter((f) => f.section !== "Стабла"), open, published, actor, (p) => readFileSync(join(process.cwd(), p), "utf-8")).map((r) => ({
     path: r.path, section: r.section, title: r.title, state: r.state, label: r.label, locked: r.locked,
     who: r.draft ? `${r.draft.authorId === actor.id ? "ваш нацрт" : r.draft.author.name} · ${when(r.draft.updatedAt)}` : undefined,
   }));
