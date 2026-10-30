@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Draft previews and approval checks read the wiki and photo sizes at request time, so every server function
   // carries them (the admin, spec 2026-10-30-admin-panel-design.md §5.2).
+  // a picture upload is at most 4 MB after the browser shrinks it (lib/admin/images.ts); Vercel's own limit is 4.5 MB
+  experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
   outputFileTracingIncludes: { "/**": ["./wiki/**/*.md", "./public/photos/**/*"] },
   images: {
     formats: ["image/avif", "image/webp"],

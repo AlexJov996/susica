@@ -8,12 +8,13 @@ import { currentActor } from "@/lib/admin/auth";
 import type { DocNode } from "@/lib/admin/doc";
 import { contentFor } from "@/lib/admin/edit";
 import { blobSha, EDITABLE, splitFile, type Fields } from "@/lib/admin/file";
+import { processUpload } from "@/lib/admin/images";
 import { rebase } from "@/lib/admin/rebase";
 import { unsafeMarkup } from "@/lib/admin/safety";
 import { github } from "@/lib/admin/github";
 import { sendMail } from "@/lib/admin/mail";
 import { publish, returnDraft, validateDraft, type PublishDeps } from "@/lib/admin/publish";
-import { addUser, deactivateUser, getDraft, openDraftFor, Refused, saveDraft, setStatus, users } from "@/lib/admin/store";
+import { addDraftImage, addUser, deactivateUser, getDraft, openDraftFor, Refused, saveDraft, setStatus, users } from "@/lib/admin/store";
 
 export type Result = { ok: boolean; message: string; id?: string };
 
@@ -151,5 +152,29 @@ export async function deactivateAdminAction(id: string): Promise<Result> {
     const user = await deactivateUser(actor, id);
     revalidatePath("/admin/admini");
     return { ok: true, message: `${user.name} више није админ.` };
+  });
+}
+
+/**
+ * A picture uploaded into the actor's draft of a page. The page must have a saved draft of theirs first (the
+ * form saves one before uploading). The picture stays private to the author and the owner until approval.
+ */
+export async function uploadImageAction(path: string, form: FormData): Promise<Result & { file?: string; caption?: string }> {
+  return guarded(async () => {
+    const actor = await currentActor();
+    if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
+    const open = await openDraftFor(path);
+    if (!open || open.authorId !== actor.id || !["DRAFT", "RETURNED"].includes(open.status)) return { ok: false, message: "Прво сачувајте нацрт ове стране, па додајте слику." };
+    const upload = form.get("slika");
+    const caption = String(form.get("caption") ?? "").trim();
+    const source = String(form.get("source") ?? "").trim();
+    const author = String(form.get("author") ?? "").trim();
+    if (!(upload instanceof File) || !upload.size) return { ok: false, message: "Изаберите слику." };
+    if (!caption || !source) return { ok: false, message: "Упишите натпис и извор слике." };
+    const r = await processUpload(Buffer.from(await upload.arrayBuffer()), upload.name, { caption });
+    if ("error" in r) return { ok: false, message: r.error };
+    const img = await addDraftImage(open.id, { ...r, caption, source, author });
+    revalidatePath("/admin", "layout");
+    return { ok: true, id: img.id, file: img.file, caption, message: "Слика је додата у нацрт." };
   });
 }
