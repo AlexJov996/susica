@@ -4,7 +4,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Review } from "@/components/admin/Review";
-import { changedFields, linkChanges, plainText, wordDiff, type Part } from "@/lib/admin/diff";
+import { changedFields, changedValues, linkChanges, plainText, wordDiff, type Part } from "@/lib/admin/diff";
+import { specsFor } from "@/lib/admin/schema";
+import { parse } from "yaml";
 import { blobSha, splitFile } from "@/lib/admin/file";
 import { requireActor, when } from "@/lib/admin/guard";
 import { validateDraft } from "@/lib/admin/publish";
@@ -31,6 +33,9 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
   const before = splitFile(published);
   const after = splitFile(draft.content);
   const fields = changedFields(before.fields, after.fields);
+  const front = (t: string) => (parse(/^---\n([\s\S]*?)\n---/.exec(t)?.[1] ?? "") ?? {}) as Record<string, unknown>;
+  const beforeData = front(published);
+  const data = changedValues(specsFor(draft.path, beforeData), beforeData, front(draft.content));
   const parts = wordDiff(plainText(before.body), plainText(after.body));
   const links = linkChanges(before.body, after.body);
   const wordsChanged = parts.some((p) => p.op !== "=");
@@ -91,6 +96,17 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
                   </p>
                 ))}
               </div>
+            </div>
+          ))}
+        </section>
+      )}
+      {data.length > 0 && (
+        <section>
+          <h2>Подаци</h2>
+          {data.map((d) => (
+            <div key={d.label} className="adm-diff" style={{ marginBottom: 12 }}>
+              <div><p className="label">{d.label} — пре</p><div className="adm-diff-text"><del>{d.before}</del></div></div>
+              <div><p className="label">{d.label} — после</p><div className="adm-diff-text"><ins>{d.after}</ins></div></div>
             </div>
           ))}
         </section>

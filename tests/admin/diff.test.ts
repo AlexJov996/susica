@@ -30,3 +30,26 @@ test("paragraph breaks stay where they were on each side", () => {
   expect(d.filter((p) => p.op !== "+").map((p) => p.text).join("")).toBe(before);
   expect(d.filter((p) => p.op !== "-").map((p) => p.text).join("")).toBe(after);
 });
+
+test("a changed place and a removed alias are listed with their labels", async () => {
+  const { changedValues } = await import("@/lib/admin/diff");
+  const { specsFor } = await import("@/lib/admin/schema");
+  const specs = specsFor("wiki/letopis/x.md", { type: "tacka" });
+  const rows = changedValues(specs, { places: ["crkviste"], aliases: ["Дефтер"], year: 1455 }, { places: ["crkviste", "livade"], year: 1455 });
+  expect(rows).toEqual([
+    { label: "Места у атару", before: "crkviste", after: "crkviste, livade" },
+    { label: "Друга имена", before: "Дефтер", after: "—" },
+  ]);
+});
+
+test("a table edit lists only the changed rows", async () => {
+  const { changedValues } = await import("@/lib/admin/diff");
+  const { specsFor } = await import("@/lib/admin/schema");
+  const specs = specsFor("wiki/brojevi/x.md", { type: "tabela" });
+  const columns = [{ key: "mesto", label: "Место" }, { key: "n", label: "Породице", num: true }];
+  const before = { columns, rows: [{ mesto: "Ниш", n: 3 }, { mesto: "Ковин", n: 95 }] };
+  const after = { columns, rows: [{ mesto: "Ниш", n: 3 }, { mesto: "Ковин", n: 96 }, { mesto: "Проба", n: 1 }] };
+  expect(changedValues(specs, before, after)).toEqual([
+    { label: "Редови табеле", before: "Ковин · 95", after: "Ковин · 96\nПроба · 1" },
+  ]);
+});
