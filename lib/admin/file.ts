@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { posix } from "node:path";
 import { parse, stringify } from "yaml";
+import { writeValues } from "./frontmatter";
+import type { Spec } from "./schema";
 
 /** The fields an admin edits in 6a; every other frontmatter key is kept byte for byte. */
 export interface Fields {
@@ -79,7 +81,9 @@ function put(front: string[], key: string, value: unknown): string[] {
  * The file with the admin's edit: changed fields replace their own lines only, the body sits between the
  * file's original blank lines, and `updated` takes `today` when the file has that key (on publish).
  */
-export function joinFile(raw: string, edit: { fields: Fields; body: string }, today?: string): string {
+export function joinFile(raw: string, edit: { fields: Fields; body: string; values?: Record<string, unknown>; specs?: Spec[] }, today?: string): string {
+  // the type's own data first (phase 6c), then title, summary, sources and hero on top of it
+  if (edit.values && edit.specs) raw = writeValues(raw, edit.specs, edit.values);
   const p = parts(raw);
   const before = splitFile(raw).fields;
   let front = p.front;
