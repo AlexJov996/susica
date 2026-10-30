@@ -11,6 +11,9 @@ import { contentFor } from "@/lib/admin/edit";
 import { blobSha, EDITABLE, splitFile, type Fields } from "@/lib/admin/file";
 import { processUpload } from "@/lib/admin/images";
 import { rebase } from "@/lib/admin/rebase";
+import { specsFor, type Spec } from "@/lib/admin/schema";
+import { valuesFromClient } from "@/lib/admin/values";
+import { parse } from "yaml";
 import { setRows } from "@/lib/admin/register";
 import { unsafeMarkup } from "@/lib/admin/safety";
 import { github } from "@/lib/admin/github";
@@ -40,7 +43,7 @@ async function guarded(fn: () => Promise<Result>): Promise<Result> {
 
 /** Save the form as the actor's draft of a page. Nothing on the site changes. */
 // the editor's document arrives as JSON text: Tiptap's objects are not plain enough for a server action argument
-export async function saveDraftAction(path: string, edit: { fields: Fields; doc: string }, { keep = false }: { keep?: boolean } = {}): Promise<Result> {
+export async function saveDraftAction(path: string, edit: { fields: Fields; doc: string; values?: string }, { keep = false }: { keep?: boolean } = {}): Promise<Result> {
   return guarded(async () => {
     const actor = await currentActor();
     if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
@@ -48,7 +51,20 @@ export async function saveDraftAction(path: string, edit: { fields: Fields; doc:
     const disk = await published(path);
     const open = await openDraftFor(path);
     const own = open && open.authorId === actor.id ? open : null;
-    const edited = contentFor(own?.content ?? disk, disk, edit.fields, JSON.parse(edit.doc) as DocNode) ?? disk;
+    const base = own?.content ?? disk;
+    // the type's data (6c): only keys this file's schema allows, coerced on the server
+    let data: { values: Record<string, unknown>; specs: Spec[] } | undefined;
+    if (edit.values) {
+      const front = (parse(/^---\n([\s\S]*?)\n---/.exec(base)?.[1] ?? "") ?? {}) as Record<string, unknown>;
+      data = { values: valuesFromClient(path, front, edit.values), specs: specsFor(path, front) };
+    }
+    let edited: string;
+    try {
+      edited = contentFor(base, disk, edit.fields, JSON.parse(edit.doc) as DocNode, data) ?? disk;
+    } catch (e) {
+      // a required list emptied (e.g. every name of a memorial group removed)
+      return { ok: false, message: (e as Error).message };
+    }
     const unsafe = unsafeMarkup(splitFile(edited).body);
     if (unsafe.length) return { ok: false, message: unsafe.join(" ") };
     // `keep`: a picture is about to be uploaded into this draft, so it must exist even with the text unchanged

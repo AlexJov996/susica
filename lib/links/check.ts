@@ -84,10 +84,10 @@ export function checkHrefs(hrefs: { file: string; href: string }[], site: Site, 
 }
 
 /** The church intro links people by hand (`ref`) and shows photos: each must exist, or the page loses them silently. */
-export function checkCrkvaIntro(intro: CrkvaIntro, site: Site, { photosDir }: { photosDir: string }): string[] {
+export function checkCrkvaIntro(intro: CrkvaIntro, site: Site, { photosDir, extraPhotos = new Set() }: { photosDir: string; extraPhotos?: Set<string> }): string[] {
   const errors: string[] = [];
   for (const p of intro.people) if (p.ref && !site.registry.byKey(`person:${p.ref}`)) errors.push(`wiki/crkva/_crkva.md: ${p.name} links to ${p.ref}, which is not a person in the trees`);
-  for (const file of [intro.hero, ...intro.tokens.map((t) => t.photo)]) if (file && !existsSync(join(photosDir, file))) errors.push(`wiki/crkva/_crkva.md: photo ${file} not found in ${photosDir}`);
+  for (const file of [intro.hero, ...intro.tokens.map((t) => t.photo)]) if (file && !extraPhotos.has(file) && !existsSync(join(photosDir, file))) errors.push(`wiki/crkva/_crkva.md: photo ${file} not found in ${photosDir}`);
   return errors;
 }
 

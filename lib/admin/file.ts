@@ -19,8 +19,8 @@ const KEYS = ["title", "summary", "sources", "hero"] as const;
 export function EDITABLE(path: string): boolean {
   const p = posix.normalize(path);
   if (p !== path) return false;
-  if (["wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/photos.md"].includes(p)) return true;
-  return /^wiki\/(letopis|atar|crkva|zivot|ljudi|dokumenti)\/[^/_][^/]*\.md$/.test(p);
+  if (["wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/photos.md", "wiki/recnik.md"].includes(p)) return true;
+  return /^wiki\/(letopis|atar|crkva|zivot|ljudi|dokumenti|spomen|brojevi)\/[^/_][^/]*\.md$/.test(p);
 }
 
 /** Git's blob id of a text (what `git hash-object` prints): the sha GitHub reports for a file. */

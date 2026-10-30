@@ -60,8 +60,8 @@ test("a changed body keeps the file's blank lines around it", () => {
 });
 
 test("the narrative files, the two intros and the books page are editable; families, tables and the rest are not", () => {
-  for (const p of ["wiki/zivot/skola.md", "wiki/letopis/1455-defter.md", "wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/dokumenti/nusic.md", "wiki/photos.md"]) expect(EDITABLE(p)).toBe(true);
-  for (const p of ["wiki/families/x.md", "wiki/brojevi/popisi.md", "wiki/spomen/a.md", "wiki/recnik.md", "wiki/zivot/../families/x.md", "wiki/zivot/_x.md"]) expect(EDITABLE(p)).toBe(false);
+  for (const p of ["wiki/zivot/skola.md", "wiki/letopis/1455-defter.md", "wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/dokumenti/nusic.md", "wiki/photos.md", "wiki/brojevi/popisi.md", "wiki/spomen/a.md", "wiki/recnik.md"]) expect(EDITABLE(p)).toBe(true);
+  for (const p of ["wiki/families/x.md", "wiki/zivot/../families/x.md", "wiki/zivot/_x.md"]) expect(EDITABLE(p)).toBe(false);
 });
 
 test("blobSha matches git hash-object", () => {
