@@ -186,3 +186,16 @@ textarea.adm-field { min-height: 7em; resize: vertical; line-height: 1.5; }
 .tg-pick { display: inline-block; min-width: 260px; position: relative; }
 .tg-pick .ed-hits { position: absolute; z-index: 5; left: 0; right: 0; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
 @media (max-width: 860px) { .df-record { grid-template-columns: 1fr; } .df-record-tools { flex-direction: row; } .tg-pick { min-width: 0; width: 100%; } }
+
+/* ── number tables (6c) ──────────────────────────────────────── */
+.te-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.te-grid { border-collapse: collapse; min-width: 100%; }
+.te-grid th, .te-grid td { border-bottom: 1px solid var(--line); padding: 4px; vertical-align: top; }
+.te-grid th { background: #faf7f1; min-width: 150px; }
+.te-grid .adm-field { font-size: 16px; padding: 6px 8px; min-width: 110px; }
+.te-grid tfoot td { background: #faf7f1; }
+.te-bad { border-color: var(--red) !important; background: var(--red-soft) !important; }
+.te-col-tools { display: flex; gap: 6px; align-items: center; margin-top: 4px; font-size: 14px; font-weight: 500; }
+.te-col-tools button, .te-row-tools button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+.te-row-tools { white-space: nowrap; }
+.te-chart { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
