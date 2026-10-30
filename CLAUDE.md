@@ -96,6 +96,7 @@ app/(novi)/                    — the site, Film theme, Nav/Footer/Grain/QuietL
   recnik/page.tsx, o-knjigama/page.tsx — read wiki/recnik.md and wiki/o-knjigama.md through renderInSite (checked by check-links)
   spomen/page.tsx              — memorial lists; a group has no page, its href is `/spomen#<slug>`; names in frontmatter (`ref` to a tree person, else the house when the surname names exactly one)
 app/(pristup)/pristup/         — the password page, no navigation
+app/admin/                     — the admin (own layout, light theme): prijava, strane, strane/[...path], moje, zahtevi, zahtevi/[id], admini
 ```
 
 Old routes (`/porodice`, `/istorija`, `/o-selu` → `/atar`, `/monografija` → `/o-knjigama`, `/stara`) redirect permanently (`next.config.ts`). `wiki/atar/_atar.md` and `wiki/crkva/_crkva.md` hold each collection's intro (route of the processions, other names; people, tokens, floor-plan parts); places whose name is an ordinary word carry `autolink: false`.
@@ -108,6 +109,18 @@ Old routes (`/porodice`, `/istorija`, `/o-selu` → `/atar`, `/monografija` → 
 - `lib/links/site.ts` `getSite()` builds the registry, renders pages (wikilinks `[[letopis:slug|label]]`, `[[kuca/slug|Име]]`, `[[!plain]]`, photo embeds `![[jevtic/1-08.webp]]`), auto-links full names, years and places, and computes backlinks.
 - `pnpm check:links` (also part of `build` and `vercel-build`) fails on dead wikilinks, pages without outgoing links, missing photos and hand-written hrefs in components that lead nowhere.
 - Photos: `pnpm extract:books` pulls them from `knjige/*.docx` into `public/photos/jevtic/`; captions live in `wiki/photos.md` and survive re-runs.
+
+### Admin (drafts of wiki files, approved by the owner)
+
+Spec: `docs/superpowers/specs/2026-10-30-admin-panel-design.md` (phase 6a: text pages; 6b pictures, 6c structured fields, 6d trees are still to come).
+
+- **Who:** `AdminUser` rows, role OWNER (approves) or EDITOR. Sign-in is a one-time link by mail (`lib/admin/auth.ts`); the session is an HMAC cookie `susica-admin` (`lib/admin/session.ts`, edge-safe). `middleware.ts` keeps `/admin` and `/api/admin` for signed-in admins and lets them past the site password.
+- **Drafts:** a `Draft` is the whole new text of one wiki file plus the git blob sha it started from. One open draft (DRAFT, WAITING, RETURNED) per file; the rules are pure in `lib/admin/rules.ts`. Editable files and fields: `lib/admin/file.ts` `EDITABLE` (title, summary, sources and the body; other frontmatter is kept byte for byte).
+- **Editor:** Tiptap (`components/admin/Editor.tsx`, schema in `components/admin/editor/extensions.ts`). `lib/admin/doc.ts` turns a wiki body into the editor document and back; every editable file must round-trip exactly (`tests/admin/roundtrip.test.ts`, `tests/admin/editor.test.tsx`). Change the wiki dialect there first.
+- **One seam for wiki reads:** every loader reads through `lib/content/wikiFs.ts`. In draft mode `lib/admin/overlay.ts` (imported by `app/(novi)/layout.tsx`) serves the previewed draft for its author or the owner; an approval check uses `withOverlay()`. Never read `wiki/` with `fs` directly in a loader.
+- **Publishing:** approval (`lib/admin/publish.ts`) checks the draft (loaders + `checkAll`), refuses when `main` moved past the draft's base sha, commits the file to `main` through the GitHub Contents API (`lib/admin/github.ts`, author = the admin) and mails the author; the push deploys it. **Pull before editing the wiki locally:** admins commit to `main` too.
+- **Env:** `ADMIN_SESSION_SECRET`, `ADMIN_OWNER_EMAIL`, `ADMIN_MAIL_FROM`, `RESEND_API_KEY`, `GITHUB_REPO`, `GITHUB_TOKEN` (see `.env.example`). Locally `MAIL_OUTBOX` and `GITHUB_STUB_DIR` replace Resend and GitHub.
+- **Database:** the admin tables reach production through `vercel-build`'s `prisma db push`. Never run admin flows locally against the shared database: point `DATABASE_URL` and `POSTGRES_URL_NON_POOLING` at a local Postgres or a Neon dev branch and set `SITE_DATA=wiki`.
 
 ### Vercel deploy
 

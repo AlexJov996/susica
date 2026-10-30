@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Draft previews and approval checks read the wiki and photo sizes at request time, so every server function
+  // carries them (the admin, spec 2026-10-30-admin-panel-design.md §5.2).
+  outputFileTracingIncludes: { "/**": ["./wiki/**/*.md", "./public/photos/**/*"] },
   images: {
     formats: ["image/avif", "image/webp"],
   },
