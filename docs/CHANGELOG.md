@@ -15,6 +15,11 @@
 
 ---
 
+## 2026-10-30 — Lighthouse на десет страна, иконица сајта
+**Шта:** Lighthouse (телефон, локални production build, други пролаз) на почетној, тачки летописа, `/loze`, `/loze/krstic`, `/atar`, `/crkva`, `/galerija`, `/brojevi`, `/spomen` и документу: Accessibility 100 и SEO 100 свуда, Best practices 96 због иконице која је недостајала (сад `app/favicon.ico`), Performance 82–90 локално (LCP ~4 s без Vercel CDN-а; живи сајт на почетној 100, LCP 1,0 s). Слике које локално враћају 400 су само локална појава (оптимизатор тражи фотографију без колачића шифре).
+**Фајлови:** scripts/favicon.ts, app/favicon.ico, tests/favicon.test.ts
+**Open:** CLS 0,126 на страни документа (повеља) у локалном мерењу: блок текста се помера док се учитава факсимил; поновити на живом сајту.
+
 ## 2026-10-30 — Lighthouse и домен susica.rs
 **Шта:** Lighthouse на телефону (susica.rs): Performance 100, Accessibility 93 → три поправке (видети BUGS), Best practices 100, SEO 100. Адреса сајта за картице, sitemap и robots је сад `https://susica.rs`.
 **Зашто:** Мерење које спец тражи (≥ 80 на телефону) и домен на ком сајт живи.
