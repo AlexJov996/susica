@@ -1,0 +1,97 @@
+import { prisma } from "@/lib/db";
+import { can, lockedFor, next, OPEN, type Action, type Actor, type Role, type Status } from "./rules";
+
+export class Refused extends Error {}
+
+const withAuthor = { author: { select: { id: true, name: true, email: true } } } as const;
+
+/** The draft that holds a page now (at most one by the rules), with its author's name. */
+export async function openDraftFor(path: string) {
+  return prisma.draft.findFirst({ where: { path, status: { in: OPEN } }, include: withAuthor, orderBy: { createdAt: "desc" } });
+}
+
+/** Every open draft, by path: one query for the list of pages. */
+export async function openDrafts() {
+  const rows = await prisma.draft.findMany({ where: { status: { in: OPEN } }, include: withAuthor });
+  return new Map(rows.map((d) => [d.path, d]));
+}
+
+/** The latest published draft of each path, for „Објављује се“ until the deploy carries it. */
+export async function lastPublished() {
+  const rows = await prisma.draft.findMany({ where: { status: "PUBLISHED" }, orderBy: { decidedAt: "desc" }, select: { path: true, content: true } });
+  const out = new Map<string, string>();
+  for (const r of rows) if (!out.has(r.path)) out.set(r.path, r.content);
+  return out;
+}
+
+export async function getDraft(id: string) {
+  return prisma.draft.findUnique({ where: { id }, include: { ...withAuthor, reviewer: { select: { name: true } } } });
+}
+
+/** Create the actor's draft of a page, or update the one they hold. Another author's open draft refuses it. */
+export async function saveDraft(actor: Actor, path: string, baseSha: string, content: string) {
+  return prisma.$transaction(async (tx) => {
+    const open = await tx.draft.findFirst({ where: { path, status: { in: OPEN } }, include: withAuthor });
+    if (open) {
+      const locked = lockedFor(actor, { authorId: open.authorId, authorName: open.author.name, status: open.status });
+      if (locked) throw new Refused(locked);
+      const ok = can(actor, "save", open);
+      if (ok !== true) throw new Refused(ok);
+      return tx.draft.update({ where: { id: open.id }, data: { content } });
+    }
+    return tx.draft.create({ data: { path, baseSha, content, authorId: actor.id } });
+  }, { isolationLevel: "Serializable" });
+}
+
+/** Move a draft by an action the rules allow; approval's commit sha and a return's comment ride along. */
+export async function setStatus(id: string, actor: Actor, action: Exclude<Action, "save">, extra: { comment?: string; commitSha?: string } = {}) {
+  const draft = await prisma.draft.findUnique({ where: { id } });
+  if (!draft) throw new Refused("Нацрт не постоји.");
+  const ok = can(actor, action, draft);
+  if (ok !== true) throw new Refused(ok);
+  const now = new Date();
+  const decided = action === "approve" || action === "return";
+  return prisma.draft.update({
+    where: { id },
+    data: {
+      status: next(draft.status as Status, action),
+      ...(action === "submit" ? { submittedAt: now } : {}),
+      ...(decided ? { decidedAt: now, reviewerId: actor.id } : {}),
+      ...(extra.comment !== undefined ? { comment: extra.comment } : {}),
+      ...(extra.commitSha ? { commitSha: extra.commitSha } : {}),
+    },
+  });
+}
+
+export async function listDrafts(filter: { authorId?: string; status?: Status[] } = {}) {
+  return prisma.draft.findMany({
+    where: { ...(filter.authorId ? { authorId: filter.authorId } : {}), ...(filter.status ? { status: { in: filter.status } } : {}) },
+    include: withAuthor,
+    orderBy: { updatedAt: "desc" },
+  });
+}
+
+export async function users() {
+  return prisma.adminUser.findMany({ orderBy: [{ role: "asc" }, { name: "asc" }] });
+}
+
+export async function userByEmail(email: string) {
+  return prisma.adminUser.findUnique({ where: { email: email.trim().toLowerCase() } });
+}
+
+export async function userById(id: string) {
+  return prisma.adminUser.findUnique({ where: { id } });
+}
+
+export async function addUser(actor: Actor, name: string, email: string, role: Role = "EDITOR") {
+  if (actor.role !== "OWNER") throw new Refused("Само уредник додаје админе.");
+  return prisma.adminUser.upsert({ where: { email: email.trim().toLowerCase() }, update: { name, active: true }, create: { name, email: email.trim().toLowerCase(), role } });
+}
+
+export async function deactivateUser(actor: Actor, id: string) {
+  if (actor.role !== "OWNER") throw new Refused("Само уредник уклања админе.");
+  const user = await prisma.adminUser.findUnique({ where: { id } });
+  if (!user) throw new Refused("Тај админ не постоји.");
+  if (user.role === "OWNER") throw new Refused("Уредник се не може уклонити.");
+  return prisma.adminUser.update({ where: { id }, data: { active: false } });
+}
