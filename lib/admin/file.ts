@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { posix } from "node:path";
 import { parse, stringify } from "yaml";
+import { writeValues } from "./frontmatter";
+import type { Spec } from "./schema";
 
 /** The fields an admin edits in 6a; every other frontmatter key is kept byte for byte. */
 export interface Fields {
@@ -17,8 +19,8 @@ const KEYS = ["title", "summary", "sources", "hero"] as const;
 export function EDITABLE(path: string): boolean {
   const p = posix.normalize(path);
   if (p !== path) return false;
-  if (["wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/photos.md"].includes(p)) return true;
-  return /^wiki\/(letopis|atar|crkva|zivot|ljudi|dokumenti)\/[^/_][^/]*\.md$/.test(p);
+  if (["wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/photos.md", "wiki/recnik.md"].includes(p)) return true;
+  return /^wiki\/(letopis|atar|crkva|zivot|ljudi|dokumenti|spomen|brojevi)\/[^/_][^/]*\.md$/.test(p);
 }
 
 /** Git's blob id of a text (what `git hash-object` prints): the sha GitHub reports for a file. */
@@ -69,7 +71,8 @@ function put(front: string[], key: string, value: unknown): string[] {
     const r = range(front, key);
     return r ? [...front.slice(0, r[0]), ...front.slice(r[1])] : front;
   }
-  const lines = stringify({ [key]: value }, { lineWidth: 0 }).trimEnd().split("\n");
+  // YAML 1.1 quoting, as the site's reader (js-yaml) understands it
+  const lines = stringify({ [key]: value }, { lineWidth: 0, version: "1.1" }).trimEnd().split("\n");
   const r = range(front, key);
   if (!r) return [...front, ...lines];
   return [...front.slice(0, r[0]), ...lines, ...front.slice(r[1])];
@@ -79,7 +82,9 @@ function put(front: string[], key: string, value: unknown): string[] {
  * The file with the admin's edit: changed fields replace their own lines only, the body sits between the
  * file's original blank lines, and `updated` takes `today` when the file has that key (on publish).
  */
-export function joinFile(raw: string, edit: { fields: Fields; body: string }, today?: string): string {
+export function joinFile(raw: string, edit: { fields: Fields; body: string; values?: Record<string, unknown>; specs?: Spec[] }, today?: string): string {
+  // the type's own data first (phase 6c), then title, summary, sources and hero on top of it
+  if (edit.values && edit.specs) raw = writeValues(raw, edit.specs, edit.values);
   const p = parts(raw);
   const before = splitFile(raw).fields;
   let front = p.front;
@@ -88,7 +93,11 @@ export function joinFile(raw: string, edit: { fields: Fields; body: string }, to
     if (v === undefined || JSON.stringify(v) === JSON.stringify(before[k] ?? null)) continue;
     front = put(front, k, v);
   }
-  if (today && range(front, "updated")) front = put(front, "updated", today);
+  // a bare date, as every wiki file writes it (quoting it would turn the field into text)
+  if (today && range(front, "updated")) {
+    const r = range(front, "updated")!;
+    front = [...front.slice(0, r[0]), `updated: ${today}`, ...front.slice(r[1])];
+  }
   const head = front === p.front ? p.head : `---\n${front.join("\n")}\n---\n`;
   return head + p.lead + edit.body + p.trail;
 }

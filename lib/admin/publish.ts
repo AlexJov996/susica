@@ -6,6 +6,8 @@ import { buildSite } from "@/lib/links/site";
 import { photoEmbeds } from "@/lib/content/embeds";
 import { joinFile, splitFile } from "./file";
 import { appendRows } from "./register";
+import { photoValues, specsFor } from "./schema";
+import { parse } from "yaml";
 import { ConflictError, type CommitFile, type GitHub } from "./github";
 
 const REGISTER = "wiki/photos.md";
@@ -58,7 +60,8 @@ export async function publish(id: string, owner: Person, deps: PublishDeps): Pro
   const allowed = can(owner, "approve", draft);
   if (allowed !== true) return { ok: false, message: allowed };
   // only pictures the page still shows (main picture or in the text): one uploaded and then removed is not published
-  const used = new Set([splitFile(draft.content).fields.hero, ...photoEmbeds(splitFile(draft.content).body)].filter(Boolean));
+  const front = (parse(/^---\n([\s\S]*?)\n---/.exec(draft.content)?.[1] ?? "") ?? {}) as Record<string, unknown>;
+  const used = new Set([splitFile(draft.content).fields.hero, ...photoEmbeds(splitFile(draft.content).body), ...photoValues(specsFor(draft.path, front), front)].filter(Boolean));
   const pictures = ((await deps.images?.(id)) ?? []).filter((p) => used.has(p.file) || draft.path === REGISTER);
   const errors = [...unsafeMarkup(splitFile(draft.content).body), ...(await deps.validate({ ...draft, images: pictures.map((p) => p.file) }))];
   if (errors.length) return { ok: false, message: "Измена би покварила сајт, па није објављена.", errors };

@@ -28,7 +28,7 @@ export async function checkAll(site: Site, wikiRoot: string = join(process.cwd()
   // nav and footer list every planned route but render only enabled ones
   const planned = hrefs.filter((h) => !/components\/layout\/(Nav|Footer)\.tsx$/.test(h.file));
   errors.push(...checkHrefs(planned, site, ENABLED_ROUTES));
-  if (isEnabled("/crkva") && existsSync(join(wikiRoot, "crkva/_crkva.md"))) errors.push(...checkCrkvaIntro(await loadCrkvaIntro(wikiRoot), site, { photosDir }));
+  if (isEnabled("/crkva") && existsSync(join(wikiRoot, "crkva/_crkva.md"))) errors.push(...checkCrkvaIntro(await loadCrkvaIntro(wikiRoot), site, { photosDir, extraPhotos }));
   // the glossary and the books page live outside the collections; their wikilinks are checked the same way
   if (existsSync(join(wikiRoot, "recnik.md"))) {
     const recnik = await loadRecnik(wikiRoot);

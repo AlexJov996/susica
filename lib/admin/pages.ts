@@ -6,7 +6,7 @@ import { lockedFor, type Actor } from "./rules";
 
 export type EditableFile = { path: string; section: string; title: string };
 
-const SECTIONS: [string, string][] = [["letopis", "Летопис"], ["atar", "Атар"], ["crkva", "Црква"], ["zivot", "Живот"], ["ljudi", "Људи"], ["dokumenti", "Документи"]];
+const SECTIONS: [string, string][] = [["letopis", "Летопис"], ["atar", "Атар"], ["crkva", "Црква"], ["zivot", "Живот"], ["ljudi", "Људи"], ["spomen", "Спомен"], ["brojevi", "Бројеви"], ["dokumenti", "Документи"]];
 const INTRO: Record<string, string> = { "wiki/atar/_atar.md": "Атар — увод", "wiki/crkva/_crkva.md": "Црква — увод" };
 // how long an approved change may wait for its deploy before the list stops saying „Објављује се“
 const PUBLISHING_MS = 30 * 60_000;
@@ -24,6 +24,7 @@ export async function editableFiles(root = process.cwd()): Promise<EditableFile[
       out.push({ path, section, title: INTRO[path] ?? fields.title ?? n });
     }
   }
+  out.push({ path: "wiki/recnik.md", section: "Речник", title: "Речник" });
   const books = "wiki/o-knjigama.md";
   out.push({ path: books, section: "О књигама", title: splitFile(await readFile(join(root, books), "utf-8")).fields.title ?? "О књигама" });
   return out;
@@ -54,10 +55,13 @@ export function listRows(files: EditableFile[], open: Map<string, OpenDraft>, pu
 export function hrefForPath(path: string, text: string): string {
   if (path === "wiki/o-knjigama.md") return "/o-knjigama";
   if (path === "wiki/photos.md") return "/galerija";
+  if (path === "wiki/recnik.md") return "/recnik";
   const m = /^wiki\/([a-z]+)\/(_?)/.exec(path);
   if (!m) return "/";
   if (m[2]) return `/${m[1]}`;
   const front = /^---\n([\s\S]*?)\n---/.exec(text)?.[1] ?? "";
   const slug = (parse(front) as { slug?: string } | null)?.slug;
-  return slug ? `/${m[1]}/${slug}` : `/${m[1]}`;
+  if (!slug) return `/${m[1]}`;
+  // a memorial group or a table is a section of its page, not a page of its own
+  return m[1] === "spomen" || m[1] === "brojevi" ? `/${m[1]}#${slug}` : `/${m[1]}/${slug}`;
 }
