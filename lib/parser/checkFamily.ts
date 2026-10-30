@@ -11,9 +11,10 @@ export interface CheckResult {
   errors: string[];
 }
 
-const CAPITAL_WORD = /^[\p{Lu}][\p{Ll}]+$/u;
-const YEAR_MIN = 1800;
-const YEAR_MAX = 2005;
+export const CAPITAL_WORD = /^[\p{Lu}][\p{Ll}]+$/u;
+export const YEAR_MIN = 1800;
+// the book's people end around 2005; the authors add the ones born since
+const YEAR_MAX = new Date().getFullYear();
 
 const noteLines = (content: string) =>
   content.match(/##\s*Напомене о читању[^\n]*\n([\s\S]*?)(?=\n##\s|(?![\s\S]))/)?.[1].split("\n") ?? [];
@@ -48,7 +49,8 @@ export function checkFamily(filename: string, raw: string, row: TreeRow): CheckR
   if (typeof data.peopleInText !== "number") errors.push("peopleInText missing in frontmatter");
 
   if (typeof data.peopleInDrawing === "number") {
-    const expected = data.peopleInDrawing + declaredDifference(content);
+    // peopleByAdmins: people the admins added (or removed) after the re-read, counted by the tree editor
+    const expected = data.peopleInDrawing + declaredDifference(content) + (typeof data.peopleByAdmins === "number" ? data.peopleByAdmins : 0);
     if (count !== expected) errors.push(`${count} people in the tree, ${expected} expected (peopleInDrawing ${data.peopleInDrawing} ± declared differences)`);
   }
 

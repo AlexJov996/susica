@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import { readdir, readFile } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join } from "node:path";
+import { cache } from "react";
 
 /**
  * Draft texts that stand in for wiki files: path → new text, or null for a file the draft deletes.
@@ -67,4 +68,20 @@ export async function listWikiDir(abs: string): Promise<string[]> {
     names = [];
   }
   return [...new Set([...names, ...added])].filter((n) => o.get(join(abs, n)) !== null);
+}
+
+/**
+ * A loader built from wiki files, computed once per request for the published files and once per overlay for a
+ * draft: a preview or an approval check sees the draft, and nobody else gets it from a cache.
+ */
+export function perOverlay<T>(load: () => Promise<T>): () => Promise<T> {
+  const disk = cache(load);
+  const drafts = new WeakMap<Overlay, Promise<T>>();
+  return async () => {
+    const files = (await current()).files;
+    if (!files.size) return disk();
+    let p = drafts.get(files);
+    if (!p) drafts.set(files, (p = load()));
+    return p;
+  };
 }

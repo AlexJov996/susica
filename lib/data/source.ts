@@ -1,7 +1,5 @@
-import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { cache } from "react";
-import { prisma } from "@/lib/db";
+import { listWikiDir, perOverlay, readWikiFile } from "@/lib/content/wikiFs";
 import { parseClanIndex, resolveClan } from "@/lib/parser/parseClanIndex";
 import { parseFamilyMarkdown } from "@/lib/parser/parseFamily";
 
@@ -26,47 +24,36 @@ export interface FamilyRow {
 const byTree = (a: FamilyRow["people"][number], b: FamilyRow["people"][number]) =>
   a.generation - b.generation || a.siblingOrder - b.siblingOrder || a.name.localeCompare(b.name, "sr");
 
-/**
- * The houses as `prisma/seed.ts` would write them, read straight from wiki/families (same files, same order, same
- * parser). Used when SITE_DATA=wiki: local checks while the shared database is unavailable.
- */
-export function familiesFromWiki(root = join(process.cwd(), "wiki")): FamilyRow[] {
+/** The houses read from wiki/families (sorted by file name, one parser), through the draft overlay when there is one. */
+export async function familiesFromWiki(root = join(process.cwd(), "wiki")): Promise<FamilyRow[]> {
   const dir = join(root, "families");
-  const clanIndex = parseClanIndex(readFileSync(join(dir, "_index.md"), "utf-8"));
-  const files = readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "_index.md").sort();
-  return files.flatMap((file) => {
-    const p = parseFamilyMarkdown(file, readFileSync(join(dir, file), "utf-8"));
-    if (!p.people.length) return [];
-    const id = (t: number) => `${p.slug}#${t}`;
-    return [{
-      id: p.slug, slug: p.slug, surname: p.surname, branch: p.branch ?? null, clan: p.clan ?? resolveClan(file, clanIndex),
-      founderName: p.founderName ?? null, description: p.description ?? null, treeNumber: p.treeNumber ?? null, pdfPages: p.pdfPages ?? null,
-      people: p.people
-        .map((x) => ({
-          id: id(x.tempId), name: x.name, nickname: x.nickname ?? null, spouseName: x.spouseName ?? null, spouseBirth: x.spouseBirth ?? null,
-          spouseDeath: x.spouseDeath ?? null, birthYear: x.birthYear ?? null, deathYear: x.deathYear ?? null,
-          parentId: x.parentTempId !== null ? id(x.parentTempId) : null, generation: x.generation, siblingOrder: x.siblingOrder,
-          isCasualty: x.isCasualty, casualtyNote: x.casualtyNote ?? null, notes: x.notes ?? null,
-        }))
-        .sort(byTree),
-    }];
+  const clanIndex = parseClanIndex(await readWikiFile(join(dir, "_index.md")));
+  const files = (await listWikiDir(dir)).filter((f) => f.endsWith(".md") && f !== "_index.md").sort();
+  const texts = await Promise.all(files.map((f) => readWikiFile(join(dir, f))));
+  return files.flatMap((file, i) => {
+    const row = familyRow(file, texts[i], (clan) => clan ?? resolveClan(file, clanIndex));
+    return row ? [row] : [];
   });
 }
 
-/** Every house with its people: from the database, or from the wiki when SITE_DATA=wiki. */
-export const loadFamilyRows = cache(async (): Promise<FamilyRow[]> => {
-  if (process.env.SITE_DATA === "wiki") return familiesFromWiki();
-  return prisma.family.findMany({
-    orderBy: { orderIndex: "asc" },
-    select: {
-      id: true, slug: true, surname: true, branch: true, clan: true, founderName: true, description: true, treeNumber: true, pdfPages: true,
-      people: {
-        orderBy: [{ generation: "asc" }, { siblingOrder: "asc" }, { name: "asc" }],
-        select: {
-          id: true, name: true, nickname: true, spouseName: true, spouseBirth: true, spouseDeath: true, birthYear: true, deathYear: true, parentId: true,
-          generation: true, siblingOrder: true, isCasualty: true, casualtyNote: true, notes: true,
-        },
-      },
-    },
-  });
-});
+/** One family file as a house row (null when its tree is empty); ids are `<house slug>#<bullet index>`. */
+export function familyRow(file: string, text: string, clanOf: (clan: string | null) => string = (c) => c ?? ""): FamilyRow | null {
+  const p = parseFamilyMarkdown(file, text);
+  if (!p.people.length) return null;
+  const id = (t: number) => `${p.slug}#${t}`;
+  return {
+    id: p.slug, slug: p.slug, surname: p.surname, branch: p.branch ?? null, clan: clanOf(p.clan),
+    founderName: p.founderName ?? null, description: p.description ?? null, treeNumber: p.treeNumber ?? null, pdfPages: p.pdfPages ?? null,
+    people: p.people
+      .map((x) => ({
+        id: id(x.tempId), name: x.name, nickname: x.nickname ?? null, spouseName: x.spouseName ?? null, spouseBirth: x.spouseBirth ?? null,
+        spouseDeath: x.spouseDeath ?? null, birthYear: x.birthYear ?? null, deathYear: x.deathYear ?? null,
+        parentId: x.parentTempId !== null ? id(x.parentTempId) : null, generation: x.generation, siblingOrder: x.siblingOrder,
+        isCasualty: x.isCasualty, casualtyNote: x.casualtyNote ?? null, notes: x.notes ?? null,
+      }))
+      .sort(byTree),
+  };
+}
+
+/** Every house with its people: the wiki is the source (the Family/Person tables are no longer read). */
+export const loadFamilyRows = perOverlay(() => familiesFromWiki());

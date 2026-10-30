@@ -1,9 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import type { Editor as TiptapEditor } from "@tiptap/react";
-import { useEffect, useRef, useState, useTransition } from "react";
-import { discardDraftAction, saveDraftAction, submitDraftAction, type Result } from "@/app/admin/actions";
+import { useRef, useState } from "react";
+import { saveDraftAction } from "@/app/admin/actions";
 import type { DocNode } from "@/lib/admin/doc";
 import type { Fields } from "@/lib/admin/file";
 import type { Spec } from "@/lib/admin/schema";
@@ -11,6 +10,7 @@ import { DataForm } from "./DataForm";
 import { Editor } from "./Editor";
 import { insertPhoto } from "./editor/extensions";
 import { PhotoPicker } from "./PhotoPicker";
+import { useDraftFlow } from "./useDraftFlow";
 
 type Props = {
   path: string;
@@ -31,14 +31,18 @@ type Props = {
 export function PageForm({ path, fields: initial, doc: initialDoc, draftId: initialId, captions: initialCaptions, srcs: initialSrcs, heroAllowed, specs, values: initialValues }: Props) {
   const [values, setValues] = useState(initialValues);
   const [photoFor, setPhotoFor] = useState<((file: string) => void) | null>(null);
-  const router = useRouter();
   const [fields, setFields] = useState(initial);
   const [doc, setDoc] = useState(initialDoc);
-  const [dirty, setDirty] = useState(false);
-  const [draftId, setDraftId] = useState(initialId);
-  const draftIdRef = useRef(initialId);
-  const [result, setResult] = useState<Result | null>(null);
-  const [pending, start] = useTransition();
+  const keepNext = useRef(false);
+  const flow = useDraftFlow({
+    initialId,
+    save: () => {
+      const keep = keepNext.current;
+      keepNext.current = false;
+      return saveDraftAction(path, { fields, doc: JSON.stringify(doc), ...(specs.length ? { values: JSON.stringify(values) } : {}) }, { keep });
+    },
+  });
+  const { draftId, draftIdRef, result, pending, dirty, setDirty, onSave, onPreview, onSubmit } = flow;
   const editorRef = useRef<TiptapEditor | null>(null);
   // the editor's photo nodes read these objects; an upload adds to them before the node is inserted
   const captions = useRef({ ...initialCaptions }).current;
@@ -46,55 +50,11 @@ export function PageForm({ path, fields: initial, doc: initialDoc, draftId: init
   const [picking, setPicking] = useState<"text" | "hero" | "data" | null>(null);
   const heroSrc = (file: string) => srcs[file] ?? `/photos/${file}`;
 
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
-
   const set = (patch: Partial<Fields>) => (setFields((f) => ({ ...f, ...patch })), setDirty(true));
 
-  async function save(keep = false): Promise<Result> {
-    const r = await saveDraftAction(path, { fields, doc: JSON.stringify(doc), ...(specs.length ? { values: JSON.stringify(values) } : {}) }, { keep });
-    if (r.ok) {
-      setDirty(false);
-      if (r.id) (setDraftId(r.id), (draftIdRef.current = r.id));
-    }
-    setResult(r);
-    return r;
-  }
-
   // a picture is uploaded into the draft, so the draft must exist (and hold the latest text) first
-  const ensureDraft = async () => (await save(true)).ok && !!draftIdRef.current;
-
-  const onSave = () => start(async () => void (await save(), router.refresh()));
-  const onPreview = () => {
-    // open the tab now (a popup after an await is blocked), point it at the draft once it is saved
-    const tab = window.open("about:blank", "_blank");
-    start(async () => {
-      const r = await save();
-      if (r.ok && (r.id ?? draftId)) tab?.location.assign(`/api/admin/pregled?d=${r.id ?? draftId}`);
-      else tab?.close();
-    });
-  };
-  const onSubmit = () =>
-    start(async () => {
-      const r = await save();
-      const id = r.id ?? draftId;
-      if (!r.ok || !id) return;
-      const s = await submitDraftAction(id);
-      setResult(s);
-      if (s.ok) router.push("/admin/moje?poslato=1");
-    });
-  const onDiscard = () => {
-    if (!draftId || !confirm("Одбацити нацрт? Ваше измене ове стране биће обрисане, а страна остаје каква је на сајту.")) return;
-    start(async () => {
-      const r = await discardDraftAction(draftId);
-      setResult(r);
-      if (r.ok) (setDirty(false), router.push("/admin/strane"));
-    });
-  };
+  const ensureDraft = async () => ((keepNext.current = true), (await flow.save()).ok && !!draftIdRef.current);
+  const onDiscard = () => flow.onDiscard();
 
   return (
     <div className="adm-grid">

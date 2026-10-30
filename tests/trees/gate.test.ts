@@ -11,6 +11,6 @@ test("every house file passes the count gate", () => {
   expect(NEW_FILES.size).toBe(0);
 });
 
-test("the seed runs the gate first", () => {
-  expect(JSON.parse(readFileSync("package.json", "utf-8")).scripts["db:seed"]).toContain("check:families");
+test("there is no seed: the site reads the trees from the wiki (phase 6d)", () => {
+  expect(JSON.parse(readFileSync("package.json", "utf-8")).scripts["db:seed"]).toBeUndefined();
 });

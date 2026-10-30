@@ -8,9 +8,9 @@ A **Next.js 15** site documenting the Serbian village of Sušica near Gračanica
 
 Two layers coexist:
 - **`wiki/`** — an Obsidian vault that is the canonical source of truth for content (91 family-tree markdown pages, 10 concept pages, 4 entity pages, all Cyrillic). The original 200MB scanned PDF (`Susica.pdf`) is the upstream source; it is gitignored and not deployed.
-- **`app/`, `components/`, `lib/`, `prisma/`** — the Next.js app that parses the wiki at seed-time into a Postgres DB and renders it as a public website with growing family trees.
+- **`app/`, `components/`, `lib/`, `prisma/`** — the Next.js app that reads the wiki and renders it as a public website with growing family trees. Postgres holds only the admin's accounts and drafts (the old Family/Person tables are no longer read).
 
-Family trees (`wiki/families/`) reach the site through `prisma/seed.ts`, so editing them requires re-seeding. Narrative collections (`wiki/letopis/` …) are read at build time.
+Family trees (`wiki/families/`) and the narrative collections (`wiki/letopis/` …) are read at build time (and per request in a draft preview); there is no seed since phase 6d (2026-10-30).
 
 ## Stack
 
@@ -32,8 +32,7 @@ pnpm dev                 # Next.js dev server on :3000
 pnpm build               # prisma generate + next build (local prod build)
 pnpm vercel-build        # build script Vercel runs (prisma db push on production only)
 pnpm db:push             # sync schema to DB (no migration history)
-pnpm db:export           # JSON backup of Family + Person to pdf-extract/ (run before a seed)
-pnpm db:seed             # parse wiki/ and populate the DB (idempotent: deleteMany + reinsert; the DB is shared with the live site)
+pnpm db:export           # JSON snapshot of the old Family + Person tables to pdf-extract/ (no longer read by the site)
 pnpm check:families      # count gate over wiki/families (also in pnpm test)
 pnpm db:studio           # Prisma Studio
 
@@ -57,16 +56,13 @@ lib/parser/parseClanIndex   ─ groups families by clan (Рајковчани/М
 lib/parser/slugify.ts       ─ Cyrillic + Latin diacritics → lowercase hyphenated ASCII slugs
         │
         ▼
-prisma/seed.ts              ─ writes Family + Person rows (parent-child via parentId self-ref)
+lib/data/source.ts          ─ familiesFromWiki(): every house through lib/content/wikiFs (drafts overlay it), memoised per overlay
         │
         ▼
-Neon Postgres
-        │
-        ▼
-app/**/page.tsx             ─ Server Components fetch via `lib/db.ts` (Prisma singleton)
+app/**/page.tsx             ─ Server Components via lib/data/houses.ts and lib/data/people.ts
 ```
 
-The parser is the single point of truth for genealogy structure. Indent depth becomes `Person.generation`; sibling order is preserved; spouse (`× NAME (YYYY–YYYY)`), dates (`(YYYY–YYYY)`, `(–YYYY)` = death only) and the note after `—` are extracted by regex. The 35 family files are one per tree of Krstić's book (`scripts/trees-table.ts` maps tree number → file → house slug → PDF pages); they were re-read from the book on 2026-10-29 (drawing for structure, the prose next to it for data) and each carries `peopleInDrawing`/`peopleInText` plus „Напомене о читању“. `pnpm check:families` (in `pnpm test`) fails when a file's people don't match its drawing count, when a spouse is merged into a name, or when a house slug drifts. Tools: `pnpm tree:crops <n>` (upright 250 dpi crops of a tree's pages into `pdf-extract/trees/<n>/`), `pnpm tree:preview <n>` (HTML of a file's tree without the database), `pnpm db:export` (JSON backup before a seed). The reading brief for agents is `docs/superpowers/stabla-uputstvo.md`.
+The parser is the single point of truth for genealogy structure. Indent depth becomes `Person.generation`; sibling order is preserved; spouse (`× NAME (YYYY–YYYY)`), dates (`(YYYY–YYYY)`, `(–YYYY)` = death only) and the note after `—` are extracted by regex. The 35 family files are one per tree of Krstić's book (`scripts/trees-table.ts` maps tree number → file → house slug → PDF pages); they were re-read from the book on 2026-10-29 (drawing for structure, the prose next to it for data) and each carries `peopleInDrawing`/`peopleInText` plus „Напомене о читању“. `pnpm check:families` (in `pnpm test`) fails when a file's people don't match its drawing count, when a spouse is merged into a name, or when a house slug drifts. `peopleByAdmins` (written by the tree editor) counts the people admins added or removed since the re-read, so the gate still holds; years run up to the current year. Tools: `pnpm tree:crops <n>` (upright 250 dpi crops of a tree's pages into `pdf-extract/trees/<n>/`), `pnpm tree:preview <n>` (HTML of a file's tree). The reading brief for agents is `docs/superpowers/stabla-uputstvo.md`.
 
 ### Growing family tree
 
@@ -112,7 +108,7 @@ Old routes (`/porodice`, `/istorija`, `/o-selu` → `/atar`, `/monografija` → 
 
 ### Admin (drafts of wiki files, approved by the owner)
 
-Spec: `docs/superpowers/specs/2026-10-30-admin-panel-design.md` (phase 6a: text pages; 6b pictures, 6c structured fields, 6d trees are still to come).
+Spec: `docs/superpowers/specs/2026-10-30-admin-panel-design.md` (phases 6a text pages, 6b pictures, 6c structured fields, 6d trees).
 
 - **Who:** `AdminUser` rows, role OWNER (approves) or EDITOR. Sign-in is a one-time link by mail (`lib/admin/auth.ts`); the session is an HMAC cookie `susica-admin` (`lib/admin/session.ts`, edge-safe). `middleware.ts` keeps `/admin` and `/api/admin` for signed-in admins and lets them past the site password.
 - **Drafts:** a `Draft` is the whole new text of one wiki file plus the git blob sha it started from. One open draft (DRAFT, WAITING, RETURNED) per file; the rules are pure in `lib/admin/rules.ts`. Editable files and fields: `lib/admin/file.ts` `EDITABLE` (title, summary, sources and the body; other frontmatter is kept byte for byte).
@@ -120,14 +116,15 @@ Spec: `docs/superpowers/specs/2026-10-30-admin-panel-design.md` (phase 6a: text 
 - **One seam for wiki reads:** every loader reads through `lib/content/wikiFs.ts`. In draft mode `lib/admin/overlay.ts` (imported by `app/(novi)/layout.tsx`) serves the previewed draft for its author or the owner; an approval check uses `withOverlay()`. Never read `wiki/` with `fs` directly in a loader.
 - **Pictures (6b):** an upload is shrunk in the browser (`components/admin/shrink.ts`), re-encoded by sharp to WebP ≤ 2400 px without metadata (`lib/admin/images.ts`) and kept in `DraftImage` until approval, served only to the author and the owner by `/api/admin/slika/[id]`. Names are `admin/<slug>-<6 hex>.webp`. The preview overlay carries a draft's pictures (`PreviewOverlay.images`), so `getPhoto` and the register see them. The register (`wiki/photos.md`) is edited on „Слике“ as a draft of its own; rows go through `lib/admin/register.ts` (a bar in a value is `\|`).
 - **Page data (6c):** every other frontmatter value is edited through `lib/admin/schema.ts` (per type: which keys, labels, kinds — text, year, yes/no, choice, link target, picture, coordinates, lists, records, a number table) and written back by `lib/admin/frontmatter.ts`, which touches only changed keys and changed list items (flow stays flow; an unchanged record keeps its line). The server takes from the browser only keys the file's schema allows (`lib/admin/values.ts`). Number tables use `lib/admin/cells.ts` (Serbian number entry; an untouched cell keeps its value). `type`, `slug`, `created`, `order` and new files are not editable. Spomen groups, number tables and `recnik.md` are editable like pages.
+- **Trees (6d):** a house is its family file. `lib/admin/tree.ts` reads it as the description („## Опис“, paragraphs and `### ` subheadings) and the people of „## Породично стабло“ (a flat list with depth) and writes them back: an unchanged person keeps their line byte for byte, a changed one gets a line in the wiki's form, and a person whose fields would not read back as themselves (parentheses, `×`, dashes, stars) is refused. Moves are pure in `lib/admin/treeOps.ts`; the editor is `components/admin/TreeForm.tsx` on `/admin/strane/families/<file>`, listed on `/admin/stabla`. Approval also runs `checkFamily`. A changed name or birth year changes the person's URL: the request lists the addresses that disappear (`treeChanges` in `lib/admin/diff.ts`) and `checkAll` lists pages that link to them.
 - **Publishing:** approval (`lib/admin/publish.ts`) checks the draft (loaders + `checkAll`), refuses when `main` moved past the draft's base sha, and commits to `main` in one Git Data API commit (`lib/admin/github.ts` `commit`, author = the admin): the page, its new pictures under `public/photos/admin/`, and the register with their rows appended to `main`'s current version. It then mails the author; the push deploys it. **Pull before editing the wiki locally:** admins commit to `main` too.
 - **Env:** `ADMIN_SESSION_SECRET`, `ADMIN_OWNER_EMAIL`, `ADMIN_MAIL_FROM`, `RESEND_API_KEY`, `GITHUB_REPO`, `GITHUB_TOKEN` (see `.env.example`). Locally `MAIL_OUTBOX` and `GITHUB_STUB_DIR` replace Resend and GitHub.
-- **Database:** the admin tables reach production through `vercel-build`'s `prisma db push`. Never run admin flows locally against the shared database: the Neon `dev` branch's addresses are in the git-ignored `.env.dev` (the `susica-admin-dev` launch configuration loads it with `SITE_DATA=wiki`, a mail outbox and a GitHub stub). A preview of an admin branch needs `DATABASE_URL`/`POSTGRES_URL_NON_POOLING` set for that branch in Vercel (Preview) to the dev branch.
+- **Database:** the admin tables reach production through `vercel-build`'s `prisma db push`. Never run admin flows locally against the shared database: the Neon `dev` branch's addresses are in the git-ignored `.env.dev` (the `susica-admin-dev` launch configuration loads it with a mail outbox and a GitHub stub). A preview of an admin branch needs `DATABASE_URL`/`POSTGRES_URL_NON_POOLING` set for that branch in Vercel (Preview) to the dev branch.
 
 ### Vercel deploy
 
 - `.vercelignore` excludes `Susica.pdf`, `.obsidian/`, `.idea/`, `_templates/` from upload; `wiki/` is uploaded because the site reads it at build time.
-- `vercel-build` runs `prisma db push --skip-generate` only when `VERCEL_ENV=production`: preview builds use the same Neon database as the live site and must not change it. Without `--accept-data-loss` a destructive schema change fails the build instead of dropping data. Re-seeding production data is a separate manual step (`pnpm db:seed` locally with `DATABASE_URL` pointing at prod).
+- `vercel-build` runs `prisma db push --skip-generate` only when `VERCEL_ENV=production`: preview builds use the same Neon database as the live site and must not change it. Without `--accept-data-loss` a destructive schema change fails the build instead of dropping data.
 - GitHub is connected to Vercel (since 2026-10-30): a push to `main` on `github.com/AlexJov996/susica` deploys production; other branches get preview deploys. `vercel deploy --prod` is no longer needed.
 
 ## Working Conventions
@@ -167,7 +164,7 @@ pdftoppm -r 250 -png -f PAGE -l PAGE Susica.pdf /tmp/out/page
 # Family trees start around PDF page 65. PDF page 88 ≈ book pages 174–175.
 ```
 
-After enriching `wiki/families/*.md`, re-run `pnpm db:seed` (locally for SQLite-style verification, then again pointed at prod `DATABASE_URL` to update Neon).
+After enriching `wiki/families/*.md`, run `pnpm check:families`; the push deploys it (no seed). Pull first: admins commit tree edits to `main`.
 
 ## Where to look first
 

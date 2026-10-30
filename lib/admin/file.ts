@@ -15,12 +15,19 @@ export interface Fields {
 
 const KEYS = ["title", "summary", "sources", "hero"] as const;
 
-/** Wiki files the admin may edit in phase 6a: narrative pages, the atar and crkva intros, the books page. */
+/** Wiki files the admin may edit: narrative pages, the intros, the books page, the registers, and the houses (6d). */
 export function EDITABLE(path: string): boolean {
   const p = posix.normalize(path);
-  if (p !== path) return false;
+  // NFC like the repository's file names: another form would commit a second file instead of changing this one
+  if (p !== path || p !== p.normalize("NFC")) return false;
+  if (/^wiki\/families\/[^/_][^/]*\.md$/.test(p)) return true;
   if (["wiki/atar/_atar.md", "wiki/crkva/_crkva.md", "wiki/o-knjigama.md", "wiki/photos.md", "wiki/recnik.md"].includes(p)) return true;
   return /^wiki\/(letopis|atar|crkva|zivot|ljudi|dokumenti|spomen|brojevi)\/[^/_][^/]*\.md$/.test(p);
+}
+
+/** A file the page editor (text and data) may save: every editable file but the houses, which only the tree editor writes. */
+export function pageEditable(path: string): boolean {
+  return EDITABLE(path) && !path.startsWith("wiki/families/");
 }
 
 /** Git's blob id of a text (what `git hash-object` prints): the sha GitHub reports for a file. */

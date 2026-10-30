@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Review } from "@/components/admin/Review";
-import { changedFields, changedValues, linkChanges, plainText, wordDiff, type Part } from "@/lib/admin/diff";
+import { changedFields, changedValues, linkChanges, outsideTree, plainText, treeChanges, wordDiff, type Part } from "@/lib/admin/diff";
+import { readHouse } from "@/lib/admin/tree";
 import { specsFor } from "@/lib/admin/schema";
 import { parse } from "yaml";
 import { blobSha, splitFile } from "@/lib/admin/file";
@@ -36,11 +37,16 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
   const front = (t: string) => (parse(/^---\n([\s\S]*?)\n---/.exec(t)?.[1] ?? "") ?? {}) as Record<string, unknown>;
   const beforeData = front(published);
   const data = changedValues(specsFor(draft.path, beforeData), beforeData, front(draft.content));
-  const parts = wordDiff(plainText(before.body), plainText(after.body));
+  const house = draft.path.startsWith("wiki/families/");
+  const tree = house ? treeChanges(draft.path, published, draft.content) : null;
+  const outside = house ? outsideTree(published, draft.content) : [];
+  // a house: the description is its text (the tree is listed person by person)
+  const text = (t: string, body: string) => (house ? readHouse(t).description.map((b) => b.text).join("\n\n") : plainText(body));
+  const parts = wordDiff(text(published, before.body), text(draft.content, after.body));
   const links = linkChanges(before.body, after.body);
   const wordsChanged = parts.some((p) => p.op !== "=");
   // same words, different markup: bold, headings, quotes or link addresses (listed under „Везе“)
-  const markupOnly = !wordsChanged && before.body !== after.body;
+  const markupOnly = !house && !wordsChanged && before.body !== after.body;
   const waiting = draft.status === "WAITING";
   const pictures = await draftImages(draft.id);
   const errors = waiting ? await validateDraft({ ...draft, images: pictures.map((p) => p.file) }) : [];
@@ -129,8 +135,55 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
           </div>
         </section>
       )}
+      {tree && (
+        <section>
+          <h2>Стабло</h2>
+          {outside.length > 0 && (
+            <div className="adm-note err">
+              <b>Нацрт мења и део фајла који уређивач стабла не мења:</b>
+              <pre style={{ whiteSpace: "pre-wrap", margin: "8px 0 0" }}>{outside.join("\n")}</pre>
+            </div>
+          )}
+          {!tree.added.length && !tree.removed.length && !tree.changed.length && !tree.moved.length && !outside.length && <p className="adm-sub">Стабло није мењано.</p>}
+          {tree.changed.length > 0 && (
+            <>
+              <p className="label">Промењено ({tree.changed.length})</p>
+              {tree.changed.map((c, i) => (
+                <div key={i} className="adm-diff" style={{ marginBottom: 8 }}>
+                  <div className="adm-diff-text"><del>{c.before}</del></div>
+                  <div className="adm-diff-text"><ins>{c.after}</ins></div>
+                </div>
+              ))}
+            </>
+          )}
+          {tree.added.length > 0 && (
+            <>
+              <p className="label">Додато ({tree.added.length})</p>
+              <div className="adm-diff-text">{tree.added.map((a) => <div key={a}><ins>{a}</ins></div>)}</div>
+            </>
+          )}
+          {tree.removed.length > 0 && (
+            <>
+              <p className="label">Уклоњено ({tree.removed.length})</p>
+              <div className="adm-diff-text">{tree.removed.map((r) => <div key={r}><del>{r}</del></div>)}</div>
+            </>
+          )}
+          {tree.moved.length > 0 && (
+            <>
+              <p className="label">Премештено међу браћом и сестрама ({tree.moved.length})</p>
+              <div className="adm-diff-text">{tree.moved.map((m) => <div key={m}>{m}</div>)}</div>
+            </>
+          )}
+          {tree.gone.length > 0 && (
+            <div className="adm-note info" style={{ marginTop: 14 }}>
+              <b>Ове адресе више неће постојати</b> (промењено име или година рођења). Ако нека страна води на њих, провера изнад то наводи.
+              <ul>{tree.gone.map((g) => <li key={g}><a href={g} target="_blank" rel="noopener">{g}</a></li>)}</ul>
+            </div>
+          )}
+        </section>
+      )}
       {!register && <section>
-        <h2>Текст</h2>
+        <h2>{house ? "О кући" : "Текст"}</h2>
         {markupOnly && <p className="adm-note info">Речи су исте; промењено је обликовање (подебљано, наслови, цитати) или адресе веза. Погледајте страну на сајту.</p>}
         {wordsChanged ? (
           <div className="adm-diff">

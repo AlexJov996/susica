@@ -100,7 +100,7 @@ function extractTreeSection(body: string): BulletLine[] {
 //   "Миладин (Ратко) (1922–) × Ретка (1961) → живео у Приштини (1989–1993)"
 //   "ВЕЛИШ (ЗУНА) — родоначелник"
 //   "Тихомир (1927–1949) — умро 1949."
-function parseBulletText(raw: string): Omit<
+export function parseBulletText(raw: string): Omit<
   ParsedPerson,
   "tempId" | "parentTempId" | "generation" | "siblingOrder"
 > {
