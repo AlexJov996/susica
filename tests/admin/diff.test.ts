@@ -53,3 +53,62 @@ test("a table edit lists only the changed rows", async () => {
     { label: "Редови табеле", before: "Ковин · 95", after: "Ковин · 96\nПроба · 1" },
   ]);
 });
+
+// ── 6d: tree changes ─────────────────────────────────────────────────────────
+import { readFileSync } from "node:fs";
+import { treeChanges } from "@/lib/admin/diff";
+import { readHouse, writeHouse } from "@/lib/admin/tree";
+import { addChild } from "@/lib/admin/treeOps";
+import { loadPeopleIndex } from "@/lib/data/people";
+
+const KR = "wiki/families/Крстић.md";
+const kr = readFileSync(KR, "utf-8");
+
+test("a death-year change is one changed pair", () => {
+  const h = readHouse(kr);
+  const i = h.people.findIndex((p) => p.death === null && p.birth !== null);
+  h.people[i] = { ...h.people[i], death: 2001 };
+  const c = treeChanges(KR, kr, writeHouse(kr, h));
+  expect(c.added).toEqual([]);
+  expect(c.removed).toEqual([]);
+  expect(c.changed).toHaveLength(1);
+  expect(c.changed[0].after).toContain("2001");
+  expect(c.changed[0].before).toContain(h.people[i].name);
+  expect(c.gone).toEqual([]);
+});
+
+test("an added child is one added line naming the parent", () => {
+  const h = readHouse(kr);
+  const kid = { key: "n1", depth: 0, name: "Новица", nickname: "", birth: 2019, death: null, spouse: "", spouseBirth: null, spouseDeath: null, fallen: false, note: "" };
+  const c = treeChanges(KR, kr, writeHouse(kr, { ...h, people: addChild(h.people, 0, kid) }));
+  expect(c.added).toHaveLength(1);
+  expect(c.added[0]).toContain("Новица");
+  expect(c.added[0]).toContain(h.people[0].name);
+  expect(c.changed).toEqual([]);
+});
+
+test("a renamed person's old address is gone", async () => {
+  const h = readHouse(kr);
+  const index = (await loadPeopleIndex()).people.filter((p) => p.familySlug === "krstic");
+  const i = h.people.findIndex((p) => index.filter((x) => x.name === p.name).length === 1);
+  const slug = index.find((x) => x.name === h.people[i].name)!.slug;
+  h.people[i] = { ...h.people[i], name: "Преименован" };
+  const c = treeChanges(KR, kr, writeHouse(kr, h));
+  expect(c.gone).toContain(`/loze/krstic/${slug}`);
+  expect(c.changed[0].after.startsWith("Преименован")).toBe(true); // and their children, whose parent's name changed
+  expect(c.added).toEqual([]);
+});
+
+test("an unchanged file has no tree changes", () => {
+  expect(treeChanges(KR, kr, kr)).toEqual({ added: [], removed: [], changed: [], gone: [] });
+});
+
+test("renaming a parent shows the children as changed, not removed and added", () => {
+  const h = readHouse(kr);
+  const i = h.people.findIndex((p, j) => h.people[j + 1]?.depth === p.depth + 1);
+  h.people[i] = { ...h.people[i], name: "Преименован" };
+  const c = treeChanges(KR, kr, writeHouse(kr, h));
+  expect(c.added).toEqual([]);
+  expect(c.removed).toEqual([]);
+  expect(c.changed.some((x) => x.after.includes("родитељ: Преименован"))).toBe(true);
+});

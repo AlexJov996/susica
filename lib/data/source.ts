@@ -31,22 +31,28 @@ export async function familiesFromWiki(root = join(process.cwd(), "wiki")): Prom
   const files = (await listWikiDir(dir)).filter((f) => f.endsWith(".md") && f !== "_index.md").sort();
   const texts = await Promise.all(files.map((f) => readWikiFile(join(dir, f))));
   return files.flatMap((file, i) => {
-    const p = parseFamilyMarkdown(file, texts[i]);
-    if (!p.people.length) return [];
-    const id = (t: number) => `${p.slug}#${t}`;
-    return [{
-      id: p.slug, slug: p.slug, surname: p.surname, branch: p.branch ?? null, clan: p.clan ?? resolveClan(file, clanIndex),
-      founderName: p.founderName ?? null, description: p.description ?? null, treeNumber: p.treeNumber ?? null, pdfPages: p.pdfPages ?? null,
-      people: p.people
-        .map((x) => ({
-          id: id(x.tempId), name: x.name, nickname: x.nickname ?? null, spouseName: x.spouseName ?? null, spouseBirth: x.spouseBirth ?? null,
-          spouseDeath: x.spouseDeath ?? null, birthYear: x.birthYear ?? null, deathYear: x.deathYear ?? null,
-          parentId: x.parentTempId !== null ? id(x.parentTempId) : null, generation: x.generation, siblingOrder: x.siblingOrder,
-          isCasualty: x.isCasualty, casualtyNote: x.casualtyNote ?? null, notes: x.notes ?? null,
-        }))
-        .sort(byTree),
-    }];
+    const row = familyRow(file, texts[i], (clan) => clan ?? resolveClan(file, clanIndex));
+    return row ? [row] : [];
   });
+}
+
+/** One family file as a house row (null when its tree is empty); ids are `<house slug>#<bullet index>`. */
+export function familyRow(file: string, text: string, clanOf: (clan: string | null) => string = (c) => c ?? ""): FamilyRow | null {
+  const p = parseFamilyMarkdown(file, text);
+  if (!p.people.length) return null;
+  const id = (t: number) => `${p.slug}#${t}`;
+  return {
+    id: p.slug, slug: p.slug, surname: p.surname, branch: p.branch ?? null, clan: clanOf(p.clan),
+    founderName: p.founderName ?? null, description: p.description ?? null, treeNumber: p.treeNumber ?? null, pdfPages: p.pdfPages ?? null,
+    people: p.people
+      .map((x) => ({
+        id: id(x.tempId), name: x.name, nickname: x.nickname ?? null, spouseName: x.spouseName ?? null, spouseBirth: x.spouseBirth ?? null,
+        spouseDeath: x.spouseDeath ?? null, birthYear: x.birthYear ?? null, deathYear: x.deathYear ?? null,
+        parentId: x.parentTempId !== null ? id(x.parentTempId) : null, generation: x.generation, siblingOrder: x.siblingOrder,
+        isCasualty: x.isCasualty, casualtyNote: x.casualtyNote ?? null, notes: x.notes ?? null,
+      }))
+      .sort(byTree),
+  };
 }
 
 /** Every house with its people: the wiki is the source (the Family/Person tables are no longer read). */

@@ -1,6 +1,9 @@
-import { diffWordsWithSpace } from "diff";
+import { diffArrays, diffWordsWithSpace } from "diff";
+import { personSlugs } from "@/lib/data/people";
+import { familyRow } from "@/lib/data/source";
 import type { Fields } from "./file";
 import type { Spec } from "./schema";
+import { readHouse, type TreePerson } from "./tree";
 
 export type Part = { op: "=" | "+" | "-"; text: string };
 
@@ -95,5 +98,79 @@ export function changedValues(specs: Spec[], before: Record<string, unknown>, af
     if ((emptyB && emptyA) || json(b) === json(a)) continue;
     out.push({ label: s.label, before: text(b), after: text(a) });
   }
+  return out;
+}
+
+const span = (b: number | null, d: number | null) => (b === null && d === null ? "" : `${b ?? "?"}–${d ?? ""}`);
+
+/** A person in plain words, with the parent: „Милутин (родитељ: Јован) · 1934–2001 · супружник Даница 1938–“. */
+function personText(p: TreePerson, parent: string | null): string {
+  const parts = [`${p.name}${p.nickname ? ` „${p.nickname}“` : ""}${parent ? ` (родитељ: ${parent})` : ""}`];
+  if (span(p.birth, p.death)) parts.push(span(p.birth, p.death));
+  if (p.spouse) parts.push(`супружник ${p.spouse}${span(p.spouseBirth, p.spouseDeath) ? ` ${span(p.spouseBirth, p.spouseDeath)}` : ""}`);
+  if (p.fallen) parts.push("погинуо/ла у рату");
+  if (p.note) parts.push(p.note);
+  return parts.join(" · ");
+}
+
+function described(text: string) {
+  const people = readHouse(text).people;
+  const stack: TreePerson[] = [];
+  return people.map((p) => {
+    stack.length = p.depth;
+    const parent = stack[p.depth - 1]?.name ?? null;
+    stack[p.depth] = p;
+    // the parent is in the text, not the key: renaming a parent shows its children as changed, not removed and added
+    return { key: `${p.depth}|${p.name}`, text: personText(p, parent), where: p.depth };
+  });
+}
+
+/** Person addresses of a house file: /loze/<house>/<person>. */
+function addresses(path: string, text: string): string[] {
+  const row = familyRow(path.split("/").pop()!, text);
+  return row ? personSlugs(row.people).map((s) => `/loze/${row.slug}/${s}`) : [];
+}
+
+/**
+ * What a tree draft changes, for the owner: people added and removed, people whose data changed (a removed and an
+ * added person at the same place count as one change), and the person addresses that will no longer exist.
+ */
+export function treeChanges(path: string, before: string, after: string): { added: string[]; removed: string[]; changed: { before: string; after: string }[]; gone: string[] } {
+  const a = described(before);
+  const b = described(after);
+  const out = { added: [] as string[], removed: [] as string[], changed: [] as { before: string; after: string }[], gone: [] as string[] };
+  const parts = diffArrays(a, b, { comparator: (x, y) => x.key === y.key });
+  let ai = 0;
+  let bi = 0;
+  for (let k = 0; k < parts.length; k++) {
+    const part = parts[k];
+    const n = part.count ?? part.value.length;
+    if (!part.added && !part.removed) {
+      for (let j = 0; j < n; j++) if (a[ai + j].text !== b[bi + j].text) out.changed.push({ before: a[ai + j].text, after: b[bi + j].text });
+      ai += n;
+      bi += n;
+    } else if (part.removed) {
+      const next = parts[k + 1];
+      const removed = a.slice(ai, ai + n);
+      ai += n;
+      if (next?.added) {
+        const added = b.slice(bi, bi + (next.count ?? next.value.length));
+        bi += added.length;
+        k++;
+        // the same place on both sides: a renamed person, not one gone and another new
+        const pairs = Math.min(removed.length, added.length);
+        for (let j = 0; j < removed.length; j++) {
+          if (j < pairs && removed[j].where === added[j].where) out.changed.push({ before: removed[j].text, after: added[j].text });
+          else out.removed.push(removed[j].text);
+        }
+        for (let j = 0; j < added.length; j++) if (!(j < pairs && removed[j].where === added[j].where)) out.added.push(added[j].text);
+      } else out.removed.push(...removed.map((r) => r.text));
+    } else {
+      out.added.push(...b.slice(bi, bi + n).map((x) => x.text));
+      bi += n;
+    }
+  }
+  const now = new Set(addresses(path, after));
+  out.gone = addresses(path, before).filter((x) => !now.has(x));
   return out;
 }
