@@ -1,0 +1,19 @@
+import { cookies, draftMode } from "next/headers";
+import { setOverlayProvider } from "@/lib/content/wikiFs";
+import { currentActor } from "./auth";
+import { overlayFor } from "./overlay-core";
+import { getDraft } from "./store";
+
+export const DRAFT_COOKIE = "susica-nacrt";
+
+/** Imported by the site layout: in draft mode, the loaders read the previewed draft. Static renders never get here. */
+setOverlayProvider(async () => {
+  let enabled = false;
+  try {
+    enabled = (await draftMode()).isEnabled;
+  } catch {
+    return new Map(); // outside a request (build, scripts)
+  }
+  if (!enabled) return new Map();
+  return overlayFor({ enabled, cookie: (await cookies()).get(DRAFT_COOKIE)?.value, actor: await currentActor() }, { getDraft });
+});

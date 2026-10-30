@@ -18,9 +18,9 @@ export async function openDrafts() {
 
 /** The latest published draft of each path, for „Објављује се“ until the deploy carries it. */
 export async function lastPublished() {
-  const rows = await prisma.draft.findMany({ where: { status: "PUBLISHED" }, orderBy: { decidedAt: "desc" }, select: { path: true, content: true } });
-  const out = new Map<string, string>();
-  for (const r of rows) if (!out.has(r.path)) out.set(r.path, r.content);
+  const rows = await prisma.draft.findMany({ where: { status: "PUBLISHED" }, orderBy: { decidedAt: "desc" }, select: { path: true, content: true, decidedAt: true } });
+  const out = new Map<string, { content: string; decidedAt: Date | null }>();
+  for (const r of rows) if (!out.has(r.path)) out.set(r.path, { content: r.content, decidedAt: r.decidedAt });
   return out;
 }
 

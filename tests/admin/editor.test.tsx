@@ -54,4 +54,6 @@ test("link search finds pages, houses and people by name, with the target the wi
   expect(linkChoices(site, "шко").map((c) => c.target)).toEqual(["zivot:skola"]);
   expect(linkChoices(site, "крст").map((c) => c.target)).toEqual(expect.arrayContaining(["family:krstic", "krstic/krsta-1928"]));
   expect(linkChoices(site, "к")).toEqual([]);
+  // a person is named in full, with the year and the house, so two people of one name can be told apart
+  expect(linkChoices(site, "крста").find((c) => c.target === "krstic/krsta-1928")?.label).toBe("Крста Крстић, 1928. · кућа Крстић");
 });

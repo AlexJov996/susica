@@ -18,7 +18,15 @@ export function linkChoices(site: Site, q: string): LinkChoice[] {
     .slice(0, 20)
     .map((e) => ({
       target: e.kind === "person" ? e.key.replace(/^person:/, "") : e.key,
-      label: e.kind === "person" && e.year ? `${e.title} (${e.year})` : e.title,
+      label: e.kind === "person" ? personLabel(e, site) : e.title,
       kind: KIND[e.kind] ?? e.kind,
     }));
+}
+
+/** A tree person as an admin recognises them: full name, year of birth and house („Крста Крстић, 1928. · кућа Крстић“). */
+function personLabel(e: Site["registry"]["entities"][number], site: Site): string {
+  const full = e.aliases.find((a) => a.startsWith(`${e.title} `) && !/\d/.test(a)) ?? e.title;
+  const year = e.aliases.map((a) => /(\d{3,4})$/.exec(a)?.[1]).find(Boolean);
+  const house = e.familySlug ? site.registry.byKey(`family:${e.familySlug}`)?.title : undefined;
+  return `${full}${year ? `, ${year}.` : ""}${house ? ` · кућа ${house}` : ""}`;
 }

@@ -106,7 +106,7 @@ function LinkPicker({ editor, active, onDone }: { editor: TiptapEditor; active: 
   const choose = (c: LinkChoice) => {
     const mark = { target: c.target, bare: false };
     const chain = editor.chain().focus();
-    if (editor.state.selection.empty) chain.insertContent({ type: "text", text: c.label.replace(/ \(\d+\)$/, ""), marks: [{ type: "wikilink", attrs: mark }] }).run();
+    if (editor.state.selection.empty) chain.insertContent({ type: "text", text: c.label.split(" · ")[0].replace(/, \d+\.$/, ""), marks: [{ type: "wikilink", attrs: mark }] }).run();
     else chain.extendMarkRange("wikilink").setMark("wikilink", mark).run();
     onDone();
   };

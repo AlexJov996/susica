@@ -45,3 +45,8 @@ export function lockedFor(actor: Actor, open?: { authorId: string; authorName: s
   if (open.authorId === actor.id) return null;
   return `${open.authorName} ради на нацрту`;
 }
+
+/** The author and the owner may look at an open draft on the site; nobody else. */
+export function canPreview(actor: Actor, draft: { authorId: string; status: string }): boolean {
+  return OPEN.includes(draft.status as Status) && (draft.authorId === actor.id || actor.role === "OWNER");
+}

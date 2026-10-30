@@ -11,6 +11,8 @@ body:has(.adm) { background: #f7f3ec; }
 }
 .adm *, .adm *::before, .adm *::after { box-sizing: border-box; }
 .adm a { color: var(--blue); }
+.adm a.adm-btn { color: var(--ink); }
+.adm a.adm-btn.main { color: #fff; }
 .adm :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 .adm-bar { background: var(--dark); color: #f2ede6; display: flex; align-items: center; gap: 8px 28px; padding: 14px 28px; flex-wrap: wrap; }
@@ -112,3 +114,6 @@ textarea.adm-field { min-height: 7em; resize: vertical; line-height: 1.5; }
 .ed-photo figcaption { padding: 10px 14px; font-size: 16px; color: var(--muted); }
 .ed-photo.ProseMirror-selectednode { outline: 3px solid var(--gold); }
 .ed-loading { color: var(--muted); }
+.adm-count { display: inline-block; min-width: 1.5em; padding: 0 6px; border-radius: 999px; background: #c9a45a; color: var(--dark); font-size: 14px; font-weight: 700; text-align: center; }
+.adm-search { width: 100%; font: inherit; font-size: 19px; padding: 14px 18px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 28px; }
+.wl-sample { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
