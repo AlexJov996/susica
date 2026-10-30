@@ -1,6 +1,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parse } from "yaml";
+import { slugify } from "@/lib/parser/slugify";
 import { blobSha, EDITABLE, splitFile } from "./file";
 import { lockedFor, type Actor } from "./rules";
 
@@ -27,6 +28,12 @@ export async function editableFiles(root = process.cwd()): Promise<EditableFile[
   out.push({ path: "wiki/recnik.md", section: "Речник", title: "Речник" });
   const books = "wiki/o-knjigama.md";
   out.push({ path: books, section: "О књигама", title: splitFile(await readFile(join(root, books), "utf-8")).fields.title ?? "О књигама" });
+  // the houses (6d): edited on „Стабла“
+  const houses = (await readdir(join(root, "wiki", "families"))).filter((n) => n.endsWith(".md") && EDITABLE(`wiki/families/${n}`)).sort((a, b) => a.localeCompare(b, "sr"));
+  for (const n of houses) {
+    const path = `wiki/families/${n}`;
+    out.push({ path, section: "Стабла", title: splitFile(await readFile(join(root, path), "utf-8")).fields.title ?? n.replace(/\.md$/, "") });
+  }
   return out;
 }
 
@@ -56,6 +63,8 @@ export function hrefForPath(path: string, text: string): string {
   if (path === "wiki/o-knjigama.md") return "/o-knjigama";
   if (path === "wiki/photos.md") return "/galerija";
   if (path === "wiki/recnik.md") return "/recnik";
+  const house = /^wiki\/families\/([^/]+)\.md$/.exec(path);
+  if (house) return `/loze/${slugify(house[1])}`;
   const m = /^wiki\/([a-z]+)\/(_?)/.exec(path);
   if (!m) return "/";
   if (m[2]) return `/${m[1]}`;

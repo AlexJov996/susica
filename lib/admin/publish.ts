@@ -14,6 +14,8 @@ const REGISTER = "wiki/photos.md";
 import type { Mail } from "./mail";
 import { can, type Action, type Actor } from "./rules";
 import { unsafeMarkup } from "./safety";
+import { checkFamily } from "@/lib/parser/checkFamily";
+import { TREES } from "@/scripts/trees-table";
 
 type Person = Actor & { name: string; email: string };
 type DraftRow = { id: string; path: string; baseSha: string; content: string; authorId: string; status: string; author: { name: string; email: string } };
@@ -46,11 +48,19 @@ export async function validateDraft(draft: { path: string; content: string; imag
       const site = await buildSite();
       await loadAtarIntro();
       const { errors } = await checkAll(site, join(process.cwd(), "wiki"), { sources: false, extraPhotos });
-      return errors;
+      return [...errors, ...familyErrors(draft.path, draft.content)];
     } catch (e) {
       return [(e as Error).message];
     }
   }).then((errors) => errors.map((e) => e.replaceAll(`${process.cwd()}/`, "")));
+}
+
+/** A house's count gate (pnpm check:families) on the draft: the tree must still hold together. */
+function familyErrors(path: string, content: string): string[] {
+  const file = /^wiki\/families\/([^/]+)\.md$/.exec(path)?.[1];
+  const row = file && TREES.find((t) => t.file === file);
+  if (!row) return [];
+  return checkFamily(`${file}.md`, content, row).errors.map((e) => `${file}: ${e}`);
 }
 
 /** Approve a waiting draft: check it, commit it to main on GitHub (the deploy follows), tell the author. */

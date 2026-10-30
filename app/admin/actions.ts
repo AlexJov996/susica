@@ -16,6 +16,7 @@ import { valuesFromClient } from "@/lib/admin/values";
 import { parse } from "yaml";
 import { setRows } from "@/lib/admin/register";
 import { unsafeMarkup } from "@/lib/admin/safety";
+import { writeHouse, type Block, type TreePerson } from "@/lib/admin/tree";
 import { github } from "@/lib/admin/github";
 import { sendMail } from "@/lib/admin/mail";
 import { publish, returnDraft, validateDraft, type PublishDeps } from "@/lib/admin/publish";
@@ -44,6 +45,28 @@ async function guarded(fn: () => Promise<Result>): Promise<Result> {
 /** Save the form as the actor's draft of a page. Nothing on the site changes. */
 // the editor's document arrives as JSON text: Tiptap's objects are not plain enough for a server action argument
 export async function saveDraftAction(path: string, edit: { fields: Fields; doc: string; values?: string }, { keep = false }: { keep?: boolean } = {}): Promise<Result> {
+  return saveEdited(path, { keep }, (base, disk) => {
+    // the type's data (6c): only keys this file's schema allows, coerced on the server
+    let data: { values: Record<string, unknown>; specs: Spec[] } | undefined;
+    if (edit.values) {
+      const front = (parse(/^---\n([\s\S]*?)\n---/.exec(base)?.[1] ?? "") ?? {}) as Record<string, unknown>;
+      data = { values: valuesFromClient(path, front, edit.values), specs: specsFor(path, front) };
+    }
+    return contentFor(base, disk, edit.fields, JSON.parse(edit.doc) as DocNode, data) ?? disk;
+  });
+}
+
+/** Save a house's description and tree (6d) as the actor's draft of its family file. */
+export async function saveTreeAction(path: string, edit: { description: string; people: string }): Promise<Result> {
+  if (!/^wiki\/families\//.test(path)) return { ok: false, message: "Ово није стабло." };
+  return saveEdited(path, {}, (base) => writeHouse(base, { description: JSON.parse(edit.description) as Block[], people: JSON.parse(edit.people) as TreePerson[] }));
+}
+
+/**
+ * The draft flow every editor shares: the actor's own draft or the published file is the base, `make` gives the new
+ * text (an Error's message goes back to the admin), and a page changed since the draft began gets the edit carried over.
+ */
+async function saveEdited(path: string, { keep = false }: { keep?: boolean }, make: (base: string, disk: string) => string): Promise<Result> {
   return guarded(async () => {
     const actor = await currentActor();
     if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
@@ -52,17 +75,11 @@ export async function saveDraftAction(path: string, edit: { fields: Fields; doc:
     const open = await openDraftFor(path);
     const own = open && open.authorId === actor.id ? open : null;
     const base = own?.content ?? disk;
-    // the type's data (6c): only keys this file's schema allows, coerced on the server
-    let data: { values: Record<string, unknown>; specs: Spec[] } | undefined;
-    if (edit.values) {
-      const front = (parse(/^---\n([\s\S]*?)\n---/.exec(base)?.[1] ?? "") ?? {}) as Record<string, unknown>;
-      data = { values: valuesFromClient(path, front, edit.values), specs: specsFor(path, front) };
-    }
     let edited: string;
     try {
-      edited = contentFor(base, disk, edit.fields, JSON.parse(edit.doc) as DocNode, data) ?? disk;
+      edited = make(base, disk);
     } catch (e) {
-      // a required list emptied (e.g. every name of a memorial group removed)
+      // a required list emptied (e.g. every name of a memorial group removed), a tree that cannot be written
       return { ok: false, message: (e as Error).message };
     }
     const unsafe = unsafeMarkup(splitFile(edited).body);
