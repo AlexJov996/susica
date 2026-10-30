@@ -57,3 +57,40 @@ test("link search finds pages, houses and people by name, with the target the wi
   // a person is named in full, with the year and the house, so two people of one name can be told apart
   expect(linkChoices(site, "крста").find((c) => c.target === "krstic/krsta-1928")?.label).toBe("Крста Крстић, 1928. · кућа Крстић");
 });
+
+test("a picked picture is written as its own line ![[admin/x.webp]]", async () => {
+  const { insertPhoto } = await import("@/components/admin/editor/extensions");
+  const editor = new Editor({ extensions: wikiExtensions(), content: toDoc("Први пасус.\n\nДруги пасус.") });
+  editor.commands.setTextSelection(3);
+  insertPhoto(editor, "admin/kuca-abc123.webp");
+  expect(toMarkdown(editor.getJSON() as DocNode)).toBe("Први пасус.\n\n![[admin/kuca-abc123.webp]]\n\nДруги пасус.");
+  editor.destroy();
+});
+
+test("the picture search finds a register photo by a word of its caption", async () => {
+  const { searchRows } = await import("@/lib/admin/register");
+  const rows = [
+    { file: "jevtic/1-01.webp", caption: "Поглед на Сушицу са Велетина", source: "Јевтић 2020", author: "", skip: false },
+    { file: "jevtic/1-02.webp", caption: "", source: "Јевтић 2020", author: "", skip: false },
+    { file: "jevtic/3-27.webp", caption: "Црква Светог Димитрија", source: "Јевтић 2020", author: "", skip: true },
+  ];
+  expect(searchRows(rows, "велетин").map((r) => r.file)).toEqual(["jevtic/1-01.webp"]);
+  expect(searchRows(rows, "1-02").map((r) => r.file)).toEqual(["jevtic/1-02.webp"]);
+  // a picture the register hides is not offered
+  expect(searchRows(rows, "црква")).toEqual([]);
+  expect(searchRows(rows, "").length).toBe(2);
+});
+
+test("a picture uploaded after the editor started shows with its private address and caption", async () => {
+  const { insertPhoto } = await import("@/components/admin/editor/extensions");
+  const captions: Record<string, string> = {};
+  const srcs: Record<string, string> = {};
+  const editor = new Editor({ extensions: wikiExtensions({ captions, srcs }), content: toDoc("Пасус.") });
+  captions["admin/x-abc123.webp"] = "Каменолом";
+  srcs["admin/x-abc123.webp"] = "/api/admin/slika/i1";
+  insertPhoto(editor, "admin/x-abc123.webp");
+  const html = editor.getHTML();
+  expect(html).toContain('src="/api/admin/slika/i1"');
+  expect(html).toContain("Каменолом");
+  editor.destroy();
+});

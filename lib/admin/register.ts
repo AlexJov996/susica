@@ -30,3 +30,9 @@ export function appendRows(raw: string, rows: Row[]): string {
   lines.splice(last + 1, 0, ...add.map(rowLine));
   return lines.join("\n");
 }
+
+/** Pictures the register offers: matching a word of the caption, source or file name; hidden ones never. */
+export function searchRows(rows: Row[], q: string, limit = 30): Row[] {
+  const needle = q.trim().toLocaleLowerCase("sr");
+  return rows.filter((r) => !r.skip && (!needle || `${r.file} ${r.caption} ${r.source} ${r.author}`.toLocaleLowerCase("sr").includes(needle))).slice(0, limit);
+}

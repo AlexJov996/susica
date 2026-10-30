@@ -24,7 +24,7 @@ export function plainText(md: string): string {
     .replace(/^> ?/gm, "");
 }
 
-const LABEL: Record<keyof Fields, string> = { title: "Наслов", summary: "Кратак опис", sources: "Извори" };
+const LABEL: Record<keyof Fields, string> = { title: "Наслов", summary: "Кратак опис", sources: "Извори", hero: "Главна слика" };
 
 /** The form fields an edit changed, old and new, sources one per line. */
 export function changedFields(before: Fields, after: Fields): { label: string; before: string; after: string }[] {

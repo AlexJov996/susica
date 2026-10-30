@@ -6,12 +6,22 @@ import type { DocNode } from "@/lib/admin/doc";
 import type { LinkChoice } from "@/lib/admin/links";
 import { wikiExtensions } from "./editor/extensions";
 
-type Props = { value: DocNode; onChange: (doc: DocNode) => void; captions?: Record<string, string> };
+type Props = {
+  value: DocNode;
+  onChange: (doc: DocNode) => void;
+  /** Register captions and a draft's own picture addresses; the form adds to them as pictures are uploaded. */
+  captions?: Record<string, string>;
+  srcs?: Record<string, string>;
+  /** „🖼 Слика“: the form opens its picture picker. */
+  onPhoto?: () => void;
+  onReady?: (editor: TiptapEditor) => void;
+};
 
 /** The Word-like editor of a wiki body. It reads and gives back the document of lib/admin/doc.ts. */
-export function Editor({ value, onChange, captions = {} }: Props) {
+export function Editor({ value, onChange, captions = {}, srcs = {}, onPhoto, onReady }: Props) {
   const editor = useEditor({
-    extensions: wikiExtensions({ captions }),
+    extensions: wikiExtensions({ captions, srcs }),
+    onCreate: ({ editor }) => onReady?.(editor as TiptapEditor),
     content: value,
     immediatelyRender: false,
     editorProps: { attributes: { class: "ed-text", "aria-label": "Текст стране", role: "textbox", "aria-multiline": "true" } },
@@ -20,13 +30,13 @@ export function Editor({ value, onChange, captions = {} }: Props) {
   if (!editor) return <div className="ed"><div className="ed-text ed-loading">Учитава се…</div></div>;
   return (
     <div className="ed">
-      <Toolbar editor={editor} />
+      <Toolbar editor={editor} onPhoto={onPhoto} />
       <EditorContent editor={editor} />
     </div>
   );
 }
 
-function Toolbar({ editor }: { editor: TiptapEditor }) {
+function Toolbar({ editor, onPhoto }: { editor: TiptapEditor; onPhoto?: () => void }) {
   const s = useEditorState({
     editor,
     selector: ({ editor: e }) => ({
@@ -57,6 +67,7 @@ function Toolbar({ editor }: { editor: TiptapEditor }) {
       <B on={s.quote} title="Цитат из књиге" label="❝ Цитат" act={() => run().toggleBlockquote().run()} />
       <B on={s.link || picking} title="Веза ка страни, кући или особи" label="🔗 Веза" act={() => setPicking((p) => !p)} />
       <B on={s.list} title="Листа" label="• Листа" act={() => run().toggleBulletList().run()} />
+      {onPhoto && <B title="Слика из регистра или нова" label="🖼 Слика" act={onPhoto} />}
       <B on={s.table} title="Табела" label="▦ Табела" act={() => (s.table ? run().deleteTable().run() : run().insertTable({ rows: 3, cols: 2, withHeaderRow: true }).run())} />
       <span className="ed-sep" />
       <B title="Поништи (Ctrl+Z)" label="↶ Поништи" disabled={!s.canUndo} act={() => run().undo().run()} />

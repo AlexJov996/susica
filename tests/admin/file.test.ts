@@ -70,3 +70,15 @@ test("blobSha matches git hash-object", () => {
   writeFileSync(join(dir, "f"), text);
   expect(blobSha(text)).toBe(execFileSync("git", ["hash-object", join(dir, "f")]).toString().trim());
 });
+
+test("changing the main picture rewrites only the hero line; removing it drops the line", () => {
+  const raw = real("wiki/zivot/dom-kulture.md");
+  const { fields, body } = splitFile(raw);
+  expect(fields.hero).toBe("jevtic/2-32.webp");
+  const changed = joinFile(raw, { fields: { ...fields, hero: "admin/dom-abc123.webp" }, body });
+  expect(raw.split("\n").filter((l, i) => l !== changed.split("\n")[i])).toEqual(["hero: jevtic/2-32.webp"]);
+  const removed = joinFile(raw, { fields: { ...fields, hero: null }, body });
+  expect(removed).toBe(raw.replace("hero: jevtic/2-32.webp\n", ""));
+  const added = joinFile(removed, { fields: { ...splitFile(removed).fields, hero: "jevtic/1-01.webp" }, body });
+  expect(matter(added).data.hero).toBe("jevtic/1-01.webp");
+});

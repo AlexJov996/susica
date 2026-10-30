@@ -38,7 +38,7 @@ async function guarded(fn: () => Promise<Result>): Promise<Result> {
 
 /** Save the form as the actor's draft of a page. Nothing on the site changes. */
 // the editor's document arrives as JSON text: Tiptap's objects are not plain enough for a server action argument
-export async function saveDraftAction(path: string, edit: { fields: Fields; doc: string }): Promise<Result> {
+export async function saveDraftAction(path: string, edit: { fields: Fields; doc: string }, { keep = false }: { keep?: boolean } = {}): Promise<Result> {
   return guarded(async () => {
     const actor = await currentActor();
     if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
@@ -49,7 +49,8 @@ export async function saveDraftAction(path: string, edit: { fields: Fields; doc:
     const edited = contentFor(own?.content ?? disk, disk, edit.fields, JSON.parse(edit.doc) as DocNode) ?? disk;
     const unsafe = unsafeMarkup(splitFile(edited).body);
     if (unsafe.length) return { ok: false, message: unsafe.join(" ") };
-    if (edited === disk && !own) return { ok: true, message: "Нема измена у односу на објављену страну." };
+    // `keep`: a picture is about to be uploaded into this draft, so it must exist even with the text unchanged
+    if (edited === disk && !own && !keep) return { ok: true, message: "Нема измена у односу на објављену страну." };
     // the page changed since the draft began: carry the author's change onto the new version
     const stale = own && own.baseSha !== blobSha(disk);
     const content = stale ? (own.base ? rebase(own.base, edited, disk) : null) : edited;

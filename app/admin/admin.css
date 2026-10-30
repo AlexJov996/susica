@@ -125,3 +125,20 @@ textarea.adm-field { min-height: 7em; resize: vertical; line-height: 1.5; }
 .adm-diff-text del { background: var(--red-soft); color: var(--red); text-decoration: line-through; text-decoration-thickness: 2px; }
 .adm-diff-text ins { background: var(--green-soft); color: var(--green); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 @media (max-width: 860px) { .adm-diff { grid-template-columns: 1fr; } }
+
+/* ── picture picker ──────────────────────────────────────────── */
+.pp { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); border: 0; border-radius: 14px; padding: 24px 28px; background: var(--card); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.pp::backdrop { background: rgba(12, 10, 8, .55); }
+.pp-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.pp-head h2 { margin: 0; }
+.pp-tabs { display: flex; gap: 6px; margin: 16px 0; border-bottom: 1px solid var(--line); }
+.pp-tabs button { font: 600 17px var(--font-text), sans-serif; padding: 10px 16px; border: 0; background: none; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
+.pp-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); }
+.pp-grid { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.pp-grid button { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; overflow: hidden; text-align: left; font: inherit; }
+.pp-grid button:hover { border-color: var(--gold); }
+.pp-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e9e1d4; }
+.pp-grid span { display: block; padding: 8px 10px; font-size: 15px; line-height: 1.35; color: var(--ink); }
+.hero-pick { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.hero-pick img { width: 180px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #e9e1d4; }
+@media (max-width: 860px) { .pp { padding: 18px 16px; } .pp-grid { grid-template-columns: repeat(2, 1fr); } .hero-pick img { width: 140px; } }

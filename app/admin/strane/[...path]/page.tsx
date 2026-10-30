@@ -10,7 +10,7 @@ import { blobSha, EDITABLE, splitFile } from "@/lib/admin/file";
 import { requireActor, when } from "@/lib/admin/guard";
 import { editableFiles } from "@/lib/admin/pages";
 import { canPreview, lockedFor } from "@/lib/admin/rules";
-import { openDraftFor } from "@/lib/admin/store";
+import { draftImages, openDraftFor } from "@/lib/admin/store";
 import { loadPhotos } from "@/lib/content/photos";
 
 type Props = { params: Promise<{ path: string[] }> };
@@ -58,7 +58,10 @@ export default async function IzmenaPage({ params }: Props) {
 
   const own = open && open.authorId === actor.id ? open : null;
   const { fields, body } = splitFile(own?.content ?? disk);
-  const captions = Object.fromEntries([...(await loadPhotos())].map(([f, m]) => [f, m.caption]));
+  const own_images = own ? await draftImages(own.id) : [];
+  const captions = { ...Object.fromEntries([...(await loadPhotos())].map(([f, m]) => [f, m.caption])), ...Object.fromEntries(own_images.map((i) => [i.file, i.caption])) };
+  const srcs = Object.fromEntries(own_images.map((i) => [i.file, `/api/admin/slika/${i.id}`]));
+  const heroAllowed = /^wiki\/(letopis|atar|crkva|zivot|ljudi)\/[^_/][^/]*\.md$/.test(path) || path === "wiki/crkva/_crkva.md";
   return (
     <main className="adm-main">
       {head}
@@ -73,7 +76,7 @@ export default async function IzmenaPage({ params }: Props) {
           <p style={{ margin: "6px 0 0" }}>Поправите шта треба и пошаљите поново.</p>
         </div>
       )}
-      <PageForm path={path} fields={fields} doc={toDoc(body)} draftId={own?.id} captions={captions} />
+      <PageForm path={path} fields={fields} doc={toDoc(body)} draftId={own?.id} captions={captions} srcs={srcs} heroAllowed={heroAllowed} />
     </main>
   );
 }
