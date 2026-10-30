@@ -128,3 +128,10 @@ test("founders under a house root are drawn as founders, their children one size
   expect(cls("Јован")).toMatch(/\bg0\b/);
   expect(cls("Јелена")).toMatch(/\bg1\b/);
 });
+
+test("a person's initial is decoration: the button's spoken name starts with the visible name", () => {
+  new GrowingTree(el, { data: people });
+  const b = el.querySelector<HTMLButtonElement>(".people button")!;
+  expect(b.querySelector(".face")!.getAttribute("aria-hidden")).toBe("true");
+  expect(b.getAttribute("aria-label")!.startsWith(b.querySelector(".nm")!.textContent!)).toBe(true);
+});

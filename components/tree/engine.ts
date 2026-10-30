@@ -146,6 +146,8 @@ export class GrowingTree {
       const face = document.createElement("span");
       face.className = "face";
       face.textContent = n.node.name[0] ?? "";
+      // the initial is a picture of the name; the spoken name is the name itself (it must start with the visible text)
+      face.setAttribute("aria-hidden", "true");
       const nm = document.createElement("span");
       nm.className = "nm";
       nm.textContent = n.node.name;
