@@ -52,3 +52,16 @@ test("a +N line must name someone who is in the tree", () => {
   expect(r.errors.join("\n")).toMatch(/Марија.*not in the tree/);
   expect(checkFamily("Проба.md", file(front, plus, "- +1 ГОРДАНА (1950): у прози"), row).status).toBe("ok");
 });
+
+test("a file with peopleByAdmins passes the count gate with that many more people", () => {
+  const four = good + "\n  - **Гордана** (2019–)";
+  expect(checkFamily("Проба.md", file(front, four), row).status).toBe("error");
+  expect(checkFamily("Проба.md", file(front + "\npeopleByAdmins: 1", four), row)).toEqual({ status: "ok", count: 4, errors: [] });
+});
+
+test("a year after 2005 but not in the future passes", () => {
+  const ok = "- **Велимир** (1918–1987) × Десанка (1916–1990)\n  - **Срђан** (1962–) × Верица (1971–)\n    - **Александар** (2019–)";
+  expect(checkFamily("Проба.md", file(front, ok), row).status).toBe("ok");
+  const future = ok.replace("2019", String(new Date().getFullYear() + 1));
+  expect(checkFamily("Проба.md", file(front, future), row).status).toBe("error");
+});
