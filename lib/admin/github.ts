@@ -4,9 +4,16 @@ import { blobSha } from "./file";
 
 export class ConflictError extends Error {}
 
+/**
+ * One file of a commit. `baseSha` a string: the file must still have that blob on main; `null`: it must not exist
+ * yet; `undefined`: written as is (the register, merged just before the commit).
+ */
+export type CommitFile = { path: string; content: string | Buffer; baseSha?: string | null };
+export type Author = { name: string; email: string };
+
 export interface GitHub {
   getFile(path: string): Promise<{ sha: string; text: string }>;
-  putFile(path: string, text: string, o: { baseSha: string; message: string; author: { name: string; email: string } }): Promise<{ commitSha: string }>;
+  commit(files: CommitFile[], o: { message: string; author: Author }): Promise<{ commitSha: string }>;
 }
 
 const API = "https://api.github.com";
@@ -23,16 +30,42 @@ export function githubContents(repo: string, token: string, branch = "main"): Gi
       const body = (await res.json()) as { sha: string; content: string };
       return { sha: body.sha, text: Buffer.from(body.content, "base64").toString("utf-8") };
     },
-    async putFile(path, text, { baseSha, message, author }) {
-      const res = await fetch(`${API}/repos/${repo}/contents/${encode(path)}`, {
-        method: "PUT",
-        headers: { ...headers, "Content-Type": "application/json" },
-        body: JSON.stringify({ message, content: Buffer.from(text, "utf-8").toString("base64"), sha: baseSha, branch, author }),
-      });
-      // 409: the branch moved; 422: the sha is not the file's current one
-      if (res.status === 409 || res.status === 422) throw new ConflictError(await res.text());
-      if (!res.ok) throw new Error(`GitHub: ${path} could not be written (${res.status} ${await res.text()})`);
-      return { commitSha: ((await res.json()) as { commit: { sha: string } }).commit.sha };
+    // Git Data API: check the guards against main's head, then blobs → tree → commit → move main (never forced)
+    async commit(files, { message, author }) {
+      const call = async (path: string, init?: { method: string; body: unknown }) => {
+        const res = await fetch(`${API}/repos/${repo}${path}`, init ? { method: init.method, headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(init.body) } : { headers, cache: "no-store" });
+        return res;
+      };
+      const json = async (res: Response, what: string) => {
+        if (!res.ok) throw new Error(`GitHub: ${what} failed (${res.status} ${await res.text()})`);
+        return res.json();
+      };
+      const head = ((await json(await call(`/git/ref/heads/${branch}`), "reading main")) as { object: { sha: string } }).object.sha;
+      const tree = ((await json(await call(`/git/commits/${head}`), "reading the head commit")) as { tree: { sha: string } }).tree.sha;
+      for (const f of files) {
+        if (f.baseSha === undefined) continue;
+        const res = await call(`/contents/${encode(f.path)}?ref=${head}`);
+        if (res.status === 404) {
+          if (f.baseSha === null) continue;
+          throw new ConflictError(`${f.path} no longer exists on ${branch}`);
+        }
+        const current = ((await json(res, `reading ${f.path}`)) as { sha: string }).sha;
+        if (f.baseSha === null) throw new ConflictError(`${f.path} already exists on ${branch}`);
+        if (current !== f.baseSha) throw new ConflictError(`${f.path} changed on ${branch}`);
+      }
+      const entries = [];
+      for (const f of files) {
+        const content = (typeof f.content === "string" ? Buffer.from(f.content, "utf-8") : f.content).toString("base64");
+        const blob = (await json(await call("/git/blobs", { method: "POST", body: { content, encoding: "base64" } }), `uploading ${f.path}`)) as { sha: string };
+        entries.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });
+      }
+      const newTree = (await json(await call("/git/trees", { method: "POST", body: { base_tree: tree, tree: entries } }), "writing the tree")) as { sha: string };
+      const commit = (await json(await call("/git/commits", { method: "POST", body: { message, tree: newTree.sha, parents: [head], author } }), "writing the commit")) as { sha: string };
+      const moved = await call(`/git/refs/heads/${branch}`, { method: "PATCH", body: { sha: commit.sha, force: false } });
+      // 422: main moved since the head was read (not a fast-forward)
+      if (moved.status === 422 || moved.status === 409) throw new ConflictError(await moved.text());
+      await json(moved, "moving main");
+      return { commitSha: commit.sha };
     },
   };
 }
@@ -44,11 +77,13 @@ export function githubStub(dir: string): GitHub {
       const text = await readFile(join(process.cwd(), path), "utf-8");
       return { sha: blobSha(text), text };
     },
-    async putFile(path, text, { message, author }) {
-      await mkdir(dir, { recursive: true });
-      const sha = blobSha(text + message);
-      await writeFile(join(dir, `${Date.now()}-${path.replace(/\//g, "__")}`), `# ${message}\n# author: ${author.name} <${author.email}>\n${text}`);
-      return { commitSha: sha };
+    async commit(files, { message, author }) {
+      const id = `${Date.now()}`;
+      const at = join(dir, id);
+      await mkdir(at, { recursive: true });
+      await writeFile(join(dir, `${id}.txt`), `# ${message}\n# author: ${author.name} <${author.email}>\n${files.map((f) => f.path).join("\n")}\n`);
+      for (const f of files) await writeFile(join(at, f.path.replace(/\//g, "__")), f.content);
+      return { commitSha: blobSha(id + message) };
     },
   };
 }

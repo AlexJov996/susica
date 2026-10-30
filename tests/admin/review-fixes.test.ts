@@ -75,7 +75,7 @@ let commits: string[];
 const deps = (over: Partial<PublishDeps> = {}): PublishDeps => ({
   getDraft: async () => ({ id: "1", path: PATH, baseSha: blobSha(disk), content: disk.replace("младићи.", "младићи. Ново."), authorId: "d", status: "WAITING", author: { name: "Ђорђе", email: "d@primer.rs" } }),
   setStatus: async () => undefined,
-  github: { getFile: async () => ({ sha: blobSha(disk), text: disk }), putFile: async (path) => (commits.push(path), { commitSha: "c0ffee" }) },
+  github: { getFile: async () => ({ sha: blobSha(disk), text: disk }), commit: async (files) => (commits.push(...files.map((f) => f.path)), { commitSha: "c0ffee" }) },
   sendMail: async () => undefined,
   validate: async () => [],
   today: () => "2026-11-02",

@@ -23,7 +23,10 @@ const deps = (): PublishDeps => ({
   setStatus: async (_id, _actor, action, extra = {}) => void statuses.push({ action, extra }),
   github: {
     getFile: async () => remote,
-    putFile: async (path, text, o) => (commits.push({ path, text, ...o }), { commitSha: "c0ffee" }),
+    commit: async (files, o) => {
+      for (const f of files) commits.push({ path: f.path, text: String(f.content), baseSha: f.baseSha as string, ...o });
+      return { commitSha: "c0ffee" };
+    },
   },
   sendMail: async (m) => void mails.push(m),
   validate: validateDraft,

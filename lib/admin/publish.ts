@@ -58,7 +58,7 @@ export async function publish(id: string, owner: Person, deps: PublishDeps): Pro
   const title = titleOf(draft);
   let commitSha: string;
   try {
-    ({ commitSha } = await deps.github.putFile(draft.path, text, { baseSha: draft.baseSha, message: `Садржај: ${title} — ${draft.author.name}, одобрио ${owner.name}`, author: { name: draft.author.name, email: draft.author.email } }));
+    ({ commitSha } = await deps.github.commit([{ path: draft.path, content: text, baseSha: draft.baseSha }], { message: `Садржај: ${title} — ${draft.author.name}, одобрио ${owner.name}`, author: { name: draft.author.name, email: draft.author.email } }));
   } catch (e) {
     if (e instanceof ConflictError) return { ok: false, message: stale };
     throw e;

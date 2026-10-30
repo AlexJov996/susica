@@ -93,7 +93,7 @@ function publishDeps(origin: string): PublishDeps {
     getDraft,
     setStatus,
     // resolved on use, so a return (which commits nothing) works without GitHub configured
-    github: { getFile: (p) => github().getFile(p), putFile: (...a) => github().putFile(...a) },
+    github: { getFile: (p) => github().getFile(p), commit: (...a) => github().commit(...a) },
     sendMail,
     validate: validateDraft,
     today: () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Belgrade" }),
