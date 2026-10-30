@@ -1,4 +1,4 @@
-import { readdir, readFile } from "node:fs/promises";
+import { listWikiDir, readWikiFile } from "./wikiFs";
 import { join } from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
@@ -19,7 +19,7 @@ export function hrefFor(collection: Collection, slug: string): string {
 }
 
 async function readPage<T extends BasePage>(collection: Collection, file: string): Promise<T> {
-  const raw = await readFile(file, "utf-8");
+  const raw = await readWikiFile(file);
   const { data, content } = matter(raw);
   for (const key of REQUIRED) {
     const v = data[key];
@@ -93,7 +93,7 @@ export async function loadCollection<T extends BasePage>(name: Collection, root:
   const dir = join(root, name);
   let files: string[];
   try {
-    files = (await readdir(dir)).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
+    files = (await listWikiDir(dir)).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === "ENOENT") return [];
     throw e;
@@ -118,7 +118,7 @@ export async function loadPage<T extends BasePage>(name: Collection, slug: strin
 
 async function readIntro(name: Collection, root: string) {
   const file = join(root, name, `_${name}.md`);
-  const { data, content } = matter(await readFile(file, "utf-8"));
+  const { data, content } = matter(await readWikiFile(file));
   if (!data.summary || !Array.isArray(data.sources) || !data.sources.length) throw new Error(`${file}: summary and sources are required`);
   return { file, data, bodyHtml: renderMarkdown(content.trim()) };
 }
@@ -140,7 +140,7 @@ export async function loadCrkvaIntro(root: string = WIKI_ROOT): Promise<CrkvaInt
 
 async function readRootFile(name: string, root: string) {
   const file = join(root, name);
-  const { data, content } = matter(await readFile(file, "utf-8"));
+  const { data, content } = matter(await readWikiFile(file));
   return { file, data, bodyMd: content.trim() };
 }
 

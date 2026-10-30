@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readWikiFile } from "./wikiFs";
 import { join } from "node:path";
 import matter from "gray-matter";
 
@@ -26,7 +26,7 @@ export function mergeRegister(previous: Map<string, PhotoMeta>, produced: PhotoM
 export async function loadPhotos(path: string = REGISTRY): Promise<Map<string, PhotoMeta>> {
   let raw: string;
   try {
-    raw = await readFile(path, "utf-8");
+    raw = await readWikiFile(path);
   } catch (e) {
     if ((e as NodeJS.ErrnoException).code === "ENOENT") return new Map();
     throw e;
