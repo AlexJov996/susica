@@ -8,7 +8,7 @@ import { headers } from "next/headers";
 import { currentActor } from "@/lib/admin/auth";
 import type { DocNode } from "@/lib/admin/doc";
 import { contentFor } from "@/lib/admin/edit";
-import { blobSha, EDITABLE, splitFile, type Fields } from "@/lib/admin/file";
+import { blobSha, EDITABLE, pageEditable, splitFile, type Fields } from "@/lib/admin/file";
 import { processUpload } from "@/lib/admin/images";
 import { rebase } from "@/lib/admin/rebase";
 import { specsFor, type Spec } from "@/lib/admin/schema";
@@ -16,7 +16,7 @@ import { valuesFromClient } from "@/lib/admin/values";
 import { parse } from "yaml";
 import { setRows } from "@/lib/admin/register";
 import { unsafeMarkup } from "@/lib/admin/safety";
-import { writeHouse, type Block, type TreePerson } from "@/lib/admin/tree";
+import { rebaseHouse, trustedPeople, writeHouse, type Block, type TreePerson } from "@/lib/admin/tree";
 import { github } from "@/lib/admin/github";
 import { sendMail } from "@/lib/admin/mail";
 import { publish, returnDraft, validateDraft, type PublishDeps } from "@/lib/admin/publish";
@@ -45,6 +45,7 @@ async function guarded(fn: () => Promise<Result>): Promise<Result> {
 /** Save the form as the actor's draft of a page. Nothing on the site changes. */
 // the editor's document arrives as JSON text: Tiptap's objects are not plain enough for a server action argument
 export async function saveDraftAction(path: string, edit: { fields: Fields; doc: string; values?: string }, { keep = false }: { keep?: boolean } = {}): Promise<Result> {
+  if (!pageEditable(path)) return { ok: false, message: "Ова страна се не може мењати овде." };
   return saveEdited(path, { keep }, (base, disk) => {
     // the type's data (6c): only keys this file's schema allows, coerced on the server
     let data: { values: Record<string, unknown>; specs: Spec[] } | undefined;
@@ -59,14 +60,20 @@ export async function saveDraftAction(path: string, edit: { fields: Fields; doc:
 /** Save a house's description and tree (6d) as the actor's draft of its family file. */
 export async function saveTreeAction(path: string, edit: { description: string; people: string }): Promise<Result> {
   if (!/^wiki\/families\//.test(path)) return { ok: false, message: "Ово није стабло." };
-  return saveEdited(path, {}, (base) => writeHouse(base, { description: JSON.parse(edit.description) as Block[], people: JSON.parse(edit.people) as TreePerson[] }));
+  // each kept line comes from the file on the server, never from the browser
+  return saveEdited(path, { rebaseWith: rebaseHouse }, (base) =>
+    writeHouse(base, { description: JSON.parse(edit.description) as Block[], people: trustedPeople(base, JSON.parse(edit.people) as TreePerson[]) }),
+  );
 }
 
 /**
  * The draft flow every editor shares: the actor's own draft or the published file is the base, `make` gives the new
  * text (an Error's message goes back to the admin), and a page changed since the draft began gets the edit carried over.
  */
-async function saveEdited(path: string, { keep = false }: { keep?: boolean }, make: (base: string, disk: string) => string): Promise<Result> {
+async function saveEdited(
+  path: string,
+  { keep = false, rebaseWith = rebase }: { keep?: boolean; rebaseWith?: (base: string, draft: string, disk: string) => string | null },
+  make: (base: string, disk: string) => string): Promise<Result> {
   return guarded(async () => {
     const actor = await currentActor();
     if (!actor) return { ok: false, message: "Пријава је истекла. Пријавите се поново." };
@@ -88,7 +95,7 @@ async function saveEdited(path: string, { keep = false }: { keep?: boolean }, ma
     if (edited === disk && !own && !keep) return { ok: true, message: "Нема измена у односу на објављену страну." };
     // the page changed since the draft began: carry the author's change onto the new version
     const stale = own && own.baseSha !== blobSha(disk);
-    const content = stale ? (own.base ? rebase(own.base, edited, disk) : null) : edited;
+    const content = stale ? (own.base ? rebaseWith(own.base, edited, disk) : null) : edited;
     if (content === null) return { ok: false, message: "Објављена страна се у међувремену променила баш на месту које сте мењали. Одбаците нацрт и унесите измену поново на новој верзији." };
     const draft = await saveDraft(actor, path, stale ? blobSha(disk) : (own?.baseSha ?? blobSha(disk)), content, stale ? disk : (own?.base ?? disk));
     revalidatePath("/admin", "layout");

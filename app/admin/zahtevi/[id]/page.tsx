@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Review } from "@/components/admin/Review";
-import { changedFields, changedValues, linkChanges, plainText, treeChanges, wordDiff, type Part } from "@/lib/admin/diff";
+import { changedFields, changedValues, linkChanges, outsideTree, plainText, treeChanges, wordDiff, type Part } from "@/lib/admin/diff";
 import { readHouse } from "@/lib/admin/tree";
 import { specsFor } from "@/lib/admin/schema";
 import { parse } from "yaml";
@@ -39,6 +39,7 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
   const data = changedValues(specsFor(draft.path, beforeData), beforeData, front(draft.content));
   const house = draft.path.startsWith("wiki/families/");
   const tree = house ? treeChanges(draft.path, published, draft.content) : null;
+  const outside = house ? outsideTree(published, draft.content) : [];
   // a house: the description is its text (the tree is listed person by person)
   const text = (t: string, body: string) => (house ? readHouse(t).description.map((b) => b.text).join("\n\n") : plainText(body));
   const parts = wordDiff(text(published, before.body), text(draft.content, after.body));
@@ -137,7 +138,13 @@ export default async function ZahtevPage({ params }: { params: Promise<{ id: str
       {tree && (
         <section>
           <h2>Стабло</h2>
-          {!tree.added.length && !tree.removed.length && !tree.changed.length && !tree.moved.length && <p className="adm-sub">Стабло није мењано.</p>}
+          {outside.length > 0 && (
+            <div className="adm-note err">
+              <b>Нацрт мења и део фајла који уређивач стабла не мења:</b>
+              <pre style={{ whiteSpace: "pre-wrap", margin: "8px 0 0" }}>{outside.join("\n")}</pre>
+            </div>
+          )}
+          {!tree.added.length && !tree.removed.length && !tree.changed.length && !tree.moved.length && !outside.length && <p className="adm-sub">Стабло није мењано.</p>}
           {tree.changed.length > 0 && (
             <>
               <p className="label">Промењено ({tree.changed.length})</p>

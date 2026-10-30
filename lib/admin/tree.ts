@@ -4,7 +4,7 @@
  * line keeps its bytes; a changed person gets a line in the wiki's form.
  */
 import { parse } from "yaml";
-import { declaredDifference } from "@/lib/parser/checkFamily";
+import { CAPITAL_WORD, declaredDifference, YEAR_MIN } from "@/lib/parser/checkFamily";
 import { parseBulletText } from "@/lib/parser/parseFamily";
 
 export type Block = { kind: "p" | "h"; text: string };
@@ -26,7 +26,6 @@ export type TreePerson = {
 
 const TREE_HEADINGS = [/породично\s+стабло\s*\(текстуални\s+приказ\)/i, /породично\s+стабло/i, /чланови\s+породице/i];
 const BULLET = /^(\s*)-\s+(.*)$/;
-const YEAR_MIN = 1500;
 
 /** The tree's bullet lines (line indices), by the parser's rules: the first heading by priority that has bullets. */
 function bulletLines(lines: string[]): number[] {
@@ -101,8 +100,11 @@ export function personLine(p: TreePerson): string {
   return `${"  ".repeat(c.depth)}- **${c.name}${nick}**${years(c.birth, c.death)}${spouse}${c.fallen ? " ⚔️" : ""}${c.note ? ` — ${c.note}` : ""}`;
 }
 
-/** Why this list cannot be written (Serbian, one line per problem); empty when it can. */
-export function treeErrors(people: TreePerson[]): string[] {
+/**
+ * Why this list cannot be written (Serbian, one line per problem); empty when it can. The same rules as the count
+ * gate at approval (years, a spouse merged into a name), so nothing the editor accepts fails there.
+ */
+export function treeErrors(people: TreePerson[], { doubleNames = false }: { doubleNames?: boolean } = {}): string[] {
   const errors: string[] = [];
   if (!people.length) return ["Стабло мора имати бар једну особу."];
   const now = new Date().getFullYear();
@@ -116,6 +118,10 @@ export function treeErrors(people: TreePerson[]): string[] {
       if (y !== null && (!Number.isInteger(y) || y < YEAR_MIN || y > now)) errors.push(`${who}: година ${y} није између ${YEAR_MIN} и ${now}.`);
     }
     if (!p.name) return;
+    const words = p.name.split(" ");
+    if (!doubleNames && !p.spouse && words.length >= 2 && words.every((w) => CAPITAL_WORD.test(w))) {
+      errors.push(`${who}: изгледа као име и супружник у истом пољу; супружника упишите у поље „Супружник“.`);
+    }
     // the tree's own syntax decides: what does not read back as itself cannot be written
     const back = fromLine(personLine({ ...p, depth: 0 }), 0, p.key);
     if (!same(back, p)) {
@@ -128,7 +134,7 @@ export function treeErrors(people: TreePerson[]): string[] {
 
 /** The file with this description and these people; everything else, and every unchanged line, stays as it was. */
 export function writeHouse(raw: string, edit: { description: Block[]; people: TreePerson[] }): string {
-  const errors = treeErrors(edit.people);
+  const errors = treeErrors(edit.people, { doubleNames: frontOf(raw).doubleNames === true });
   if (errors.length) throw new Error(errors.join(" "));
   let lines = raw.split("\n");
 
@@ -158,11 +164,50 @@ export function writeHouse(raw: string, edit: { description: Block[]; people: Tr
   return withAdminCount(lines.join("\n"), edit.people.length);
 }
 
+const frontOf = (raw: string) => (parse(/^---\n([\s\S]*?)\n---\n/.exec(raw)?.[1] ?? "") ?? {}) as Record<string, unknown>;
+
+/** Whether the file allows two-word first names (the count gate's `doubleNames`). */
+export const doubleNamesOf = (raw: string) => frontOf(raw).doubleNames === true;
+
+/**
+ * The people as the browser sent them, with each one's original line taken from the file on the server (by key),
+ * never from the browser: a kept line is the file's own, so nothing the owner cannot see rides along.
+ */
+export function trustedPeople(base: string, people: TreePerson[]): TreePerson[] {
+  const lines = new Map(readHouse(base).people.map((p) => [p.key, p.line]));
+  return people.map((p) => ({ ...p, line: lines.get(p.key) }));
+}
+
+const shape = (raw: string) => {
+  const h = readHouse(raw);
+  return JSON.stringify({ d: h.description, p: h.people.map(({ key: _k, line: _l, ...rest }) => rest) });
+};
+
+/**
+ * A tree draft carried onto the page as it is now: only when the tree and the description did not change on the
+ * published side (a parent is a position, so a line-by-line carry could hang a child under someone else); null
+ * otherwise, and the admin starts again from the new version.
+ */
+export function rebaseHouse(base: string, draft: string, disk: string): string | null {
+  if (base === disk) return draft;
+  if (shape(base) !== shape(disk)) return null;
+  return writeHouse(disk, readHouse(draft));
+}
+
+/** The file without its description, its tree and the lines the editor maintains: what a tree edit must not change. */
+export function houseSkeleton(raw: string): string {
+  const lines = raw.split("\n");
+  const drop = new Set(bulletLines(lines));
+  const range = descriptionRange(lines);
+  if (range) for (let i = range.from; i < range.to; i++) drop.add(i);
+  return lines.filter((l, i) => !drop.has(i) && !/^(updated|peopleByAdmins):/.test(l)).join("\n");
+}
+
 /** `peopleByAdmins`: how many people the admins added beyond the book's count, so the count gate still holds. */
 function withAdminCount(text: string, count: number): string {
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!m) return text;
-  const data = (parse(m[1]) ?? {}) as Record<string, unknown>;
+  const data = frontOf(text);
   if (typeof data.peopleInDrawing !== "number") return text;
   const want = count - (data.peopleInDrawing + declaredDifference(text.slice(m[0].length)));
   const have = typeof data.peopleByAdmins === "number" ? data.peopleByAdmins : 0;

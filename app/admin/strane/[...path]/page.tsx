@@ -6,7 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import { DiscardButton } from "@/components/admin/DiscardButton";
 import { PageForm } from "@/components/admin/PageForm";
 import { TreeForm } from "@/components/admin/TreeForm";
-import { readHouse } from "@/lib/admin/tree";
+import { doubleNamesOf, readHouse } from "@/lib/admin/tree";
 import { toDoc } from "@/lib/admin/doc";
 import { blobSha, EDITABLE, splitFile } from "@/lib/admin/file";
 import { requireActor, when } from "@/lib/admin/guard";
@@ -84,7 +84,7 @@ export default async function IzmenaPage({ params }: Props) {
       <main className="adm-main">
         {head}
         {notices}
-        <TreeForm path={path} description={description} people={people} draftId={own?.id} />
+        <TreeForm path={path} description={description} people={people} draftId={own?.id} doubleNames={doubleNamesOf(own?.content ?? disk)} />
       </main>
     );
   }

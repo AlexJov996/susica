@@ -8,15 +8,15 @@ import { DescriptionEditor } from "./DescriptionEditor";
 import { TreeEditor } from "./TreeEditor";
 import { useDraftFlow } from "./useDraftFlow";
 
-type Props = { path: string; description: Block[]; people: TreePerson[]; draftId?: string };
+type Props = { path: string; description: Block[]; people: TreePerson[]; draftId?: string; doubleNames?: boolean };
 
 /** One house: its description and its tree, with the three steps of the draft flow. */
-export function TreeForm({ path, description: initialDescription, people: initialPeople, draftId: initialId }: Props) {
+export function TreeForm({ path, description: initialDescription, people: initialPeople, draftId: initialId, doubleNames }: Props) {
   const [description, setDescription] = useState(initialDescription);
   const [people, setPeople] = useState(initialPeople);
   const flow = useDraftFlow({ initialId, save: () => saveTreeAction(path, { description: JSON.stringify(description), people: JSON.stringify(people) }) });
   const { draftId, result, pending, dirty, setDirty, onSave, onPreview, onSubmit } = flow;
-  const errors = treeErrors(people);
+  const errors = treeErrors(people, { doubleNames });
   const blocked = errors.length > 0;
 
   return (

@@ -25,6 +25,11 @@ export function EDITABLE(path: string): boolean {
   return /^wiki\/(letopis|atar|crkva|zivot|ljudi|dokumenti|spomen|brojevi)\/[^/_][^/]*\.md$/.test(p);
 }
 
+/** A file the page editor (text and data) may save: every editable file but the houses, which only the tree editor writes. */
+export function pageEditable(path: string): boolean {
+  return EDITABLE(path) && !path.startsWith("wiki/families/");
+}
+
 /** Git's blob id of a text (what `git hash-object` prints): the sha GitHub reports for a file. */
 export function blobSha(text: string | Buffer): string {
   const bytes = typeof text === "string" ? Buffer.from(text, "utf-8") : text;

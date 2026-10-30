@@ -1,9 +1,9 @@
-import { diffArrays, diffWordsWithSpace } from "diff";
+import { diffArrays, diffLines, diffWordsWithSpace } from "diff";
 import { personSlugs } from "@/lib/data/people";
 import { familyRow } from "@/lib/data/source";
 import type { Fields } from "./file";
 import type { Spec } from "./schema";
-import { readHouse, type TreePerson } from "./tree";
+import { houseSkeleton, readHouse, type TreePerson } from "./tree";
 
 export type Part = { op: "=" | "+" | "-"; text: string };
 
@@ -182,4 +182,11 @@ export function treeChanges(path: string, before: string, after: string): { adde
   const now = new Set(addresses(path, after));
   out.gone = addresses(path, before).filter((x) => !now.has(x));
   return out;
+}
+
+/** Lines a house draft changes outside its description and its tree (none, from the tree editor): `- old` / `+ new`. */
+export function outsideTree(before: string, after: string): string[] {
+  return diffLines(houseSkeleton(before), houseSkeleton(after))
+    .filter((d) => d.added || d.removed)
+    .flatMap((d) => d.value.split("\n").filter((l) => l.trim()).map((l) => `${d.added ? "+" : "-"} ${l}`));
 }
