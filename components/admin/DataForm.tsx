@@ -3,11 +3,21 @@
 import { useState } from "react";
 import { addRecord, moveItem, removeItem } from "@/lib/admin/records";
 import type { ScalarSpec, Spec } from "@/lib/admin/schema";
+import { CoordsPicker } from "./CoordsPicker";
 import { TableEditor } from "./TableEditor";
+import type { Point } from "@/lib/admin/coords";
 import { TargetInput } from "./TargetInput";
 
 type Values = Record<string, unknown>;
-type Props = { specs: Spec[]; values: Values; onChange: (v: Values) => void; onPhoto?: (pick: (file: string) => void) => void; photoSrc?: (file: string) => string };
+type Props = {
+  specs: Spec[];
+  values: Values;
+  onChange: (v: Values) => void;
+  onPhoto?: (pick: (file: string) => void) => void;
+  photoSrc?: (file: string) => string;
+  /** A place of the land: its name and the other places, drawn faintly on the sketch. */
+  map?: { title: string; others: { slug: string; title: string; coords: Point }[] };
+};
 
 const str = (v: unknown) => (v === null || v === undefined ? "" : String(v));
 
@@ -98,7 +108,7 @@ function Records({ spec, value, set, ...rest }: { spec: Extract<Spec, { kind: "r
 }
 
 /** Every field of a page's data, by its schema (lib/admin/schema.ts). */
-export function DataForm({ specs, values, onChange, onPhoto, photoSrc }: Props) {
+export function DataForm({ specs, values, onChange, onPhoto, photoSrc, map }: Props) {
   const set = (key: string) => (v: unknown) => onChange({ ...values, [key]: v });
   return (
     <div className="df">
@@ -113,14 +123,7 @@ export function DataForm({ specs, values, onChange, onPhoto, photoSrc }: Props) 
           ) : s.kind === "records" ? (
             <Records spec={s} value={(values[s.key] as Record<string, unknown>[]) ?? []} set={set(s.key)} onPhoto={onPhoto} photoSrc={photoSrc} />
           ) : s.kind === "coords" ? (
-            <span className="df-coords">
-              {[0, 1].map((k) => (
-                <label key={k}>
-                  {k ? "одозго" : "слева"} %
-                  <input className="adm-field df-short" inputMode="decimal" value={str((values[s.key] as unknown[] | null)?.[k])} onChange={(e) => set(s.key)([0, 1].map((j) => (j === k ? e.target.value : ((values[s.key] as unknown[] | null)?.[j] ?? ""))))} />
-                </label>
-              ))}
-            </span>
+            <CoordsPicker value={(values[s.key] as Point | null) ?? null} onChange={set(s.key)} others={map?.others} title={map?.title} />
           ) : s.kind === "table" ? (
             <TableEditor value={(values.table as Record<string, unknown>) ?? {}} onChange={set("table")} />
           ) : (

@@ -7,6 +7,7 @@ import { DiscardButton } from "@/components/admin/DiscardButton";
 import { PageForm } from "@/components/admin/PageForm";
 import { TreeForm } from "@/components/admin/TreeForm";
 import { doubleNamesOf, readHouse } from "@/lib/admin/tree";
+import { adminPlaces } from "@/lib/admin/atar";
 import { toDoc } from "@/lib/admin/doc";
 import { blobSha, EDITABLE, splitFile } from "@/lib/admin/file";
 import { requireActor, when } from "@/lib/admin/guard";
@@ -96,11 +97,13 @@ export default async function IzmenaPage({ params }: Props) {
   const front = (parse(/^---\n([\s\S]*?)\n---/.exec(own?.content ?? disk)?.[1] ?? "") ?? {}) as Record<string, unknown>;
   const specs = specsFor(path, front);
   const heroAllowed = /^wiki\/(letopis|atar|crkva|zivot|ljudi)\/[^_/][^/]*\.md$/.test(path) || path === "wiki/crkva/_crkva.md";
+  // a place of the land: its position is picked on the sketch, among the others
+  const map = specs.some((x) => x.kind === "coords") ? { title: fields.title ?? file.title, others: (await adminPlaces()).filter((p) => p.path !== path) } : undefined;
   return (
     <main className="adm-main">
       {head}
       {notices}
-      <PageForm path={path} fields={fields} doc={toDoc(body)} draftId={own?.id} captions={captions} srcs={srcs} heroAllowed={heroAllowed} specs={specs} values={readValues(specs, front)} />
+      <PageForm map={map} path={path} fields={fields} doc={toDoc(body)} draftId={own?.id} captions={captions} srcs={srcs} heroAllowed={heroAllowed} specs={specs} values={readValues(specs, front)} />
     </main>
   );
 }

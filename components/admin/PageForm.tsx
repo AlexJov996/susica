@@ -25,10 +25,12 @@ type Props = {
   /** The page type's own data (6c): its schema and the values the form starts from. */
   specs: Spec[];
   values: Record<string, unknown>;
+  /** A place of the land: the other places, for the position picker. */
+  map?: { title: string; others: { slug: string; title: string; coords: [number, number] }[] };
 };
 
 /** Title, short description, text and sources of one page, with the three steps of the draft flow. */
-export function PageForm({ path, fields: initial, doc: initialDoc, draftId: initialId, captions: initialCaptions, srcs: initialSrcs, heroAllowed, specs, values: initialValues }: Props) {
+export function PageForm({ path, fields: initial, doc: initialDoc, draftId: initialId, captions: initialCaptions, srcs: initialSrcs, heroAllowed, specs, values: initialValues, map }: Props) {
   const [values, setValues] = useState(initialValues);
   const [photoFor, setPhotoFor] = useState<((file: string) => void) | null>(null);
   const [fields, setFields] = useState(initial);
@@ -76,6 +78,7 @@ export function PageForm({ path, fields: initial, doc: initialDoc, draftId: init
             <h2 id="podaci">Подаци</h2>
             <DataForm
               specs={specs}
+              map={map}
               values={values}
               onChange={(v) => (setValues(v), setDirty(true))}
               photoSrc={(f) => srcs[f] ?? `/photos/${f}`}
