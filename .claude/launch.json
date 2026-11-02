@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "susica-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev"
+      ],
+      "port": 3000,
+      "env": {
+        "SITE_ACCESS_DISABLED": "1"
+      }
+    },
+    {
+      "name": "susica-admin-dev",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "set -a; . ./.env.dev; set +a; export MAIL_OUTBOX='/Users/aleksandarjovanovic/PhpstormProjects/susica/.superpowers/sdd/2026-10-30-admin-faza-6d-stabla/outbox' GITHUB_STUB_DIR='/Users/aleksandarjovanovic/PhpstormProjects/susica/.superpowers/sdd/2026-10-30-admin-faza-6d-stabla/commits' ADMIN_SESSION_SECRET=local-dev-secret-local-dev-secret-0123 ADMIN_OWNER_EMAIL=urednik@primer.rs GITHUB_REPO= ; exec pnpm exec next dev -p 3300"
+      ],
+      "port": 3300
+    }
+  ]
+}
