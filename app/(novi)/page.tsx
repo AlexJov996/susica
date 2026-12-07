@@ -19,7 +19,7 @@ export default async function HomePage() {
     onHome.map(async (t) => ({ year: t.slug.slice(0, 4), yearLabel: t.yearLabel, title: t.title, summary: t.summary, href: `/letopis/${t.slug}`, photo: await getPhoto(t.hero) })),
   );
   const popisi = brojevi.find((b) => b.slug === "popisi");
-  const [hero, krstic, jevtic] = await Promise.all([getPhoto("jevtic/1-05.webp"), getPhoto("krstic/korica.webp"), getPhoto("jevtic/1-01.webp")]);
+  const [hero, krstic, jevtic, milic] = await Promise.all([getPhoto("jevtic/1-05.webp"), getPhoto("krstic/korica.webp"), getPhoto("jevtic/1-01.webp"), getPhoto("milic/korica.webp")]);
   const [site, atar, crkva] = await Promise.all([getSite(), loadAtarIntro(), loadCrkvaIntro()]);
   const places = homePlaces(mapPlaces(site), tacke.map((t) => t.places ?? []));
   // the church in three pictures: the rebuilt iconostasis, the old oaks, the fresco
@@ -40,7 +40,7 @@ export default async function HomePage() {
       <Atar places={places} summary={atar.summary} />
       <Crkva photos={crkvaPhotos} summary={crkva.summary} />
       {popisi && <Census popisi={censusRows(popisi)} istaknuto={popisi.istaknuto} />}
-      <FromBooks krstic={krstic} jevtic={jevtic} />
+      <FromBooks krstic={krstic} jevtic={jevtic} milic={milic} />
     </>
   );
 }

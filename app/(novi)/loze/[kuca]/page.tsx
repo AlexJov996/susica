@@ -8,12 +8,14 @@ import { Sources } from "@/components/page/Sources";
 import { GrowingTree } from "@/components/tree/GrowingTree";
 import { Lineage } from "@/components/tree/Lineage";
 import { MembersFold } from "@/components/tree/MembersFold";
+import { MilicRecords } from "@/components/tree/MilicRecords";
 import { loadHouse, loadHouses } from "@/lib/data/houses";
 import { autolink } from "@/lib/links/autolink";
 import type { KudaDaljeItem } from "@/lib/links/site";
 import { getSite } from "@/lib/links/site";
 import { buildHouseTree, displayName, houseParagraphs, paragraphsHtml, plural } from "@/lib/tree/build";
 import { CLANS, generations, groupHouses, houseTitle } from "@/lib/tree/clans";
+import { MILIC_BOOK, parseRecords, recordPages } from "@/lib/tree/records";
 
 type Props = { params: Promise<{ kuca: string }> };
 
@@ -45,7 +47,9 @@ export default async function HousePage({ params }: Props) {
   const named = description.links.map((k) => site.registry.byKey(k)).find((e) => e?.kind === "person");
   if (named) more.push({ href: named.href, title: named.title, why: "iz-teksta" });
   const title = houseTitle(house);
-  const sources = [`Крста Г. Крстић, „Сушица код Грачанице“, 1998${house.treeNumber ? `, стабло ${house.treeNumber}` : ""}`];
+  const sources = house.treeNumber ? [`Крста Г. Крстић, „Сушица код Грачанице“, 1998, стабло ${house.treeNumber}`] : [];
+  const milicPages = recordPages(parseRecords(house.records));
+  if (milicPages) sources.push(`${MILIC_BOOK}, ${milicPages}`);
 
   return (
     <article>
@@ -69,6 +73,7 @@ export default async function HousePage({ params }: Props) {
             <Lineage data={tree} />
           </MembersFold>
         </section>
+        <MilicRecords records={house.records} registry={site.registry} />
         <Sources sources={sources} />
         <MentionedIn refs={site.backlinks.get(key) ?? []} />
         <NextPrev

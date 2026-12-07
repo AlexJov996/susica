@@ -53,6 +53,6 @@ test("family files are listed and lead to their house", async () => {
   expect(hrefForPath("wiki/families/Андрејевић-Трајка.md", "")).toBe("/loze/andrejevic-trajka");
   const files = await editableFiles();
   const houses = files.filter((f) => f.section === "Стабла");
-  expect(houses).toHaveLength(35);
+  expect(houses).toHaveLength(36);
   expect(houses.find((f) => f.path === KRSTIC)?.title).toMatch(/^Породица Крстић/);
 });

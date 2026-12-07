@@ -37,6 +37,8 @@ export interface House {
   clan: string;
   founderName: string | null;
   description: string | null;
+  /** Милић 2024 records of this house (lib/tree/records.ts), null when the book has none. */
+  records: string | null;
   treeNumber: number | null;
   pdfPages: string | null;
   people: HousePerson[];

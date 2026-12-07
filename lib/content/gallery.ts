@@ -17,6 +17,7 @@ const GROUPS: { key: string; title: string; match: RegExp; files?: (file: string
   { key: "4p", title: "Прилози и документа", match: /Јевтић 2020, део 4/, files: (f) => num(f) >= APPENDIX },
   { key: "5", title: "Фото-прилог", match: /фото-прилог/ },
   { key: "krstic", title: "Из књиге Крсте Г. Крстића", match: /Крстић 1998/ },
+  { key: "milic", title: "Из књиге Радована С. Милића", match: /Милић 2024/ },
 ];
 
 export type GalleryPhoto = PhotoMeta & { usedIn: { href: string; title: string }[] };

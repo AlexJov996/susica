@@ -26,6 +26,8 @@ export interface ParsedFamily {
   founderName: string | null;
   story: string | null;
   description: string | null;
+  /** „## Записи Радована Милића“: the house's records from Милић 2024, verbatim (lib/tree/records.ts). */
+  records: string | null;
   treeNumber: number | null;
   clan: string | null;
   pdfPages: string | null;
@@ -265,6 +267,10 @@ export function parseFamilyMarkdown(filename: string, raw: string): ParsedFamily
   const descMatch = content.match(/##\s*Опис[^\n]*\n+([\s\S]*?)(?=\n##\s|$)/);
   if (descMatch) description = descMatch[1].trim();
 
+  // ## Записи Радована Милића — the records of the third book, one paragraph each
+  const recordsMatch = content.match(/##\s*Записи Радована Милића[^\n]*\n+([\s\S]*?)(?=\n##\s|$)/);
+  const records = recordsMatch ? recordsMatch[1].trim() || null : null;
+
   // ## Родоначелник (legacy) intro
   let story: string | null = null;
   const storyMatch = content.match(/##\s*Родоначелник[^\n]*\n+([\s\S]*?)(?=\n##\s|$)/);
@@ -330,6 +336,7 @@ export function parseFamilyMarkdown(filename: string, raw: string): ParsedFamily
     founderName,
     story,
     description,
+    records,
     treeNumber,
     clan,
     pdfPages,

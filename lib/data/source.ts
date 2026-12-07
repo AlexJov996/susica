@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { listWikiDir, perOverlay, readWikiFile } from "@/lib/content/wikiFs";
 import { parseClanIndex, resolveClan } from "@/lib/parser/parseClanIndex";
+import { byTree } from "@/lib/parser/fileSlugs";
 import { parseFamilyMarkdown } from "@/lib/parser/parseFamily";
 
 /** One house with every person, in the shape both loaders read (Prisma rows, or the same rows built from the wiki). */
@@ -12,6 +13,7 @@ export interface FamilyRow {
   clan: string;
   founderName: string | null;
   description: string | null;
+  records: string | null;
   treeNumber: number | null;
   pdfPages: string | null;
   people: {
@@ -21,8 +23,6 @@ export interface FamilyRow {
   }[];
 }
 
-const byTree = (a: FamilyRow["people"][number], b: FamilyRow["people"][number]) =>
-  a.generation - b.generation || a.siblingOrder - b.siblingOrder || a.name.localeCompare(b.name, "sr");
 
 /** The houses read from wiki/families (sorted by file name, one parser), through the draft overlay when there is one. */
 export async function familiesFromWiki(root = join(process.cwd(), "wiki")): Promise<FamilyRow[]> {
@@ -43,7 +43,7 @@ export function familyRow(file: string, text: string, clanOf: (clan: string | nu
   const id = (t: number) => `${p.slug}#${t}`;
   return {
     id: p.slug, slug: p.slug, surname: p.surname, branch: p.branch ?? null, clan: clanOf(p.clan),
-    founderName: p.founderName ?? null, description: p.description ?? null, treeNumber: p.treeNumber ?? null, pdfPages: p.pdfPages ?? null,
+    founderName: p.founderName ?? null, description: p.description ?? null, records: p.records ?? null, treeNumber: p.treeNumber ?? null, pdfPages: p.pdfPages ?? null,
     people: p.people
       .map((x) => ({
         id: id(x.tempId), name: x.name, nickname: x.nickname ?? null, spouseName: x.spouseName ?? null, spouseBirth: x.spouseBirth ?? null,

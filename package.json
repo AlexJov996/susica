@@ -17,8 +17,11 @@
     "extract:books": "tsx scripts/extract-books.ts",
     "tree:crops": "tsx scripts/tree-crops.ts",
     "tree:preview": "tsx scripts/tree-preview.ts",
+    "tree:people": "tsx scripts/tree-people.ts",
     "check:families": "tsx scripts/check-families.ts",
-    "db:export": "tsx scripts/export-families.ts"
+    "db:export": "tsx scripts/export-families.ts",
+    "loze:export": "tsx scripts/export-loze.ts",
+    "zapisi:pages": "tsx scripts/zapisi-pages.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.95.2",

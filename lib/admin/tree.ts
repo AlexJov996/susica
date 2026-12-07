@@ -5,6 +5,7 @@
  */
 import { parse } from "yaml";
 import { CAPITAL_WORD, declaredDifference, YEAR_MIN } from "@/lib/parser/checkFamily";
+import { fileSlugs } from "@/lib/parser/fileSlugs";
 import { parseBulletText } from "@/lib/parser/parseFamily";
 
 export type Block = { kind: "p" | "h"; text: string };
@@ -161,7 +162,32 @@ export function writeHouse(raw: string, edit: { description: Block[]; people: Tr
     lines = [...lines.slice(0, range.from), "", ...(text ? [...text.split("\n"), ""] : []), ...lines.slice(range.to)];
   }
 
-  return withAdminCount(lines.join("\n"), edit.people.length);
+  return relinkRecords(raw, withAdminCount(lines.join("\n"), edit.people.length), edit.people);
+}
+
+/**
+ * A person's URL slug follows their name, birth year and namesakes, so a tree edit can move people who were not
+ * touched (a second Новица makes the first one „novica-1950“). The records of Милић 2024 at the end of the file
+ * link people by slug (lib/tree/records.ts): they follow each person to the new slug, and lose the link when the
+ * person is gone. Nothing else in the file changes.
+ */
+export function relinkRecords(before: string, after: string, people: TreePerson[]): string {
+  const h = after.search(/^##\s*Записи Радована Милића/m);
+  if (h < 0) return after;
+  const oldSlug = fileSlugs(before);
+  const newSlug = fileSlugs(after);
+  const byKey = new Map(people.map((p, j) => [p.key, newSlug.get(j) ?? null]));
+  const moved = new Map<string, string | null>();
+  readHouse(before).people.forEach((p, i) => {
+    const from = oldSlug.get(i);
+    if (from) moved.set(from, byKey.has(p.key) ? byKey.get(p.key)! : null);
+  });
+  const records = after.slice(h).replace(/\[\[([a-z0-9-]+)\/([a-z0-9-]+)\|([^\]]+)\]\]/g, (m, house: string, slug: string, label: string) => {
+    if (!moved.has(slug)) return m;
+    const to = moved.get(slug);
+    return to ? `[[${house}/${to}|${label}]]` : label;
+  });
+  return after.slice(0, h) + records;
 }
 
 const frontOf = (raw: string) => (parse(/^---\n([\s\S]*?)\n---\n/.exec(raw)?.[1] ?? "") ?? {}) as Record<string, unknown>;

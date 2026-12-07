@@ -8,7 +8,7 @@ import { generations, groupHouses, houseTitle } from "@/lib/tree/clans";
 
 export const metadata: Metadata = {
   title: "Лозе",
-  description: "Родословна стабла сушичких кућа из књиге Крсте Г. Крстића, свака особа са својом страном.",
+  description: "Родословна стабла сушичких кућа из књиге Крсте Г. Крстића, допуњена записима Радована С. Милића, свака особа са својом страном.",
 };
 
 export default async function LozePage() {
@@ -20,7 +20,7 @@ export default async function LozePage() {
       <Breadcrumbs items={[{ href: "/", label: "Сушица" }, { label: "Лозе" }]} />
       <h1 className="max-w-[16ch] text-[clamp(2.75rem,6vw,5.5rem)]">{houseCount} {plural(houseCount, "кућа", "куће", "кућа")}, {people} {plural(people, "име", "имена", "имена")}</h1>
       <p className="mt-6 max-w-[52ch] text-[1.25rem] leading-[1.45]">
-        Родословна стабла из књиге Крсте Г. Крстића. Отворите кућу и стабло ће израсти, колено по колено; свака особа води на своју страну.
+        Родословна стабла из књиге Крсте Г. Крстића (1998), допуњена и исправљена по записима Радована С. Милића (2024). Отворите кућу и стабло ће израсти, колено по колено; свака особа води на своју страну.
       </p>
       <nav aria-label="Родови" className="mt-10 flex flex-wrap gap-2">
         {groups.map((g) => (

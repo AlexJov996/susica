@@ -19,7 +19,7 @@ test("the form shows each value of a letopis point and a memorial group", () => 
   expect(html).toContain("Места у атару");
   const s = load("wiki/spomen/1999.md");
   const names = renderToString(<DataForm specs={s.specs} values={s.values} onChange={() => {}} />);
-  expect(names).toContain('value="Јовановић Драган"');
+  expect(names).toContain('value="Микић Зоран"');
   expect(names).toContain("Додај");
 });
 

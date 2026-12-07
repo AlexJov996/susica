@@ -10,8 +10,8 @@ test("the houses come from the wiki without SITE_DATA", async () => {
   vi.stubEnv("SITE_DATA", "");
   const { loadHouses } = await import("@/lib/data/houses");
   const houses = await loadHouses();
-  expect(houses).toHaveLength(35);
-  expect(houses.reduce((a, h) => a + h.people.length, 0)).toBe(1654);
+  expect(houses).toHaveLength(36);
+  expect(houses.reduce((a, h) => a + h.people.length, 0)).toBe(1884); // 1654 from Krstić, then Милић 2024 (2026-12-03): new people in the trees and the house Петровић
   const krstic = houses.find((h) => h.slug === "krstic")!;
   expect(krstic.surname).toBe("Крстић");
   expect(krstic.people.some((p) => p.slug === "milutin" && p.birthYear === 1934)).toBe(true);
@@ -41,4 +41,17 @@ test("a draft of a family file changes the houses inside withOverlay only", asyn
     expect((await loadPeopleIndex()).people.some((p) => p.slug.startsWith("milutinko"))).toBe(true);
   });
   expect(named(await loadHouses())).toHaveLength(0);
+});
+
+test("the tree editor's slugs (lib/parser/fileSlugs) are the slugs the pages use, for every house", async () => {
+  const { readdirSync, readFileSync: read } = await import("node:fs");
+  const { fileSlugs } = await import("@/lib/parser/fileSlugs");
+  const { slugify } = await import("@/lib/parser/slugify");
+  const { loadHouses } = await import("@/lib/data/houses");
+  const houses = new Map((await loadHouses()).map((h) => [h.slug, h]));
+  for (const f of readdirSync("wiki/families").filter((f) => f.endsWith(".md") && f !== "_index.md")) {
+    const house = houses.get(slugify(f.replace(/\.md$/, "")))!;
+    const bySlug = [...fileSlugs(read(`wiki/families/${f}`, "utf-8")).values()].sort();
+    expect(bySlug, f).toEqual(house.people.map((p) => p.slug).sort());
+  }
 });

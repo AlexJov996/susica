@@ -6,5 +6,5 @@ export const person = (p: Partial<HousePerson> & { id: string; name: string }): 
 });
 
 export const house = (people: HousePerson[], over: Partial<House> = {}): House => ({
-  slug: "h", surname: "Андрејевић", branch: null, clan: "RAJKOVCANI", founderName: null, description: null, treeNumber: null, pdfPages: null, people, ...over,
+  slug: "h", surname: "Андрејевић", branch: null, clan: "RAJKOVCANI", founderName: null, description: null, records: null, treeNumber: null, pdfPages: null, people, ...over,
 });

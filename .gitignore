@@ -43,6 +43,9 @@ prisma/*.db-journal
 
 # Source PDF (too large for GitHub, derived data is in wiki/)
 knjige/Susica.pdf
+# Записи о српским породицама (2024): phone scans, ~450 MB, joined into knjige/Zapisi.pdf
+knjige/Zapisi.pdf
+knjige/zapisi o srpskim porodicama/
 
 # PDF reprint pipeline working data (multi-GB: source PDF, rasters, OCR text, figures)
 # The scripts that produce it are committed; the output is not.

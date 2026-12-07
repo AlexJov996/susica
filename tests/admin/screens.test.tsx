@@ -13,7 +13,7 @@ const nebojsa: Actor = { id: "n", role: "EDITOR" };
 
 test("the pages list shows each editable file once with its state", async () => {
   const files = await editableFiles();
-  expect(files.length).toBe(110 + 8 + 8 + 1 + 35); // 6c: memorial groups, number tables, the glossary; 6d: the houses
+  expect(files.length).toBe(110 + 8 + 8 + 1 + 36); // 6c: memorial groups, number tables, the glossary; 6d: the houses (35 of Krstić, Петровић from Милић 2024)
   expect(new Set(files.map((f) => f.path)).size).toBe(files.length);
   expect(files.find((f) => f.path === "wiki/atar/_atar.md")).toMatchObject({ section: "Атар", title: "Атар — увод" });
   expect(files.find((f) => f.path === "wiki/zivot/dom-kulture.md")).toMatchObject({ section: "Живот", title: "Дом културе" });

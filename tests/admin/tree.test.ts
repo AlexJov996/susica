@@ -15,7 +15,7 @@ const person = (o: Partial<TreePerson>): TreePerson => ({ key: "n1", depth: 0, n
 const changed = (a: string, b: string) => diffLines(a, b).filter((d) => d.added || d.removed);
 
 test("every family file reads and writes back to the same bytes", () => {
-  expect(FILES).toHaveLength(35);
+  expect(FILES).toHaveLength(36);
   for (const p of FILES) expect(writeHouse(read(p), readHouse(read(p))), p).toBe(read(p));
 });
 
@@ -84,4 +84,14 @@ test("names that the tree syntax cannot hold are refused", () => {
 
 test("a grandchild born in 2019 is accepted", () => {
   expect(treeErrors([person({ birth: 1950 }), person({ key: "n2", depth: 1, name: "Ана", birth: 2019, spouse: "Марко", note: "живи у Београду", fallen: false })])).toEqual([]);
+});
+
+test("an edit that moves a person's slug carries the Милић record link along; a removed person loses the link", () => {
+  const raw = `---\ntitle: "Породица Проба"\n---\n\n## Породично стабло (текстуални приказ)\n\n- **Кита** (1870–1947)\n  - **Новица** (1950–)\n  - **Благоје** (1894–1971)\n\n## Записи Радована Милића\n\n**[[proba/novica|ПРОБА Кита Новица]]** (1950). {стр. 1}\n\n**[[proba/blagoje|ПРОБА Кита Благоје]]** (1894). {стр. 2}\n`;
+  const h = readHouse(raw);
+  const people: TreePerson[] = [...h.people.filter((p) => p.name !== "Благоје"), { ...h.people[1], key: "new", line: undefined, birth: 1960 }];
+  const out = writeHouse(raw, { ...h, people });
+  expect(out).toContain("**[[proba/novica-1950|ПРОБА Кита Новица]]** (1950). {стр. 1}");
+  expect(out).toContain("**ПРОБА Кита Благоје** (1894). {стр. 2}");
+  expect(out.split("## Записи")[0]).toBe(writeHouse(raw.split("## Записи")[0], { ...h, people }).split("## Записи")[0]);
 });

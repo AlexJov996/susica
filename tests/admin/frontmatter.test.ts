@@ -38,15 +38,15 @@ test("changing one place keeps the flow list on one line", () => {
 test("changing one memorial name rewrites only that line; adding one inserts a line after the last", () => {
   const { raw, specs, values } = read("wiki/spomen/1999.md");
   const names = structuredClone(values.names) as { name: string; ref?: string; note?: string }[];
-  names[1].note = "18. фебруара 2000.";
+  names[1].note = "погинуо 1999. године";
   names.push({ name: "Проба Пробић" });
   const out = writeValues(raw, specs, { ...values, names });
   const d = changed(raw, out);
   expect(d.removed).toHaveLength(1);
-  expect(d.removed[0]).toContain("Јовановић Драган");
-  expect(d.added).toEqual(["  - { name: Јовановић Драган, note: 18. фебруара 2000. }", "  - { name: Проба Пробић }"]);
-  expect(matter(out).data.names[2]).toEqual({ name: "Проба Пробић" });
-  expect(out.indexOf("Проба Пробић")).toBeGreaterThan(out.indexOf("Јовановић Драган"));
+  expect(d.removed[0]).toContain("Микић Зоран");
+  expect(d.added).toEqual(["  - { name: Микић Зоран, ref: mikic-stevan-i-miladin/zoran, note: погинуо 1999. године }", "  - { name: Проба Пробић }"]);
+  expect(matter(out).data.names[(values.names as unknown[]).length]).toEqual({ name: "Проба Пробић" });
+  expect(out.indexOf("Проба Пробић")).toBeGreaterThan(out.indexOf("Јовановић Предраг"));
 });
 
 test("removing the last alias drops the key; removing a required list's last item is refused", () => {
