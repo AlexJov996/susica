@@ -74,7 +74,7 @@ Two route groups share one root layout (`app/layout.tsx`, fonts only):
 
 ```
 app/(novi)/                    — the site, Film theme, Nav/Footer/Grain/QuietLayer/Smooth
-  page.tsx                     — home: WindowGrow scene, WhatIs, Odometer, Krstić tree, Census, FromBooks
+  page.tsx                     — home: WindowGrow scene, WhatIs, Odometer, the tree of Јовановић и Столић (`HOME_HOUSE` in components/home/Loze.tsx), Census, FromBooks
   letopis/page.tsx             — all timeline points grouped by century
   letopis/[slug]/page.tsx      — one point (Article template)
   loze/page.tsx                — houses by clan, with tree thumbnails
